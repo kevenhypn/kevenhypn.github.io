@@ -18,7 +18,65 @@
       "garage": "Direct-access garage in some units",
       "driveMin": "12–15 min",
       "link": "https://www.zillow.com/apartments/plano-tx/towns-of-chapel-hill/5XkddP/",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/towns-of-chapel-hill-2621/1.svg",
+          "caption": "Kitchen",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/2.svg",
+          "caption": "Kitchen (white cabinets, granite)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/3.svg",
+          "caption": "Living room and stairs",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/4.svg",
+          "caption": "Living room with fireplace",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/5.svg",
+          "caption": "Bedroom",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/6.svg",
+          "caption": "Fitness center",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/7.svg",
+          "caption": "Clubhouse sunroom",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/towns-of-chapel-hill-2621/8.svg",
+          "caption": "Courtyard walkway",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "benton-1427",
@@ -37,7 +95,66 @@
       "garage": "Attached garage in select homes",
       "driveMin": "13–17 min",
       "link": "https://hotpads.com/benton-dallas-tx-75287-sm3pb0/pad",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/benton-1427/1.svg",
+          "caption": "Kitchen and living, plan A1Q (3D tour)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/2.svg",
+          "caption": "Kitchen, renovated model",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/3.svg",
+          "caption": "Kitchen range and fridge",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/4.svg",
+          "caption": "Living room",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/5.svg",
+          "caption": "Bedroom",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/6.svg",
+          "caption": "Bathroom",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/7.svg",
+          "caption": "Balcony",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/benton-1427/8.svg",
+          "caption": "Pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://www.bentonluxuryliving.com/apartments/tx/dallas/virtual-tours"
     },
     {
       "id": "thousand-oaks-austin-ranch-0207",
@@ -53,7 +170,52 @@
       "garage": "Optional, $125/mo (not in price)",
       "driveMin": "10–13 min",
       "link": "https://www.zillow.com/apartments/the-colony-tx/thousand-oaks/CkBQPV/",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/1.svg",
+          "caption": "Kitchen, model 3A4 (3D tour)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/2.svg",
+          "caption": "Living room, upgraded 1BR 3A5 (3D tour)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/3.svg",
+          "caption": "Kitchen, model 7B3 (3D tour)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/4.svg",
+          "caption": "Kitchen, model 4A2 (3D tour)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/5.svg",
+          "caption": "Pool and courtyard",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/thousand-oaks-austin-ranch-0207/6.svg",
+          "caption": "Fitness center",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://my.matterport.com/show/?m=anhjs3vQZGb"
     },
     {
       "id": "birchstone-west-plano-31-3104",
@@ -72,7 +234,58 @@
       "garage": "No garage",
       "driveMin": "13–17 min",
       "link": "https://www.zillow.com/apartments/plano-tx/birchstone-west-plano/5XkdYJ/",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/birchstone-west-plano-31-3104/1.svg",
+          "caption": "Kitchen (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/2.svg",
+          "caption": "Living and kitchen (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/3.svg",
+          "caption": "Living room (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/4.svg",
+          "caption": "Bedroom (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/5.svg",
+          "caption": "Patio",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/6.svg",
+          "caption": "Pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/birchstone-west-plano-31-3104/7.svg",
+          "caption": "Buildings and lawn",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "creekside-121-1518",
@@ -91,7 +304,58 @@
       "garage": "No garage",
       "driveMin": "20–25 min",
       "link": "https://hotpads.com/creekside-121-carrollton-tx-75010-skjgxg/pad",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/creekside-121-1518/1.svg",
+          "caption": "Floor plan A3 (667 sq ft)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/creekside-121-1518/2.svg",
+          "caption": "Living room",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/creekside-121-1518/3.svg",
+          "caption": "Kitchen",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/creekside-121-1518/4.svg",
+          "caption": "Bedroom",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/creekside-121-1518/5.svg",
+          "caption": "Lounge",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/creekside-121-1518/6.svg",
+          "caption": "Pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/creekside-121-1518/7.svg",
+          "caption": "Fitness center",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "legacy-village-le-2223",
@@ -111,7 +375,66 @@
       "dateAdded": "2026-12-15",
       "initialState": {
         "contacted": true
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/legacy-village-le-2223/1.svg",
+          "caption": "Kitchen, LE-2313 (3D tour from Legacy email, a different unit)",
+          "source": "email",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/2.svg",
+          "caption": "Renovated-style kitchen (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/3.svg",
+          "caption": "Living and dining, plan A1A (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/4.svg",
+          "caption": "Kitchen, plan A1A",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/5.svg",
+          "caption": "Bedroom, plan A1A (virtually staged)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/6.svg",
+          "caption": "Bathroom, plan A1A",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/7.svg",
+          "caption": "Pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-village-le-2223/8.svg",
+          "caption": "Fitness center",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://my.matterport.com/show/?m=7PUaPiDeeXb"
     },
     {
       "id": "mission-gate-05303",
@@ -127,7 +450,59 @@
       "garage": "Not confirmed",
       "driveMin": "~7 min",
       "link": "https://www.rentcafe.com/apartments/tx/plano/mission-gate0/default.aspx",
-      "dateAdded": "2026-12-15"
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/mission-gate-05303/1.svg",
+          "caption": "Kitchen, unit 05304 (granite, stainless)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/2.svg",
+          "caption": "Entry, kitchen and living, unit 05304",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/3.svg",
+          "caption": "Living room and balcony door, unit 05304",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/4.svg",
+          "caption": "Bedroom, unit 05304",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/5.svg",
+          "caption": "Bathroom, unit 05304",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/6.svg",
+          "caption": "Washer and dryer closet, unit 05304",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/mission-gate-05303/7.svg",
+          "caption": "Pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://tour.tourbuilder.com/?id=tour&tour=6987ce5409137b19e1724468"
     }
   ]
 }

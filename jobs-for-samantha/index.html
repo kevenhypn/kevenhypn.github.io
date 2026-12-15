@@ -42,6 +42,7 @@
   .job.dimmed{opacity:.55;background:#f7f4f3;box-shadow:none}
   .job.dimmed .nottag{display:inline-block}
   .job.dimmed .btn{filter:grayscale(.6)}
+  .syncstat{margin:3px 4px 0;min-height:14px;text-align:right;font-size:11px;line-height:14px;color:#b09aa6}
   [hidden]{display:none!important}
   footer{color:#9a8f97;font-size:13px;margin-top:24px;text-align:center}
   @media (min-width:600px){header{padding:48px 24px 56px}header h1{font-size:36px}.btn{width:auto;min-width:240px;display:inline-block;padding:12px 28px}}
@@ -97,6 +98,7 @@
     <button type="button" class="tab" role="tab" data-tab="saved" aria-selected="false">❤️ To Apply <span class="cnt">0</span></button>
     <button type="button" class="tab" role="tab" data-tab="passed" aria-selected="false">👎 Passed <span class="cnt">0</span></button>
   </div>
+  <p class="syncstat" id="syncstat" aria-live="polite"></p>
 </nav>
 <main>
 
@@ -185,6 +187,7 @@
   var URL_FB='https://ntfy.sh/sam-jobs-fb-0dc82aeb09ac';
   var OLD_PREFIX='samjobs-notforme:';
   var STATE_KEY='samjobs-state-v2';
+  var TS_KEY='samjobs-updatedAt';
   function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -223,8 +226,11 @@
       migrated=true;
     }
   });
+  function localTs(){ var v=parseInt(lsGet(TS_KEY)||'0',10); return isNaN(v)?0:v; }
   function save(){ lsSet(STATE_KEY,JSON.stringify(state)); }
-  if(migrated){ save(); }
+  // Local user change: stamp it and queue a cloud save.
+  function saveLocal(){ save(); lsSet(TS_KEY,String(Date.now())); schedulePush(); }
+  if(migrated){ save(); lsSet(TS_KEY,String(Date.now())); }
   function st(card){ return state[card._id]||{}; }
   function statusOf(card){ var s=st(card).status; return s==='saved'||s==='passed'?s:'open'; }
 
@@ -287,12 +293,12 @@
     heart.addEventListener('click',function(){
       heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
       if(statusOf(card)==='saved'){
-        delete state[card._id]; save();
+        delete state[card._id]; saveLocal();
         notify('💔 Unsaved: '+card._title+' — '+card._emp);
         leaveThen(card,function(){ render(); toast('Moved back to Jobs'); });
       }else{
         state[card._id]={status:'saved',applied:false};
-        save();
+        saveLocal();
         notify('❤️ Saved: '+card._title+' — '+card._emp);
         leaveThen(card,function(){ render(); toast('Saved to To Apply ❤️'); });
       }
@@ -300,9 +306,9 @@
 
     arow.querySelector('.appliedbtn').addEventListener('click',function(){
       var s=st(card); if(s.status!=='saved') return;
-      if(s.applied){ s.applied=false; delete s.appliedAt; save(); render(true); }
+      if(s.applied){ s.applied=false; delete s.appliedAt; saveLocal(); render(true); }
       else{
-        s.applied=true; s.appliedAt=todayISO(); save();
+        s.applied=true; s.appliedAt=todayISO(); saveLocal();
         notify('✅ Applied: '+card._title+' — '+card._emp);
         render(true); toast('Marked as applied ✅');
       }
@@ -319,7 +325,7 @@
         if(!r.ok){throw new Error('bad status');}
         state[card._id]={status:'passed',reason:typed};
         lsSet(OLD_PREFIX+card._id,'1');
-        save();
+        saveLocal();
         ta.value='';form.hidden=true;nope.hidden=false;msg.hidden=true;
         leaveThen(card,function(){ render(); toast('Moved to Passed 👎'); });
       }).catch(function(){
@@ -331,7 +337,7 @@
     mb.addEventListener('click',function(){
       delete state[card._id];
       if(lsGet(OLD_PREFIX+card._id)){ state[card._id]={old:'cleared'}; }
-      save();
+      saveLocal();
       leaveThen(card,function(){ render(); toast('Moved back to Jobs'); });
     });
   });
@@ -432,6 +438,79 @@
   })(tabBtns[i]);}
 
   render(true);
+
+  // ---- cloud sync (Firestore REST) ----
+  var CLOUD_URL='https://firestore.googleapis.com/v1/projects/jobs-for-samantha/databases/(default)/documents/samjobs/state?key=AIzaSyASPGmonY68tXht5PIKcpww-eoyxEfKOmI';
+  var syncEl=document.getElementById('syncstat');
+  var pushTimer=null, pushing=false, pushAgain=false, pulling=false, firstPullDone=false, pendingPush=false;
+  function setSync(t){ if(syncEl) syncEl.textContent=t; }
+  function hasEntries(o){ for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)) return true; } return false; }
+  function schedulePush(){
+    pendingPush=true;
+    if(!firstPullDone) return; // initial sync decides whether to push
+    setSync('Saving…');
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(pushNow,500);
+  }
+  function pushNow(){
+    pushTimer=null;
+    if(pushing){ pushAgain=true; return; }
+    pushing=true;
+    var ts=localTs()||Date.now();
+    var body=JSON.stringify({fields:{jobs:{stringValue:JSON.stringify(state)},updatedAt:{integerValue:String(ts)}}});
+    var ok=false;
+    fetch(CLOUD_URL,{method:'PATCH',headers:{'Content-Type':'application/json'},body:body}).then(function(r){
+      ok=r.ok;
+    }).catch(function(){}).then(function(){
+      pushing=false;
+      if(ok){ pendingPush=false; setSync('✓ Synced'); }
+      else { setSync('Offline · saved on this phone'); }
+      if(pushAgain){ pushAgain=false; schedulePush(); }
+    });
+  }
+  function adoptRemote(jobs,ts){
+    state=jobs;
+    // Don't let an old local "Not for me" key resurrect a job the cloud no longer has.
+    cards.forEach(function(card){
+      if(lsGet(OLD_PREFIX+card._id) && !state[card._id]){ state[card._id]={old:'cleared'}; }
+    });
+    save(); lsSet(TS_KEY,String(ts));
+    render(true);
+  }
+  function pullRemote(){
+    if(pulling) return Promise.resolve();
+    pulling=true;
+    return fetch(CLOUD_URL,{method:'GET',cache:'no-store'}).then(function(r){
+      if(r.status===404) return null;
+      if(!r.ok) throw new Error('bad status');
+      return r.json();
+    }).then(function(doc){
+      var remote=null, rts=0;
+      if(doc && doc.fields){
+        try{ remote=JSON.parse((doc.fields.jobs&&doc.fields.jobs.stringValue)||'{}')||{}; }catch(e){ remote={}; }
+        rts=parseInt((doc.fields.updatedAt&&doc.fields.updatedAt.integerValue)||'0',10)||0;
+      }
+      var lts=localTs();
+      if(pendingPush){ schedulePush(); /* local change not yet saved to cloud; keep it and push */ }
+      else if(remote && rts>lts && (hasEntries(remote) || !hasEntries(state))){
+        pendingPush=false; adoptRemote(remote,rts); setSync('✓ Synced');
+      }else if(remote && rts>lts && !hasEntries(remote) && hasEntries(state)){
+        schedulePush(); // cloud is empty but newer-stamped; keep local state and push it
+      }else if((!remote && hasEntries(state)) || lts>rts || pendingPush){
+        schedulePush();
+      }else{
+        setSync(remote?'✓ Synced':'');
+      }
+    }).catch(function(){
+      setSync('Offline · saved on this phone');
+    }).then(function(){
+      pulling=false;
+      if(!firstPullDone){ firstPullDone=true; if(pendingPush && !pushTimer) schedulePush(); }
+    });
+  }
+  pullRemote();
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') pullRemote(); });
+  setInterval(function(){ if(document.visibilityState==='visible') pullRemote(); },20000);
 })();
 </script></body>
 </html>

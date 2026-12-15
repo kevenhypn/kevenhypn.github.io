@@ -45,14 +45,59 @@
   [hidden]{display:none!important}
   footer{color:#9a8f97;font-size:13px;margin-top:24px;text-align:center}
   @media (min-width:600px){header{padding:48px 24px 56px}header h1{font-size:36px}.btn{width:auto;min-width:240px;display:inline-block;padding:12px 28px}}
+
+  .tabs{position:sticky;top:0;z-index:20;max-width:640px;margin:0 auto;padding:10px 14px 6px;background:rgba(253,247,243,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .tabbar{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:0 4px 14px rgba(150,90,90,.10)}
+  .tab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:none;background:transparent;border-radius:14px;padding:9px 4px;font:inherit;font-size:14px;font-weight:600;color:#6f5d6a;cursor:pointer;white-space:nowrap}
+  .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 3px 10px rgba(194,85,122,.25)}
+  .tab .cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:14px;background:#f3e6e0;color:#7a5a68;font-size:12px;line-height:20px;font-weight:700}
+  .tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.28);color:#fff}
+  main{margin-top:6px}
+  .cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .cardtop .badges{flex:1;min-width:0}
+  .heart{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid #f3d6e0;background:#fff5f8;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:-4px -4px 6px 0;transition:transform .15s}
+  .heart:active{transform:scale(.9)}
+  .heart{color:#d6417a;font-weight:700;font-size:24px}
+  .heart.on{background:#fdeaf1;border-color:#eba6c0;font-size:20px}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+  .heart.pop{animation:pop .35s ease}
+  @keyframes leave{to{opacity:0;transform:translateX(40px) scale(.97)}}
+  .job.leaving{animation:leave .22s ease forwards;pointer-events:none}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .job.entering{animation:enter .25s ease}
+  .applied-row{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .appliedbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cdbcc6;background:#fff;color:#5a4a56;border-radius:14px;padding:7px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .appliedbtn.on{border-color:#7fbf8a;background:#eef7ef;color:#2f5d3a}
+  .applieddate{font-size:13px;color:#2f5d3a;font-weight:600}
+  .job.applied{border-color:#d9ecdb}
+  .progress{margin:4px 2px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 3px 10px rgba(150,90,90,.06)}
+  .progress .plabel{font-size:14px;font-weight:700;color:#5a3d50;margin:0 0 6px}
+  .progress .pbar{height:8px;background:#f3e6e0;border-radius:14px;overflow:hidden}
+  .progress .pfill{height:100%;width:0;background:linear-gradient(90deg,#8fd19e,#4fae6a);border-radius:14px;transition:width .3s}
+  .passedinfo{margin:0 0 12px;background:#f7f3f5;border:1px solid #ece3e8;border-radius:14px;padding:8px 12px;font-size:14px;color:#5a4f5c}
+  .passedinfo b{color:#3d3542}
+  .moveback{display:block;width:100%;margin-top:10px;background:#fff;border:1.5px solid #cdbcc6;color:#5a4a56;border-radius:14px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .empty{text-align:center;background:#fff;border:1px dashed #ecd6cc;border-radius:14px;padding:28px 18px;color:#6f5d6a;font-size:15px;margin:6px 0 16px}
+  .empty .big{font-size:30px;display:block;margin-bottom:6px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#3a2233;color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.job.leaving,.job.entering,.heart.pop{animation:none}}
+  @media (max-width:359px){.tab{font-size:13px;gap:3px}}
 </style>
 </head>
 <body>
 <header>
   <h1><span class="spark">✨</span> Jobs for Samantha <span class="spark">✨</span></h1>
   <p class="intro">Office jobs around Dallas–Plano that fit your degree and strengths. Tap a button to apply.</p>
-  <p class="fbtip">Tap 👎 on any job that's not a fit and tell me why — I'll find better ones.</p>
+  <p class="fbtip">Tap ❤️ on jobs you want to apply to, or 👎 on any job that's not a fit and tell me why — I'll find better ones.</p>
 </header>
+<nav class="tabs" aria-label="Job lists">
+  <div class="tabbar" role="tablist">
+    <button type="button" class="tab" role="tab" data-tab="jobs" aria-selected="true">Jobs <span class="cnt">0</span></button>
+    <button type="button" class="tab" role="tab" data-tab="saved" aria-selected="false">❤️ To Apply <span class="cnt">0</span></button>
+    <button type="button" class="tab" role="tab" data-tab="passed" aria-selected="false">👎 Passed <span class="cnt">0</span></button>
+  </div>
+</nav>
 <main>
 
   <div class="job">
@@ -138,47 +183,255 @@
 <script>
 (function(){
   var URL_FB='https://ntfy.sh/sam-jobs-fb-0dc82aeb09ac';
-  var PREFIX='samjobs-notforme:';
-  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-  function del(k){try{localStorage.removeItem(k);}catch(e){}}
-  var cards=document.querySelectorAll('.job');
-  for(var i=0;i<cards.length;i++){(function(card){
+  var OLD_PREFIX='samjobs-notforme:';
+  var STATE_KEY='samjobs-state-v2';
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+  var list=document.querySelector('main');
+  var footer=list.querySelector('footer');
+  var cards=[].slice.call(list.querySelectorAll('.job'));
+  var tab='jobs';
+
+  // Fire-and-forget notification; never blocks the UI.
+  function notify(body){
+    try{ fetch(URL_FB,{method:'POST',body:body}).catch(function(){}); }catch(e){}
+  }
+
+  cards.forEach(function(card,i){
     var link=card.querySelector('.btn');
-    var key=PREFIX+(link?link.getAttribute('href'):card.querySelector('h2').textContent);
-    var title=card.querySelector('h2').textContent.trim();
-    var emp=card.querySelector('.emp').textContent.trim();
+    card._id=link?link.getAttribute('href'):card.querySelector('h2').textContent.trim();
+    card._order=i;
+    card._title=card.querySelector('h2').textContent.trim();
+    card._emp=card.querySelector('.emp').textContent.trim();
+  });
+
+  // ---- state ----
+  var state={};
+  try{ var raw=lsGet(STATE_KEY); if(raw){ state=JSON.parse(raw)||{}; } }catch(e){ state={}; }
+  // Migrate old "Not for me" keys (samjobs-notforme:<job link> = "1"). Old keys stay in place
+  // for backward compatibility; a job moved back gets old:"cleared" so it is not re-migrated.
+  var migrated=false;
+  cards.forEach(function(card){
+    var old=lsGet(OLD_PREFIX+card._id);
+    if(old && !state[card._id]){
+      var reason='';
+      if(old.charAt(0)==='{'){ try{ reason=(JSON.parse(old).reason)||''; }catch(e){} }
+      else if(old!=='1'){ reason=old; }
+      state[card._id]={status:'passed',reason:reason,old:'migrated'};
+      migrated=true;
+    }
+  });
+  function save(){ lsSet(STATE_KEY,JSON.stringify(state)); }
+  if(migrated){ save(); }
+  function st(card){ return state[card._id]||{}; }
+  function statusOf(card){ var s=st(card).status; return s==='saved'||s==='passed'?s:'open'; }
+
+  // ---- helpers ----
+  var toastEl=document.createElement('div');
+  toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');
+  document.body.appendChild(toastEl);
+  var toastTimer=null;
+  function toast(text){
+    toastEl.textContent=text;toastEl.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function todayISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function fmtDate(iso){ if(!iso) return ''; var p=iso.split('-'); return MONTHS[(+p[1])-1]+' '+(+p[2]); }
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- build per-card controls once ----
+  cards.forEach(function(card){
+    var top=document.createElement('div');
+    top.className='cardtop';
+    var badges=document.createElement('div');
+    badges.className='badges';
+    while(card.firstChild){ if(card.firstChild.nodeType===1 && card.firstChild.classList.contains('nottag')){ card.removeChild(card.firstChild); continue; } break; }
+    // move leading badge(s) (the "Added" badge) into the top row
+    while(card.firstChild && card.firstChild.nodeType===1 && card.firstChild.classList.contains('added')){ badges.appendChild(card.firstChild); }
+    card.insertBefore(top,card.firstChild);
+    top.appendChild(badges);
+    var heart=document.createElement('button');
+    heart.type='button';heart.className='heart';
+    top.appendChild(heart);
+    card._heart=heart;
+
+    var arow=document.createElement('div');
+    arow.className='applied-row';
+    arow.innerHTML='<button type="button" class="appliedbtn"></button><span class="applieddate"></span>';
+    card.insertBefore(arow,card.querySelector('.desc'));
+    card._arow=arow;
+
+    var pinfo=document.createElement('div');
+    pinfo.className='passedinfo';
+    card.insertBefore(pinfo,card.querySelector('.desc'));
+    card._pinfo=pinfo;
+
     var fb=document.createElement('div');
     fb.className='fb';
     fb.innerHTML='<button type="button" class="nope">👎 Not for me</button>'+
       '<div class="fbform" hidden><textarea placeholder="What didn\'t you like? (optional)" rows="3"></textarea><button type="button" class="send">Send</button></div>'+
-      '<p class="fbmsg" hidden></p>'+
-      '<button type="button" class="undo" hidden>Undo</button>';
+      '<p class="fbmsg" hidden></p>';
     card.appendChild(fb);
+    card._fb=fb;
     var nope=fb.querySelector('.nope'), form=fb.querySelector('.fbform'), ta=fb.querySelector('textarea'),
-        send=fb.querySelector('.send'), msg=fb.querySelector('.fbmsg'), undo=fb.querySelector('.undo');
-    function showMsg(text,err){msg.textContent=text;msg.hidden=false;msg.className='fbmsg'+(err?' err':'');}
-    function markDimmed(){card.classList.add('dimmed');nope.hidden=true;form.hidden=true;showMsg('Thanks! Got it 👍',false);undo.hidden=false;}
-    if(get(key)==='1'){markDimmed();}
+        send=fb.querySelector('.send'), msg=fb.querySelector('.fbmsg');
+
+    var mb=document.createElement('button');
+    mb.type='button';mb.className='moveback';mb.textContent='↩️ Move back to Jobs';
+    card.appendChild(mb);
+    card._mb=mb;
+
+    heart.addEventListener('click',function(){
+      heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
+      if(statusOf(card)==='saved'){
+        delete state[card._id]; save();
+        notify('💔 Unsaved: '+card._title+' — '+card._emp);
+        leaveThen(card,function(){ render(); toast('Moved back to Jobs'); });
+      }else{
+        state[card._id]={status:'saved',applied:false};
+        save();
+        notify('❤️ Saved: '+card._title+' — '+card._emp);
+        leaveThen(card,function(){ render(); toast('Saved to To Apply ❤️'); });
+      }
+    });
+
+    arow.querySelector('.appliedbtn').addEventListener('click',function(){
+      var s=st(card); if(s.status!=='saved') return;
+      if(s.applied){ s.applied=false; delete s.appliedAt; save(); render(true); }
+      else{
+        s.applied=true; s.appliedAt=todayISO(); save();
+        notify('✅ Applied: '+card._title+' — '+card._emp);
+        render(true); toast('Marked as applied ✅');
+      }
+    });
+
     nope.addEventListener('click',function(){nope.hidden=true;form.hidden=false;msg.hidden=true;ta.focus();});
     send.addEventListener('click',function(){
-      var reason=ta.value.trim()||'none given';
-      var body='👎 '+title+' — '+emp+'\nReason: '+reason+'\nTime: '+new Date().toLocaleString();
+      var typed=ta.value.trim();
+      var reason=typed||'none given';
+      var body='👎 '+card._title+' — '+card._emp+'\nReason: '+reason+'\nTime: '+new Date().toLocaleString();
       send.disabled=true;send.textContent='Sending…';
       fetch(URL_FB,{method:'POST',body:body}).then(function(r){
         send.disabled=false;send.textContent='Send';
         if(!r.ok){throw new Error('bad status');}
-        set(key,'1');markDimmed();
+        state[card._id]={status:'passed',reason:typed};
+        lsSet(OLD_PREFIX+card._id,'1');
+        save();
+        ta.value='';form.hidden=true;nope.hidden=false;msg.hidden=true;
+        leaveThen(card,function(){ render(); toast('Moved to Passed 👎'); });
       }).catch(function(){
         send.disabled=false;send.textContent='Send';
-        showMsg("Couldn't send — try again",true);
+        msg.textContent="Couldn't send — try again";msg.hidden=false;msg.className='fbmsg err';
       });
     });
-    undo.addEventListener('click',function(){
-      del(key);card.classList.remove('dimmed');undo.hidden=true;msg.hidden=true;form.hidden=true;nope.hidden=false;ta.value='';
+
+    mb.addEventListener('click',function(){
+      delete state[card._id];
+      if(lsGet(OLD_PREFIX+card._id)){ state[card._id]={old:'cleared'}; }
+      save();
+      leaveThen(card,function(){ render(); toast('Moved back to Jobs'); });
     });
-  })(cards[i]);}
+  });
+
+  function leaveThen(card,fn){
+    if(reduceMotion || card.hidden){ fn(); return; }
+    card.classList.add('leaving');
+    setTimeout(function(){ card.classList.remove('leaving'); fn(); },220);
+  }
+
+  // ---- tab-level elements ----
+  var progress=document.createElement('div');
+  progress.className='progress';
+  progress.innerHTML='<p class="plabel"></p><div class="pbar"><div class="pfill"></div></div>';
+  list.insertBefore(progress,cards[0]);
+  var empty=document.createElement('div');
+  empty.className='empty';
+  list.insertBefore(empty,cards[0]);
+
+  var EMPTY={
+    jobs:['🌷','No jobs here right now. Check ❤️ To Apply, or tap 👎 on a job that isn\'t a fit.'],
+    saved:['❤️','No saved jobs yet — tap ❤️ on any job you want to apply to.'],
+    passed:['👎','No passed jobs yet — tap 👎 on any job that\'s not a fit.']
+  };
+
+  function render(keepAnim){
+    var counts={open:0,saved:0,passed:0};
+    cards.forEach(function(c){ counts[statusOf(c)]++; });
+    var tabs=document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++){
+      var t=tabs[i].getAttribute('data-tab');
+      tabs[i].setAttribute('aria-selected', t===tab?'true':'false');
+      tabs[i].querySelector('.cnt').textContent = t==='jobs'?counts.open:counts[t];
+    }
+    var want = tab==='jobs'?'open':tab;
+    var visible=cards.filter(function(c){return statusOf(c)===want;});
+    if(tab==='saved'){
+      visible.sort(function(a,b){
+        var aa=st(a).applied?1:0, bb=st(b).applied?1:0;
+        return aa-bb || a._order-b._order;
+      });
+    }else{
+      visible.sort(function(a,b){return a._order-b._order;});
+    }
+    cards.forEach(function(c){ c.hidden=true; });
+    visible.forEach(function(c){
+      c.hidden=false;
+      list.insertBefore(c,footer);
+      var s=st(c);
+      var heart=c._heart;
+      if(tab==='passed'){ heart.hidden=true; }
+      else{
+        heart.hidden=false;
+        var on=statusOf(c)==='saved';
+        heart.classList.toggle('on',on);
+        heart.textContent=on?'❤️':'♡';
+        heart.setAttribute('aria-label',on?'Remove from To Apply':'Save to To Apply');
+        heart.setAttribute('aria-pressed',on?'true':'false');
+      }
+      c._fb.hidden = tab!=='jobs';
+      c._mb.hidden = tab!=='passed';
+      var applied=!!s.applied;
+      c._arow.hidden = tab!=='saved';
+      var ab=c._arow.querySelector('.appliedbtn');
+      ab.textContent = applied?'✅ Applied':'☐ Mark as applied';
+      ab.classList.toggle('on',applied);
+      ab.setAttribute('aria-pressed',applied?'true':'false');
+      c._arow.querySelector('.applieddate').textContent = applied&&s.appliedAt?('Applied '+fmtDate(s.appliedAt)):'';
+      c.classList.toggle('applied', tab==='saved' && applied);
+      var reason=(s.reason||'').trim();
+      c._pinfo.hidden = !(tab==='passed' && reason);
+      c._pinfo.textContent='';
+      if(reason){ var b=document.createElement('b'); b.textContent='Your reason: '; c._pinfo.appendChild(b); c._pinfo.appendChild(document.createTextNode(reason)); }
+      if(!keepAnim && !reduceMotion){ c.classList.remove('entering'); void c.offsetWidth; c.classList.add('entering'); }
+    });
+    // progress
+    if(tab==='saved' && counts.saved>0){
+      var n=cards.filter(function(c){return statusOf(c)==='saved'&&st(c).applied;}).length;
+      progress.hidden=false;
+      progress.querySelector('.plabel').textContent='Applied to '+n+' of '+counts.saved;
+      progress.querySelector('.pfill').style.width=(100*n/counts.saved)+'%';
+    }else{ progress.hidden=true; }
+    // empty
+    if(visible.length===0){
+      empty.hidden=false; empty.textContent='';
+      var big=document.createElement('span'); big.className='big'; big.textContent=EMPTY[tab][0];
+      empty.appendChild(big); empty.appendChild(document.createTextNode(EMPTY[tab][1]));
+    }else{ empty.hidden=true; }
+  }
+
+  var tabBtns=document.querySelectorAll('.tab');
+  for(var i=0;i<tabBtns.length;i++){(function(b){
+    b.addEventListener('click',function(){
+      tab=b.getAttribute('data-tab');
+      render();
+      window.scrollTo({top:0,behavior:'auto'});
+    });
+  })(tabBtns[i]);}
+
+  render(true);
 })();
-</script>
-</body>
+</script></body>
 </html>

@@ -1,0 +1,133 @@
+{
+  "updated": "2026-12-15",
+  "listings": [
+    {
+      "id": "towns-of-chapel-hill-2621",
+      "name": "Towns of Chapel Hill",
+      "unit": "#2621",
+      "area": "West Plano",
+      "rentAllIn": 1288,
+      "promo": {
+        "text": "4 weeks free",
+        "effectivePrice": 1197
+      },
+      "sqft": 825,
+      "moveIn": "Available now",
+      "kitchen": "Renovated finishes in select units only — unconfirmed for this unit",
+      "washerDryer": "Not confirmed",
+      "garage": "Direct-access garage in some units",
+      "driveMin": "12–15 min",
+      "link": "https://www.zillow.com/apartments/plano-tx/towns-of-chapel-hill/5XkddP/",
+      "dateAdded": "2026-12-15"
+    },
+    {
+      "id": "benton-1427",
+      "name": "Benton",
+      "unit": "#1427",
+      "area": "Dallas Pkwy at Frankford",
+      "rentAllIn": 1350,
+      "promo": {
+        "text": "6 weeks free if you lease the day you tour",
+        "effectivePrice": 1267
+      },
+      "sqft": 838,
+      "moveIn": "Jan 15",
+      "kitchen": "Quartz or granite counters",
+      "washerDryer": "Not confirmed",
+      "garage": "Attached garage in select homes",
+      "driveMin": "13–17 min",
+      "link": "https://hotpads.com/benton-dallas-tx-75287-sm3pb0/pad",
+      "dateAdded": "2026-12-15"
+    },
+    {
+      "id": "thousand-oaks-austin-ranch-0207",
+      "name": "Thousand Oaks at Austin Ranch",
+      "unit": "#0207",
+      "area": "The Colony",
+      "rentAllIn": 1250,
+      "promo": null,
+      "sqft": 750,
+      "moveIn": "Jan 11",
+      "kitchen": "Unconfirmed — some photos show black appliances",
+      "washerDryer": "Not confirmed",
+      "garage": "Optional, $125/mo (not in price)",
+      "driveMin": "10–13 min",
+      "link": "https://www.zillow.com/apartments/the-colony-tx/thousand-oaks/CkBQPV/",
+      "dateAdded": "2026-12-15"
+    },
+    {
+      "id": "birchstone-west-plano-31-3104",
+      "name": "Birchstone West Plano",
+      "unit": "#31-3104",
+      "area": "Preston & Park, Plano",
+      "rentAllIn": 1201,
+      "promo": {
+        "text": "$1,000 off move-in",
+        "effectivePrice": null
+      },
+      "sqft": 670,
+      "moveIn": "Jan 7–15",
+      "kitchen": "Quartz counters",
+      "washerDryer": "W/D rental $50/mo (hookups only) — included in price",
+      "garage": "No garage",
+      "driveMin": "13–17 min",
+      "link": "https://www.zillow.com/apartments/plano-tx/birchstone-west-plano/5XkdYJ/",
+      "dateAdded": "2026-12-15"
+    },
+    {
+      "id": "creekside-121-1518",
+      "name": "Creekside 121",
+      "unit": "#1518",
+      "area": "West Carrollton",
+      "rentAllIn": 1345,
+      "promo": {
+        "text": "8 weeks free on select homes",
+        "effectivePrice": 1133
+      },
+      "sqft": 667,
+      "moveIn": "Jan 15",
+      "kitchen": "Granite and stainless",
+      "washerDryer": "Not confirmed",
+      "garage": "No garage",
+      "driveMin": "20–25 min",
+      "link": "https://hotpads.com/creekside-121-carrollton-tx-75010-skjgxg/pad",
+      "dateAdded": "2026-12-15"
+    },
+    {
+      "id": "legacy-village-le-2223",
+      "name": "Legacy Village",
+      "unit": "LE-2223",
+      "area": "Plano (UDR)",
+      "rentAllIn": 1308,
+      "promo": null,
+      "sqft": 702,
+      "moveIn": "Jan 16",
+      "kitchen": "Granite and stainless",
+      "washerDryer": "In-unit W/D",
+      "garage": "Not confirmed",
+      "driveMin": "~5 min",
+      "leaseNote": "Price is for a 15-month lease",
+      "link": "https://www.udr.com/dallas-apartments/plano/legacy-village-apartment-homes/apartments-pricing/",
+      "dateAdded": "2026-12-15",
+      "initialState": {
+        "contacted": true
+      }
+    },
+    {
+      "id": "mission-gate-05303",
+      "name": "Mission Gate",
+      "unit": "#05303",
+      "area": "Plano",
+      "rentAllIn": 1287,
+      "promo": null,
+      "sqft": 774,
+      "moveIn": "Not listed",
+      "kitchen": "Granite and stainless — the clearest renovation",
+      "washerDryer": "In some units only",
+      "garage": "Not confirmed",
+      "driveMin": "~7 min",
+      "link": "https://www.rentcafe.com/apartments/tx/plano/mission-gate0/default.aspx",
+      "dateAdded": "2026-12-15"
+    }
+  ]
+}

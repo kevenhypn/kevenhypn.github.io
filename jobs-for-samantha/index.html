@@ -3,86 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7b7a3">
 <title>Jobs for Samantha</title>
 <style>
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f7f9;color:#1c1e21;line-height:1.5}
-  main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
-  h1{font-size:28px;margin:0 0 6px}
-  .intro{color:#555;margin:0 0 24px}
-  .job{background:#fff;border:1px solid #e3e5e8;border-radius:14px;padding:18px;margin-bottom:16px}
-  .job h2{font-size:19px;margin:0 0 2px}
-  .emp{font-weight:600;color:#333;margin:0 0 10px}
-  .meta{margin:0 0 12px;padding:0;list-style:none;color:#444;font-size:15px}
-  .meta li{margin:2px 0}
-  .meta b{color:#222}
-  .desc{margin:0 0 14px}
-  .btn{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:600}
-  .btn:active{opacity:.85}
-  .added{display:inline-block;font-size:13px;color:#1d4ed8;background:#e8efff;border-radius:6px;padding:2px 8px;margin-bottom:8px}
-  footer{color:#888;font-size:13px;margin-top:24px}
+  :root{--ink:#2b2430;--muted:#6f6575;--accent:#c2557a;--accent2:#e88a6a;--bg:#fdf7f3;--card:#fff;--line:#f1e4dc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+  header{background:linear-gradient(135deg,#fbd3c4 0%,#f6c1d3 55%,#e3c6f0 100%);padding:36px 20px 44px;text-align:center;border-radius:0 0 28px 28px}
+  header h1{font-size:30px;margin:0 0 8px;letter-spacing:-.3px;color:#3a2233}
+  header h1 .spark{font-size:24px}
+  .intro{margin:0 auto;max-width:420px;color:#5a3d50;font-size:16px}
+  .fbtip{margin:10px auto 0;max-width:420px;color:#6b4a5e;font-size:13px}
+  main{max-width:640px;margin:-22px auto 0;padding:0 14px 48px}
+  .job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 18px;margin-bottom:16px;box-shadow:0 6px 20px rgba(150,90,90,.09),0 1px 3px rgba(150,90,90,.06);transition:opacity .25s}
+  .job h2{font-size:19px;line-height:1.3;margin:0 0 3px;letter-spacing:-.2px}
+  .emp{font-weight:600;color:var(--accent);margin:0 0 12px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+  .tags li{display:inline-flex;align-items:flex-start;gap:5px;background:#fbf1ec;border:1px solid #f3e2d9;color:#4d4150;border-radius:999px;padding:4px 11px;font-size:13.5px;line-height:1.4;max-width:100%}
+  .tags li.pay{background:#eef7ef;border-color:#d9ecdb;color:#2f5d3a;font-weight:600}
+  .tags .ic{flex:none}
+  .desc{margin:0 0 16px;color:#3d3542;font-size:15.5px}
+  .btn{display:block;width:100%;text-align:center;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;text-decoration:none;padding:13px 18px;border-radius:14px;font-weight:700;font-size:16px;box-shadow:0 4px 12px rgba(194,85,122,.28)}
+  .btn:active{opacity:.88;transform:translateY(1px)}
+  .added{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:#a13d63;background:#fdeaf1;border:1px solid #f6d3e1;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .added.new{background:linear-gradient(135deg,#ff8a65,#d64f86);color:#fff;border-color:transparent}
+  .nottag{display:none;font-size:12.5px;font-weight:700;color:#6b6470;background:#ece8ea;border-radius:999px;padding:3px 10px;margin:0 0 10px 6px}
+  .fb{margin-top:10px;text-align:center}
+  .nope{background:transparent;border:1px solid #e6d8d2;color:#7a6c77;border-radius:999px;padding:7px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+  .nope:active{background:#f7efeb}
+  .fbform{display:flex;flex-direction:column;gap:8px;margin-top:4px;text-align:left}
+  .fbform textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #e6d8d2;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:#fffdfa}
+  .fbform textarea:focus{outline:2px solid #f0b9cc;border-color:transparent}
+  .send{align-self:flex-end;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 20px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .send[disabled]{opacity:.6}
+  .fbmsg{margin:4px 0 0;font-size:14px;color:#5a4f5c}
+  .fbmsg.err{color:#b23a3a}
+  .undo{background:none;border:none;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+  .job.dimmed{opacity:.55;background:#f7f4f3;box-shadow:none}
+  .job.dimmed .nottag{display:inline-block}
+  .job.dimmed .btn{filter:grayscale(.6)}
+  [hidden]{display:none!important}
+  footer{color:#9a8f97;font-size:13px;margin-top:24px;text-align:center}
+  @media (min-width:600px){header{padding:48px 24px 56px}header h1{font-size:36px}.btn{width:auto;min-width:240px;display:inline-block;padding:12px 28px}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Jobs for Samantha</h1>
+<header>
+  <h1><span class="spark">✨</span> Jobs for Samantha <span class="spark">✨</span></h1>
   <p class="intro">Office jobs around Dallas–Plano that fit your degree and strengths. Tap a button to apply.</p>
+  <p class="fbtip">Tap 👎 on any job that's not a fit and tell me why — I'll find better ones.</p>
+</header>
+<main>
 
   <div class="job">
-    <div class="added">Added Mon, Dec 14, 2026 at 11:32 PM CT</div>
+    <div class="added new">NEW · Added Mon, Dec 14, 2026 at 11:41 PM CT</div><span class="nottag">Not for me</span>
+    <h2>Program Support Specialist - AEL Leadership (Grant-funded)</h2>
+    <p class="emp">Collin College</p>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Plano Campus, 2800 E. Spring Creek Parkway, Plano, TX 75074</li>
+      <li><span class="ic">🕒</span>Full-time (daily hours not posted)</li>
+      <li class="pay"><span class="ic">💵</span>$40,310–$49,157 per year</li>
+    </ul>
+    <p class="desc">You'd give administrative support to the leaders of Collin's Adult Education and Literacy program: calendars, meetings, records, event logistics, and purchasing paperwork, plus front-desk help for students and partners. Asks for an associate degree plus 2 years of related experience, or an equivalent mix of education and experience; apply by Jan 1, 2027.</p>
+    <a class="btn" href="https://collin.wd1.myworkdayjobs.com/ExternalStaffCareerSite/job/Plano-Campus/Program-Support-Specialist---AEL-Leadership--Grant-funded-_R-8331" target="_blank" rel="noopener">Apply at Collin College</a>
+  </div>
+
+  <div class="job">
+    <div class="added">Added Mon, Dec 14, 2026 at 11:32 PM CT</div><span class="nottag">Not for me</span>
     <h2>Admissions/Records Assistant, P-12 Partnerships (Part-time)</h2>
     <p class="emp">Collin College</p>
-    <ul class="meta">
-      <li><b>Location:</b> Collin Higher Education Center, 3452 Spur 399, McKinney, TX</li>
-      <li><b>Schedule:</b> Part-time (weekly hours not posted)</li>
-      <li><b>Pay:</b> $17.34 per hour</li>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Collin Higher Education Center, 3452 Spur 399, McKinney, TX</li>
+      <li><span class="ic">🕒</span>Part-time (weekly hours not posted)</li>
+      <li class="pay"><span class="ic">💵</span>$17.34 per hour</li>
     </ul>
     <p class="desc">You'd process transcripts and forms for high school students taking college classes, keep their records updated, and answer questions from students, parents, and schools. Needs a high school diploma plus 1 year of related experience, or an associate's degree.</p>
     <a class="btn" href="https://collin.wd1.myworkdayjobs.com/ExternalStaffCareerSite/job/Collin-Higher-Education-Center/Admissions-Records-Assistant-P12-Partnerships--Part-time-_R-8498" target="_blank" rel="noopener">Apply at Collin College</a>
   </div>
 
   <div class="job">
+    <span class="nottag">Not for me</span>
     <h2>IAM Governance Analyst</h2>
     <p class="emp">Toyota Financial Services</p>
-    <ul class="meta">
-      <li><b>Location:</b> Plano HQ (hybrid)</li>
-      <li><b>Schedule:</b> Full-time</li>
-      <li><b>Pay:</b> Not posted</li>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Plano HQ (hybrid)</li>
+      <li><span class="ic">🕒</span>Full-time</li>
+      <li class="pay"><span class="ic">💵</span>Not posted</li>
     </ul>
     <p class="desc">You'd keep the records showing who has access to which company systems organized and ready for audits, and follow up with teams when something needs fixing. Early-career role: 0–2 years of experience or a degree, some Excel.</p>
     <a class="btn" href="https://careers.toyota.com/us/en/job/10338744" target="_blank" rel="noopener">Apply at Toyota</a>
   </div>
 
   <div class="job">
+    <span class="nottag">Not for me</span>
     <h2>Admissions Processor</h2>
     <p class="emp">University of North Texas at Dallas</p>
-    <ul class="meta">
-      <li><b>Location:</b> Dallas, TX (on campus)</li>
-      <li><b>Schedule:</b> Full-time, Mon–Fri 8 AM–5 PM, occasional evenings/weekends</li>
-      <li><b>Pay:</b> $36,957.84 per year</li>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Dallas, TX (on campus)</li>
+      <li><span class="ic">🕒</span>Full-time, Mon–Fri 8 AM–5 PM, occasional evenings/weekends</li>
+      <li class="pay"><span class="ic">💵</span>$36,957.84 per year</li>
     </ul>
     <p class="desc">You'd process student admission applications, review transcripts, and keep student files organized in the admissions office. Needs two professional references to apply.</p>
     <a class="btn" href="https://careers.untsystem.edu/jobs/admissions-processor-dallas-texas-united-states-d9d89015-a4b1-4acf-9e0c-cf86bb61c0fb" target="_blank" rel="noopener">Apply at UNT Dallas</a>
   </div>
 
   <div class="job">
+    <span class="nottag">Not for me</span>
     <h2>District PEIMS Clerk</h2>
     <p class="emp">Plano ISD</p>
-    <ul class="meta">
-      <li><b>Location:</b> Administration Building, Plano, TX</li>
-      <li><b>Schedule:</b> Full-time, 216 work days a year (daily hours not posted)</li>
-      <li><b>Pay:</b> From $19.31 per hour</li>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Administration Building, Plano, TX</li>
+      <li><span class="ic">🕒</span>Full-time, 216 work days a year (daily hours not posted)</li>
+      <li class="pay"><span class="ic">💵</span>From $19.31 per hour</li>
     </ul>
     <p class="desc">You'd handle student enrollment, registration, attendance, and records for the district from its central office. Only a high school diploma is required, and public-school experience is a plus.</p>
     <a class="btn" href="https://www.applitrack.com/pisd/onlineapp/default.aspx?AppliTrackJobId=1244" target="_blank" rel="noopener">Apply at Plano ISD</a>
   </div>
 
   <div class="job">
+    <span class="nottag">Not for me</span>
     <h2>HR Specialist</h2>
     <p class="emp">Plano ISD</p>
-    <ul class="meta">
-      <li><b>Location:</b> Administration Building, Plano, TX</li>
-      <li><b>Schedule:</b> Full-time, 226 work days a year, starts ASAP (daily hours not posted)</li>
-      <li><b>Pay:</b> From $22.20 per hour</li>
+    <ul class="tags">
+      <li><span class="ic">📍</span>Administration Building, Plano, TX</li>
+      <li><span class="ic">🕒</span>Full-time, 226 work days a year, starts ASAP (daily hours not posted)</li>
+      <li class="pay"><span class="ic">💵</span>From $22.20 per hour</li>
     </ul>
     <p class="desc">You'd support the district's HR office: helping place and track student teachers and observers, keeping records organized, and greeting applicants. Only a high school diploma is required.</p>
     <a class="btn" href="https://www.applitrack.com/pisd/onlineapp/default.aspx?AppliTrackJobId=1438" target="_blank" rel="noopener">Apply at Plano ISD</a>
@@ -90,5 +135,50 @@
 
   <footer>Listings checked Dec 15, 2026. Postings can close anytime.</footer>
 </main>
+<script>
+(function(){
+  var URL_FB='https://ntfy.sh/sam-jobs-fb-0dc82aeb09ac';
+  var PREFIX='samjobs-notforme:';
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function del(k){try{localStorage.removeItem(k);}catch(e){}}
+  var cards=document.querySelectorAll('.job');
+  for(var i=0;i<cards.length;i++){(function(card){
+    var link=card.querySelector('.btn');
+    var key=PREFIX+(link?link.getAttribute('href'):card.querySelector('h2').textContent);
+    var title=card.querySelector('h2').textContent.trim();
+    var emp=card.querySelector('.emp').textContent.trim();
+    var fb=document.createElement('div');
+    fb.className='fb';
+    fb.innerHTML='<button type="button" class="nope">👎 Not for me</button>'+
+      '<div class="fbform" hidden><textarea placeholder="What didn\'t you like? (optional)" rows="3"></textarea><button type="button" class="send">Send</button></div>'+
+      '<p class="fbmsg" hidden></p>'+
+      '<button type="button" class="undo" hidden>Undo</button>';
+    card.appendChild(fb);
+    var nope=fb.querySelector('.nope'), form=fb.querySelector('.fbform'), ta=fb.querySelector('textarea'),
+        send=fb.querySelector('.send'), msg=fb.querySelector('.fbmsg'), undo=fb.querySelector('.undo');
+    function showMsg(text,err){msg.textContent=text;msg.hidden=false;msg.className='fbmsg'+(err?' err':'');}
+    function markDimmed(){card.classList.add('dimmed');nope.hidden=true;form.hidden=true;showMsg('Thanks! Got it 👍',false);undo.hidden=false;}
+    if(get(key)==='1'){markDimmed();}
+    nope.addEventListener('click',function(){nope.hidden=true;form.hidden=false;msg.hidden=true;ta.focus();});
+    send.addEventListener('click',function(){
+      var reason=ta.value.trim()||'none given';
+      var body='👎 '+title+' — '+emp+'\nReason: '+reason+'\nTime: '+new Date().toLocaleString();
+      send.disabled=true;send.textContent='Sending…';
+      fetch(URL_FB,{method:'POST',body:body}).then(function(r){
+        send.disabled=false;send.textContent='Send';
+        if(!r.ok){throw new Error('bad status');}
+        set(key,'1');markDimmed();
+      }).catch(function(){
+        send.disabled=false;send.textContent='Send';
+        showMsg("Couldn't send — try again",true);
+      });
+    });
+    undo.addEventListener('click',function(){
+      del(key);card.classList.remove('dimmed');undo.hidden=true;msg.hidden=true;form.hidden=true;nope.hidden=false;ta.value='';
+    });
+  })(cards[i]);}
+})();
+</script>
 </body>
 </html>

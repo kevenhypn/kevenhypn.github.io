@@ -167,6 +167,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .promo{margin:2px 0 6px}
 .facts{color:#dbdbe0}
 @media(max-width:365px){.bill summary span{float:none;display:block}}
+.basis{font-size:12px;margin:4px 0 0;color:#babac4}
+.no-photo{color:var(--muted);padding:14px 0;font-size:13px}
+.bill summary{font-size:12px}
+.pick-row select{font-size:12px}
+@media(max-width:420px){.bill summary span{font-size:11px}.filters select{font-size:13px}}
 </style>
 </head>
 <body>
@@ -177,10 +182,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 <main>
 <div class="filters">
 <input type="search" id="query" aria-label="Search listings" placeholder="Property, area or unit">
-<select aria-label="Bedrooms" id="beds"><option value="">Any beds</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="unknown">Unspecified</option></select>
+<select aria-label="Bedrooms" id="beds"><option value="">Studio / 1 bed</option><option value="0">Studio</option><option value="1">1 bed</option></select>
 <select aria-label="Sort listings" id="order"><option value="">Newest first</option><option value="price">All-in ↑ Low to high</option><option value="high">All-in ↓ High to low</option><option value="rentLow">Listed rent ↑</option><option value="rentHigh">Listed rent ↓</option><option value="size">Sq ft ↓ Largest first</option><option value="small">Sq ft ↑ Smallest first</option><option value="rate">Lowest all-in per sq ft</option><option value="name">Property A–Z</option></select>
 <div class="toggles"><label><input type="checkbox" id="budget"> Under $1,500 all-in</label><label><input type="checkbox" id="listed"> Listed units only</label><button type="button" id="clear">Reset</button></div>
-</div><div class="section-head"><h2 id="section-title">All listings</h2><p id="section-count"></p></div><div id="list" role="tabpanel" aria-live="polite"><div class="empty">Loading listings…</div></div><footer>Monthly estimates include utilities and a $15 insurance allowance. Rates checked Dec 15, 2026. Confirm fees and availability with leasing.</footer></main>
+</div><div class="section-head"><h2 id="section-title">All listings</h2><p id="section-count"></p></div><div id="list" role="tabpanel" aria-live="polite"><div class="empty">Loading listings…</div></div><footer>Studios and one-bedrooms from 550 sq ft. Watchlist prices are for reference. Monthly estimates include utilities and a $15 insurance allowance. Rates checked Dec 15, 2026. Confirm fees and availability with leasing.</footer></main>
 <script>
 (function(){'use strict';
 const CLOUD_URL='https://firestore.googleapis.com/v1/projects/jobs-for-samantha/databases/(default)/documents/apts/state?key=AIzaSyASPGmonY68tXht5PIKcpww-eoyxEfKOmI';
@@ -194,7 +199,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function current(item){return Object.prototype.hasOwnProperty.call(state,item.id)?state[item.id]:(validMap(item.initialState)?item.initialState:{});}
 function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeLink(value){try{const u=new URL(value);return u.protocol==='http:'||u.protocol==='https:'?u.href:'';}catch(e){return '';}}
-function money(value){return typeof value==='number'&&Number.isFinite(value)?'$'+value.toLocaleString('en-US'):'Price not listed';}
+function money(value){return typeof value==='number'&&Number.isFinite(value)?amt(value):'Price not listed';}
 function dateParts(value){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(value||''));if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null;}
 function dateLabel(value){const d=dateParts(value);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Date unavailable';}
 function isNew(value){const d=dateParts(value);if(!d)return false;const now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()), added=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()), days=(today-added)/86400000;return days>=0&&days<=2;}
@@ -204,7 +209,7 @@ const PHOTO_OK=/^photos\/[A-Za-z0-9._\/-]+$/;
 const KIND={neighbor:['Same plan · nearby unit','near'],model:['Model / similar unit',''],floorplan:['Floor plan',''],property:['Property photo','']};
 function photoList(item){return Array.isArray(item.photos)?item.photos.filter(p=>p&&typeof p.src==='string'&&PHOTO_OK.test(p.src)&&p.src.indexOf('..')<0):[];}
 function photoLabel(p){if(p.exactUnit===true)return['Exact unit','exact'];return KIND[p.kind]||['Property photo',''];}
-function photosHtml(item){const ph=photoList(item);if(!ph.length)return '';let h='<div class="photos"><div class="strip" role="group" aria-label="Photos of '+esc(item.name||'listing')+'">';ph.forEach((p,i)=>{const l=photoLabel(p),cap=String(p.caption||'');h+='<button class="ph '+(p.kind==='floorplan'?'plan':'')+'" type="button" data-photo="'+i+'" aria-label="Open photo '+(i+1)+' of '+ph.length+(cap?': '+esc(cap):'')+'"><img src="'+esc(p.src)+'" alt="'+esc(cap||('Photo of '+(item.name||'apartment')))+'" loading="lazy" decoding="async"'+(i===0?'':' fetchpriority="low"')+'><span class="ph-label '+l[1]+'">'+esc(l[0])+'</span><span class="ph-cap">'+esc(cap)+(p.source==='3D tour'?' · 3D tour capture':p.source==='email'?' · from leasing email':'')+'</span></button>';});return h+'</div>'+(ph.length>1?'<span class="ph-count" aria-hidden="true">1 / '+ph.length+'</span>':'')+'</div>';}
+function photosHtml(item){const ph=photoList(item);if(!ph.length)return '<div class="no-photo">No verified photos</div>';let h='<div class="photos"><div class="strip" role="group" aria-label="Photos of '+esc(item.name||'listing')+'">';ph.forEach((p,i)=>{const l=photoLabel(p),cap=String(p.caption||'');h+='<button class="ph '+(p.kind==='floorplan'?'plan':'')+'" type="button" data-photo="'+i+'" aria-label="Open photo '+(i+1)+' of '+ph.length+(cap?': '+esc(cap):'')+'"><img src="'+esc(p.src)+'" alt="'+esc(cap||('Photo of '+(item.name||'apartment')))+'" loading="lazy" decoding="async"'+(i===0?'':' fetchpriority="low"')+'><span class="ph-label '+l[1]+'">'+esc(l[0])+'</span><span class="ph-cap">'+esc(cap)+(p.source==='3D tour'?' · 3D tour capture':p.source==='email'?' · from leasing email':'')+'</span></button>';});return h+'</div>'+(ph.length>1?'<span class="ph-count" aria-hidden="true">1 / '+ph.length+'</span>':'')+'</div>';}
 let lb=null;
 function openLightbox(item,start){const ph=photoList(item);if(!ph.length)return;closeLightbox();lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photos of '+(item.name||'listing'));let h='<div class="lb-top"><span class="lb-title">'+esc([item.name,item.unit].filter(Boolean).join(' '))+' · <span class="lb-n">'+(start+1)+' / '+ph.length+'</span></span><button class="lb-close" type="button" aria-label="Close photos">×</button></div><div class="lb-strip">';ph.forEach((p,i)=>{const l=photoLabel(p);h+='<div class="lb-item"><img src="'+esc(p.src)+'" alt="'+esc(p.caption||'')+'" decoding="async"><div class="lb-cap">'+esc(p.caption||'')+'<small>'+esc(l[0])+'</small></div></div>';});lb.innerHTML=h+'</div>'+(ph.length>1?'<button class="step prev" aria-label="Previous photo">‹</button><button class="step next" aria-label="Next photo">›</button>':'');document.body.appendChild(lb);document.body.style.overflow='hidden';const strip=lb.querySelector('.lb-strip');strip.scrollLeft=start*strip.clientWidth;
 function step(delta){
@@ -245,6 +250,9 @@ function kvList(rows){return '<dl class="kv">'+rows.map(r=>{const v=String(r[1]|
 
 // Monthly budgets, reviewed 2026-12-15. Keep source rents intact.
 const sources={
+ savoye:['Savoye expenses','https://www.udr.com/dallas-apartments/addison/savoye/apartment-expenses/'],
+ canal:['The Canal expenses','https://www.udr.com/dallas-apartments/farmers-branch/the-canal/apartment-expenses/'],
+ fiori:['Fiori expenses','https://www.udr.com/dallas-apartments/addison/fiori-on-vitruvian-park/apartment-expenses/'],
  vw:['Vitruvian West fees and utilities','https://www.udr.com/dallas-apartments/addison/vitruvian-west/apartment-expenses/'],
  plano:['Legacy Village utilities','https://www.udr.com/dallas-apartments/plano/legacy-village-apartment-homes/apartment-expenses/'],
  park:['Addison utility averages','https://www.udr.com/generatepdf/apartmentexpenses?pid=51715'],
@@ -272,7 +280,32 @@ function monthly(x,all){
  }
  if(fixed==null&&base==null)return null;
  rows.push([fixed!=null?'Rent + required fees':proxy?'Market rent estimate':'Base rent',fixed??base]);
- if(vw){
+ if(x.charges && base!=null){
+  rows=[['Base rent',base],...Object.entries(x.charges)];
+  notes.push('Recurring charges use published prices or prior estimates. Check lease-specific fees.');
+ }
+ if(x.priceBasis)notes.push(x.priceBasis+'. '+(x.leaseNote||''));
+ if(x.priceBasis&&!vw){
+  const [electric,water,gas]=x.utilities||(legacy?[85,34,0]:[85,40,0]);
+  if(!x.utilities&&!legacy)refs.push('plano','park','vw');
+  if(legacy)refs.push('plano');
+  if(x.name==='Capitol at Stonebriar')refs.push('stone','frisco');
+  if(x.name==='Addison Apartments at the Park')refs.push('park');
+  if(x.name==='The Canal')refs.push('canal');
+  if(x.name==='Fiori on Vitruvian Park')refs.push('fiori');
+  if(x.name==='Savoye')refs.push('savoye');
+  if(fixed==null){
+   rows.push(['Building fee allowance',45]);
+   notes.push('Fees unconfirmed. The $45 placeholder is based on local trash, pest and package prices. Actual fees may be higher.');
+  }
+  rows.push(['Electricity allowance',electric]);
+  if(!x.waterCovered)rows.push(['Water + sewer allowance',water]);
+  if(gas)rows.push(['Gas allowance',gas]);
+  if(x.checklist?.['Internet included']!=='yes'){
+   rows.push(['Internet allowance',50]);refs.push('net');
+   notes.push('Subtract $50 if internet is included.');
+  }
+ }else if(vw){
   refs.push('vw');
   const phaseOne=!/-II/.test(x.unit);
   if(fixed==null){
@@ -304,15 +337,15 @@ function monthly(x,all){
   if(fixed==null)notes.push('Required building fees are unknown and excluded.');
  }
  rows.push(['Renters insurance allowance',15]);
- return {rows,total:rows.reduce((n,r)=>n+r[1],0),refs,notes,proxy};
+ return {rows,total:Math.round(rows.reduce((n,r)=>n+r[1],0)*100)/100,refs,notes,proxy};
 }
 function budgetHtml(x){
  const m=x.monthly;
  if(!m)return '<div class="price">Check price</div>';
  const links=m.refs.map(k=>'<a href="'+sources[k][1]+'" target="_blank" rel="noopener noreferrer">'+sources[k][0]+' ↗</a>').join(' ');
  return '<div class="price">'+money(m.total)+' <small>/mo · est. all-in</small></div>'+
- (m.proxy?'<p class="market">Unavailable · market estimate only</p>':'')+
- '<details class="bill"><summary>'+money(m.rows[0][1])+' '+(m.proxy?'market rent':x.rentAllIn!=null?'rent + fees':'base rent')+'<span>Cost breakdown</span></summary>'+
+ (m.proxy?'<p class="market">Unavailable · market estimate only</p>':x.priceBasis?'<p class="basis">'+esc(x.unavailable?'Watchlist · check availability':x.priceBasis)+(x.rentAllIn==null&&x.name!=='Vitruvian West'?' · fees estimated':'')+'</p>':'')+
+ '<details class="bill"><summary>'+money(m.rows[0][1])+' '+(m.proxy?'market rent':m.rows[0][0].toLowerCase().replace('required ',''))+'<span>Cost breakdown</span></summary>'+
  costRows(m.rows,true)+'<div class="bill-total">Estimated monthly total <b>'+money(m.total)+'</b></div>'+
  '<p>'+esc(m.notes.join(' '))+'</p><p>One renter, before promotions. Excludes pets, optional upgrades and move-in charges. Remove $15 if insurance is already covered.</p>'+links+'</details>';
 }
@@ -377,7 +410,7 @@ const rent=x=>x.monthly?.total;
 const rate=x=>rent(x)!=null&&x.sqft>0?rent(x)/x.sqft:null;
 function compare(a,b){
  const key=order.value;
- if(!key)return 0;
+ if(!key)return Number(!!a.unavailable)-Number(!!b.unavailable);
  if(key==='name')return property(a).localeCompare(property(b));
  const metric=key.startsWith('rent')?x=>x.rentAllIn??x.baseRent:key==='rate'?rate:key==='size'||key==='small'?x=>x.sqft:rent;
  const x=metric(a),y=metric(b);
@@ -391,8 +424,8 @@ function groupCard(rows){
  let picker='';
  if(rows.length>1){
   const options=rows.map(x=>{
-   const price=rent(x)==null?(x.unavailable?'Unlisted':'Ask') : '~'+money(rent(x))+(x.unavailable?' · Unlisted':'');
-   const label=[x.unit?.split(" #")[0],x.sqft?x.sqft+' ft²':'',price,order.value==='rate'&&rate(x)!=null?'$'+rate(x).toFixed(2)+'/ft²':''].filter(Boolean).join(' · ');
+   const price=rent(x)==null?(x.unavailable?'Unlisted':'Ask') : '~'+money(rent(x))+(x.unavailable?' · Watch':'');
+   const label=[x.unit,x.sqft?x.sqft+' ft²':'',price,order.value==='rate'&&rate(x)!=null?'$'+rate(x).toFixed(2)+'/ft²':''].filter(Boolean).join(' · ');
    return '<option value="'+esc(x.id)+'"'+(x===item?' selected':'')+'>'+esc(label)+'</option>';
   }).join('');
   picker='<div class="picker"><div class="pick-head"><strong>Choose a layout</strong><span>'+(index+1)+' of '+rows.length+'</span></div><div class="pick-row"><button type="button" data-shift="-1" aria-label="Previous layout">‹</button><select aria-label="Layout at '+esc(item.name)+'">'+options+'</select><button type="button" data-shift="1" aria-label="Next layout">›</button></div></div>';
@@ -442,7 +475,7 @@ let needsPush=false,changed=false;Object.keys(remote).forEach(id=>{if(!validMap(
 if(needsPush){const snapshot=JSON.stringify(state), ts=Date.now();const condition=version?'currentDocument.updateTime='+encodeURIComponent(version):'currentDocument.exists=false';const result=await fetch(CLOUD_URL+'&'+condition,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:snapshot},updatedAt:{integerValue:String(ts)}}})});if(result.status===409||result.status===412){pending=true;}else if(!result.ok)throw Error('push failed');if(JSON.stringify(state)!==snapshot)pending=true;}
 firstPull=true;sync.textContent=pending?'Syncing…':'✓ Synced';}catch(e){firstPull=true;pending=false;sync.textContent='Saved on this device only';}finally{busy=false;if(pending&&!pushTimer)pushTimer=setTimeout(syncNow,600);}}
 syncNow();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});setInterval(()=>{if(document.visibilityState==='visible')syncNow();},20000);
-fetch('listings.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load failed');return r.json();}).then(data=>{if(!data||!Array.isArray(data.listings))throw Error('invalid listings');if(Array.isArray(data.checklistItems)&&data.checklistItems.length)checklistItems=data.checklistItems.map(String);listings=data.listings.map((item,index)=>({item,index})).filter(x=>x.item&&x.item.id!=null&&!(Number(x.item.sqft)<550 && x.item.sqft!=null && x.item.sqft!=="")).sort((a,b)=>{const ad=dateParts(a.item.dateAdded),bd=dateParts(b.item.dateAdded);return (bd?bd.getTime():0)-(ad?ad.getTime():0)||a.index-b.index;}).map(x=>x.item);listings.forEach(x=>x.monthly=monthly(x,listings));loaded=true;render();}).catch(()=>{list.innerHTML='<div class="error" role="alert">Could not load listings. Please refresh the page and try again.</div>';});
+fetch('listings.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load failed');return r.json();}).then(data=>{if(!data||!Array.isArray(data.listings))throw Error('invalid listings');if(Array.isArray(data.checklistItems)&&data.checklistItems.length)checklistItems=data.checklistItems.map(String);listings=data.listings.map((item,index)=>({item,index})).filter(x=>x.item&&x.item.id!=null&&[0,1].includes(x.item.beds)&&Number(x.item.sqft)>=550).sort((a,b)=>{const ad=dateParts(a.item.dateAdded),bd=dateParts(b.item.dateAdded);return (bd?bd.getTime():0)-(ad?ad.getTime():0)||a.index-b.index;}).map(x=>x.item);listings.forEach(x=>x.monthly=monthly(x,listings));loaded=true;render();}).catch(()=>{list.innerHTML='<div class="error" role="alert">Could not load listings. Please refresh the page and try again.</div>';});
 })();
 </script>
 </body>

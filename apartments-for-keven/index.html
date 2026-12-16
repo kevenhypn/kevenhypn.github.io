@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e5eff4">
-<title>Plano Apartment Finder</title>
+<title>Apartment search</title>
 <style>
 :root{--ink:#193143;--muted:#607587;--blue:#285f7b;--line:#dce7ed;--bg:#f3f7f9;--card:#fff}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #70aac6;outline-offset:2px}[hidden]{display:none!important}
 header{padding:calc(42px + env(safe-area-inset-top)) 22px 42px;background:linear-gradient(130deg,#e0eef4,#cbdfe9 58%,#dce9ed);text-align:center;border-radius:0 0 24px 24px}header .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:800;color:#49738a;margin:0 0 8px}h1{font-size:clamp(28px,7vw,38px);line-height:1.1;letter-spacing:-.04em;margin:0}header p:last-child{color:#506e7d;margin:12px auto 0;max-width:430px;font-size:15px}
@@ -82,14 +82,66 @@ main{max-width:700px;margin:auto;padding:8px max(14px,env(safe-area-inset-right)
 .notes{margin:0;padding-left:18px;font-size:13.5px;color:#334e5d}
 .notes li{margin:0 0 6px}
 @media(max-width:360px){.tab{font-size:10.5px}.cd-body{padding:0 15px 18px}.kv div{grid-template-columns:92px 1fr}}
+:root{--ink:#172f2b;--muted:#536964;--bg:#f5f6f2;--line:#dbe2db;--blue:#126051}
+header,.tabs,main{max-width:1200px;margin:auto;padding-inline:clamp(14px,3vw,34px)}
+header{display:flex;align-items:center;justify-content:space-between;background:none;text-align:left;padding-block:24px 18px}
+header .region{font-size:10px;font-weight:800;letter-spacing:.19em;color:var(--blue);margin:0 0 5px}
+h1{font-size:clamp(26px,4vw,34px)}
+.sync{color:var(--muted);max-width:30%}
+.tabs{background:var(--bg);padding-block:6px}
+.tabbar{box-shadow:none;border-radius:13px}
+.tab{font-size:14px;flex:1 0 auto;padding:4px 8px;color:var(--muted)}
+.tab[aria-selected=true],.listing-link{background:var(--blue)}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:6px 0 18px}
+.filters select,#query{min-width:0;border:1px solid #cfdad4;border-radius:11px;background-color:white;color:var(--ink);font:inherit;font-size:15px;padding:0 12px;height:44px}
+.toggles{grid-column:1/-1;display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.toggles label{display:flex;gap:6px;align-items:center;min-height:34px;cursor:pointer}
+.toggles input{margin:0;accent-color:var(--blue);width:17px;height:17px}
+#clear{margin-left:auto;color:var(--blue);border:0;background:none;min-height:34px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:20px;align-items:start}
+#list.comparison{grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr))}
+#list .empty{grid-column:1/-1}
+.card{min-width:0;margin:0;overflow:hidden;box-shadow:0 3px 10px #182c2307}
+.card:not(.cd){padding:16px;max-width:560px;width:100%}
+.card:not(.cd) .photos{margin:-16px -16px 14px}
+.ph{min-width:0;aspect-ratio:16/9;background:white}
+.ph.plan img{object-fit:contain;padding:6px}
+.ph-cap,.card:not(.cd) .badges{display:none}
+.card h3{font-size:19px}
+.area{margin:3px 0 8px;color:var(--muted);font-size:13px}
+.heart{background:white;color:var(--blue);border-radius:50%}
+.heart.on{background:#fff1ef;color:#b33348;border-color:#f6d3d8}
+.price-block{padding:0;border:0}
+.price{font-size:23px}.price small{font-size:13px;color:var(--muted)}
+.facts{font-size:13px;margin:5px 0 12px}
+details{border-block:1px solid var(--line);margin-bottom:13px}
+summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);padding:13px 0}
+summary span{float:right;color:var(--muted);font-weight:500;font-size:12px}
+.links a,.actions button{min-height:44px;border-radius:10px;font-size:14px}
+.actions{margin-top:8px}.tour-link{color:var(--blue);border-color:var(--blue)}
+@media(max-width:650px){
+.filters{grid-template-columns:1fr 1fr;gap:8px}
+#query{grid-column:1/-1;font-size:16px}.filters select{font-size:14px}
+.toggles{font-size:12px;gap:8px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;padding:4px 2px;gap:2px}
+.tab .count{font-size:10px;line-height:16px}
+header{padding-block:16px 8px}.filters{margin:0 0 10px}
+}
+.step{position:absolute;top:48%;background:#102522bc;color:white;border:1px solid #ffffff80;width:46px;height:46px;border-radius:50%;font:30px/1 system-ui}.prev{left:10px}.next{right:10px}
 </style>
 </head>
 <body>
-<header><p class="eyebrow">Find your next place</p><h1>Plano Apartment Finder</h1><p>A little more clarity for your apartment search.</p></header>
+<header><div><p class="region">NORTH TEXAS</p><h1>Apartment search</h1></div><span class="sync" id="sync" aria-live="polite">Syncing…</span></header>
 <nav class="tabs" aria-label="Listing categories"><div class="tabbar" role="tablist" aria-label="Listing categories">
 <button class="tab" type="button" role="tab" data-tab="all">All <span class="count">0</span></button><button class="tab" type="button" role="tab" data-tab="contenders">Contenders <span class="count">0</span></button><button class="tab" type="button" role="tab" data-tab="shortlist">Shortlist <span class="count">0</span></button><button class="tab" type="button" role="tab" data-tab="contacted">Contacted <span class="count">0</span></button><button class="tab" type="button" role="tab" data-tab="passed">Passed <span class="count">0</span></button>
-</div><p class="sync" id="sync" aria-live="polite">Syncing…</p></nav>
-<main><div class="section-head"><h2 id="section-title">All listings</h2><p id="section-count"></p></div><div id="list" role="tabpanel" aria-live="polite"><div class="empty">Loading listings…</div></div><footer>Prices are all-in monthly (rent + required fees) before electric. Verify with each property.</footer></main>
+</div></nav>
+<main>
+<div class="filters">
+<input type="search" id="query" aria-label="Search listings" placeholder="Property, area or unit">
+<select aria-label="Bedrooms" id="beds"><option value="">Any beds</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="unknown">Unspecified</option></select>
+<select aria-label="Sort listings" id="order"><option value="">Newest first</option><option value="price">Lowest price</option><option value="size">Largest first</option></select>
+<div class="toggles"><label><input type="checkbox" id="budget"> Under $1,500 all-in</label><label><input type="checkbox" id="listed"> Listed units only</label><button type="button" id="clear">Reset</button></div>
+</div><div class="section-head"><h2 id="section-title">All listings</h2><p id="section-count"></p></div><div id="list" role="tabpanel" aria-live="polite"><div class="empty">Loading listings…</div></div><footer>All-in includes required monthly fees before electricity. Base rent excludes fees. Confirm rates and availability with leasing.</footer></main>
 <script>
 (function(){'use strict';
 const CLOUD_URL='https://firestore.googleapis.com/v1/projects/jobs-for-samantha/databases/(default)/documents/apts/state?key=AIzaSyASPGmonY68tXht5PIKcpww-eoyxEfKOmI';
@@ -113,9 +165,16 @@ const PHOTO_OK=/^photos\/[A-Za-z0-9._\/-]+$/;
 const KIND={neighbor:['Same plan · nearby unit','near'],model:['Model / similar unit',''],floorplan:['Floor plan',''],property:['Property photo','']};
 function photoList(item){return Array.isArray(item.photos)?item.photos.filter(p=>p&&typeof p.src==='string'&&PHOTO_OK.test(p.src)&&p.src.indexOf('..')<0):[];}
 function photoLabel(p){if(p.exactUnit===true)return['Exact unit','exact'];return KIND[p.kind]||['Property photo',''];}
-function photosHtml(item){const ph=photoList(item);if(!ph.length)return '';let h='<div class="photos"><div class="strip" role="group" aria-label="Photos of '+esc(item.name||'listing')+'">';ph.forEach((p,i)=>{const l=photoLabel(p),cap=String(p.caption||'');h+='<button class="ph" type="button" data-photo="'+i+'" aria-label="Open photo '+(i+1)+' of '+ph.length+(cap?': '+esc(cap):'')+'"><img src="'+esc(p.src)+'" alt="'+esc(cap||('Photo of '+(item.name||'apartment')))+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async"'+(i===0?'':' fetchpriority="low"')+'><span class="ph-label '+l[1]+'">'+esc(l[0])+'</span><span class="ph-cap">'+esc(cap)+(p.source==='3D tour'?' · 3D tour capture':p.source==='email'?' · from leasing email':'')+'</span></button>';});return h+'</div>'+(ph.length>1?'<span class="ph-count" aria-hidden="true">1 / '+ph.length+'</span>':'')+'</div>';}
+function photosHtml(item){const ph=photoList(item);if(!ph.length)return '';let h='<div class="photos"><div class="strip" role="group" aria-label="Photos of '+esc(item.name||'listing')+'">';ph.forEach((p,i)=>{const l=photoLabel(p),cap=String(p.caption||'');h+='<button class="ph '+(p.kind==='floorplan'?'plan':'')+'" type="button" data-photo="'+i+'" aria-label="Open photo '+(i+1)+' of '+ph.length+(cap?': '+esc(cap):'')+'"><img src="'+esc(p.src)+'" alt="'+esc(cap||('Photo of '+(item.name||'apartment')))+'" loading="lazy" decoding="async"'+(i===0?'':' fetchpriority="low"')+'><span class="ph-label '+l[1]+'">'+esc(l[0])+'</span><span class="ph-cap">'+esc(cap)+(p.source==='3D tour'?' · 3D tour capture':p.source==='email'?' · from leasing email':'')+'</span></button>';});return h+'</div>'+(ph.length>1?'<span class="ph-count" aria-hidden="true">1 / '+ph.length+'</span>':'')+'</div>';}
 let lb=null;
-function openLightbox(item,start){const ph=photoList(item);if(!ph.length)return;closeLightbox();lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photos of '+(item.name||'listing'));let h='<div class="lb-top"><span class="lb-title">'+esc([item.name,item.unit].filter(Boolean).join(' '))+' · <span class="lb-n">'+(start+1)+' / '+ph.length+'</span></span><button class="lb-close" type="button" aria-label="Close photos">×</button></div><div class="lb-strip">';ph.forEach((p,i)=>{const l=photoLabel(p);h+='<div class="lb-item"><img src="'+esc(p.src)+'" alt="'+esc(p.caption||'')+'" decoding="async"><div class="lb-cap">'+esc(p.caption||'')+'<small>'+esc(l[0])+'</small></div></div>';});lb.innerHTML=h+'</div>';document.body.appendChild(lb);document.body.style.overflow='hidden';const strip=lb.querySelector('.lb-strip');strip.scrollLeft=start*strip.clientWidth;strip.addEventListener('scroll',()=>{const i=Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth));lb.querySelector('.lb-n').textContent=(i+1)+' / '+ph.length;},{passive:true});lb.addEventListener('click',e=>{if(e.target.closest('.lb-close')||e.target.classList.contains('lb-item')||e.target.classList.contains('lb-strip'))closeLightbox();});lb.querySelector('.lb-close').focus();}
+function openLightbox(item,start){const ph=photoList(item);if(!ph.length)return;closeLightbox();lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photos of '+(item.name||'listing'));let h='<div class="lb-top"><span class="lb-title">'+esc([item.name,item.unit].filter(Boolean).join(' '))+' · <span class="lb-n">'+(start+1)+' / '+ph.length+'</span></span><button class="lb-close" type="button" aria-label="Close photos">×</button></div><div class="lb-strip">';ph.forEach((p,i)=>{const l=photoLabel(p);h+='<div class="lb-item"><img src="'+esc(p.src)+'" alt="'+esc(p.caption||'')+'" decoding="async"><div class="lb-cap">'+esc(p.caption||'')+'<small>'+esc(l[0])+'</small></div></div>';});lb.innerHTML=h+'</div>'+(ph.length>1?'<button class="step prev" aria-label="Previous photo">‹</button><button class="step next" aria-label="Next photo">›</button>':'');document.body.appendChild(lb);document.body.style.overflow='hidden';const strip=lb.querySelector('.lb-strip');strip.scrollLeft=start*strip.clientWidth;
+function step(delta){
+ const width=strip.clientWidth;
+ strip.scrollLeft=((Math.round(strip.scrollLeft/width)+delta+ph.length)%ph.length)*width;
+}
+lb.querySelectorAll('.step').forEach(b=>b.onclick=()=>step(b.classList.contains('prev')?-1:1));
+lb.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
+strip.addEventListener('scroll',()=>{if(!lb)return;const i=Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth));lb.querySelector('.lb-n').textContent=(i+1)+' / '+ph.length;},{passive:true});lb.addEventListener('click',e=>{if(e.target.closest('.lb-close')||e.target.classList.contains('lb-item')||e.target.classList.contains('lb-strip'))closeLightbox();});lb.querySelector('.lb-close').focus();}
 function closeLightbox(){if(lb){lb.remove();lb=null;document.body.style.overflow='';}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 list.addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;const node=b.closest('.card'),item=listings.find(x=>String(x.id)===node.dataset.id);if(item)openLightbox(item,+b.dataset.photo||0);});
@@ -148,7 +207,8 @@ function kvList(rows){return '<dl class="kv">'+rows.map(r=>{const v=String(r[1]|
 function contenderCard(item){const s=current(item),D=validMap(item.contenderDetails)?item.contenderDetails:{},title=[item.name,item.unit].filter(Boolean).join(' '),C=validMap(D.costs)?D.costs:{};
 let h='<article class="card cd'+(s.passed?' dimmed':'')+'" data-id="'+esc(item.id)+'">'+photosHtml(item)+'<div class="cd-body">';
 h+='<div class="card-top"><div><div class="badges"><span class="added contender-badge">★ Contender</span>'+(isNew(item.dateAdded)?'<span class="new">New</span>':'')+'</div><h3>'+esc(title)+'</h3><p class="cd-addr">'+esc(D.address||item.area||'')+'</p></div><button class="heart'+(s.fav?' on':'')+'" data-action="heart" type="button" aria-pressed="'+!!s.fav+'" aria-label="'+(s.fav?'Remove from shortlist':'Add to shortlist')+': '+esc(title)+'">'+(s.fav?'♥':'♡')+'</button></div>';
-h+='<div class="cd-hero"><div class="cd-stat hot"><div class="k">Fixed monthly</div><div class="v">'+esc(money(typeof C.fixedTotal==='number'?C.fixedTotal:item.rentAllIn))+'</div><div class="s">rent + all mandatory fees</div></div><div class="cd-stat"><div class="k">Est. total / mo</div><div class="v">'+esc(C.totalRange||'—')+'</div><div class="s">with utilities<span class="est">estimate</span></div></div>'+(C.specialRange?'<div class="cd-stat wide"><div class="k">Est. total with special, averaged over 12 months</div><div class="v">'+esc(C.specialRange)+'<span class="est">estimate</span></div><div class="s">'+esc(C.specialNote||'')+'</div></div>':'')+'</div>';
+if(item.baseRent&&!C.fixedTotal)h+='<div class="price">'+money(item.baseRent)+' <small>/mo base · fees extra</small></div>';
+else h+='<div class="cd-hero"><div class="cd-stat hot"><div class="k">Fixed monthly</div><div class="v">'+esc(money(typeof C.fixedTotal==='number'?C.fixedTotal:item.rentAllIn))+'</div><div class="s">rent + all mandatory fees</div></div><div class="cd-stat"><div class="k">Est. total / mo</div><div class="v">'+esc(C.totalRange||'—')+'</div><div class="s">with utilities<span class="est">estimate</span></div></div>'+(C.specialRange?'<div class="cd-stat wide"><div class="k">Est. total with special, averaged over 12 months</div><div class="v">'+esc(C.specialRange)+'<span class="est">estimate</span></div><div class="s">'+esc(C.specialNote||'')+'</div></div>':'')+'</div>';
 if(D.headline)h+='<p class="cd-expire">'+esc(D.headline)+'</p>';
 if(D.photoNote)h+='<p class="note">'+esc(D.photoNote)+'</p>';
 h+='<h4>Checklist</h4>'+ckFull(item);
@@ -176,16 +236,40 @@ return h+'</div></article>';
 
 function card(item){const s=current(item), title=[item.name,item.unit].filter(Boolean).join(' '), link=safeLink(item.link), drive=String(item.driveMin||'Not listed').trim(), reason=String(s.reason||'').trim();
 let html='<article class="card'+(s.passed?' dimmed':'')+'" data-id="'+esc(item.id)+'">'+photosHtml(item)+'<div class="card-top"><div><div class="badges"><span class="added">Added '+esc(dateLabel(item.dateAdded))+'</span>'+(isNew(item.dateAdded)?'<span class="new">New</span>':'')+'</div><h3>'+esc(title)+'</h3><p class="area">'+esc(item.area||'Area not listed')+'</p></div><button class="heart'+(s.fav?' on':'')+'" data-action="heart" type="button" aria-pressed="'+!!s.fav+'" aria-label="'+(s.fav?'Remove from shortlist':'Add to shortlist')+': '+esc(title)+'">'+(s.fav?'♥':'♡')+'</button></div>';
-html+='<div class="price-block"><div class="price">'+esc(money(item.rentAllIn))+(typeof item.rentAllIn==='number'?'<small>/mo all-in</small>':'')+'</div><p class="price-caption">rent + required fees, before electric</p>'+(item.promo&&item.promo.text?'<span class="promo">'+esc(item.promo.text)+(typeof item.promo.effectivePrice==='number'&&Number.isFinite(item.promo.effectivePrice)?' · ≈ '+esc(money(item.promo.effectivePrice))+'/mo effective':'')+'</span>':'')+'</div>';
-html+=ckChips(item);
+const price=item.rentAllIn??item.baseRent;
+html+='<div class="price-block"><div class="price">'+(price!=null?money(price)+' <small>'+(item.rentAllIn!=null?'/mo all-in':'/mo base · fees extra')+'</small>':item.unavailable?'No units listed':'Check price')+'</div>' +(item.promo&&item.promo.text?'<span class="promo">'+esc(item.promo.text)+(typeof item.promo.effectivePrice==='number'&&Number.isFinite(item.promo.effectivePrice)?' · ≈ '+esc(money(item.promo.effectivePrice))+'/mo effective':'')+'</span>':'')+'</div>';
+const facts=[item.beds!=null?(item.beds?item.beds+' bed':'Studio')+' · '+item.baths+' bath':'',item.sqft?item.sqft+' sq ft':'',item.unavailable?'':item.moveIn,item.driveMin?item.driveMin+' drive':''];
+html+='<p class="facts">'+facts.filter(Boolean).map(esc).join(' · ')+'</p>';
+const matches=checklistOf(item).filter(r=>r.v.s==='yes').length;
+html+='<details><summary>Details &amp; checklist <span>'+matches+' / '+checklistItems.length+' confirmed</span></summary>'+ckChips(item);
 html+='<dl class="details">'+detail('Size',item.sqft?String(item.sqft)+' sq ft':'Not listed')+detail('Move-in',item.moveIn)+detail('Kitchen',item.kitchen,true)+detail('Washer / dryer',item.washerDryer,true)+detail('Garage',item.garage,true)+detail('Estimated drive',drive==='Not listed'?drive:(/^[~≈]/.test(drive)?drive:'~'+drive)+' to JPMC Plano',true)+'</dl>'+(item.leaseNote?'<p class="lease">'+esc(item.leaseNote)+'</p>':'');
-if(s.passed)html+='<div class="passed-info"><strong>Passed</strong> · '+esc(reason||'No reason given')+'</div>';
+html+='</details>';if(s.passed)html+='<div class="passed-info"><strong>Passed</strong> · '+esc(reason||'No reason given')+'</div>';
 const tour=safeLink(item.tourUrl);if(link||tour)html+='<div class="links">'+(link?'<a class="listing-link" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">View listing ↗</a>':'')+(tour?'<a class="tour-link" href="'+esc(tour)+'" target="_blank" rel="noopener noreferrer">3D tour ↗</a>':'')+'</div>';
 html+='<div class="actions"><button class="action contact'+(s.contacted?' on':'')+'" data-action="contact" type="button" aria-pressed="'+!!s.contacted+'">'+(s.contacted?'☑':'☐')+' Contacted</button>'+(s.passed?'<button class="action pass" data-action="undo" type="button">Undo</button>':'<button class="action pass" data-action="pass" type="button">Pass</button>')+'</div>';
 if(openForm===item.id&&!s.passed){html+='<form class="pass-form"><p>What wasn’t a fit?</p><div class="chips">'+['Too pricey','Dated kitchen','No in-unit W/D','Too far','Bad reviews'].map(x=>'<button class="chip" type="button" data-action="chip" data-reason="'+esc(x)+'" aria-pressed="'+(selectedReason===x)+'">'+esc(x)+'</button>').join('')+'</div><input name="reason" type="text" placeholder="Other reason" aria-label="Other reason" maxlength="500"><div class="form-actions"><button class="action" data-action="cancel" type="button">Cancel</button><button class="action save" type="submit">Save</button></div></form>';}
 return html+'</article>';}
-function render(){tabs.forEach(b=>{const t=b.dataset.tab;let n=listings.filter(item=>{const s=current(item);return t==='contenders'?item.contender===true:t==='passed'?!!s.passed:t==='all'?!s.passed:t==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;}).length;b.setAttribute('aria-selected',String(t===tab));b.querySelector('.count').textContent=n;});document.getElementById('section-title').textContent=names[tab];if(!loaded)return;const visible=listings.filter(item=>{const s=current(item);return tab==='contenders'?item.contender===true:tab==='passed'?!!s.passed:tab==='all'?!s.passed:tab==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;});document.getElementById('section-count').textContent=visible.length+' '+(visible.length===1?'place':'places');const keep={};list.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.strip');if(st&&st.scrollLeft)keep[c.dataset.id]=st.scrollLeft;});list.innerHTML=visible.length?visible.map(tab==='contenders'?contenderCard:card).join(''):'<div class="empty">'+({all:'No active listings right now.',contenders:'No contenders yet.',shortlist:'No shortlisted places yet. Tap a heart to save one.',contacted:'No places marked contacted yet.',passed:'No passed places yet.'})[tab]+'</div>';Object.keys(keep).forEach(id=>{const c=list.querySelector('.card[data-id="'+id.replace(/"/g,'')+'"] .strip');if(c){c.style.scrollSnapType='none';c.scrollLeft=keep[id];c.style.scrollSnapType='';const cc=c.parentNode.querySelector('.ph-count');if(cc)cc.textContent=(Math.round(keep[id]/Math.max(1,c.clientWidth))+1)+' / '+c.querySelectorAll('.ph').length;}});}
-function setTab(){const hash=location.hash.slice(1).toLowerCase();tab=Object.prototype.hasOwnProperty.call(names,hash)?hash:'all';openForm=null;render();}
+const get=id=>document.getElementById(id),q=get('query'),beds=get('beds'),order=get('order'),budget=get('budget'),listed=get('listed');
+function resetFilters(){q.value=beds.value=order.value='';budget.checked=listed.checked=false;render();}
+get('clear').onclick=resetFilters;
+q.oninput=beds.onchange=order.onchange=budget.onchange=listed.onchange=()=>render();
+function matchesFilters(x){
+ const text=[x.name,x.unit,x.area,x.id].join(' ').toLowerCase();
+ return q.value.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word))
+ && (!beds.value||String(x.beds??'unknown')===beds.value)
+ && (!budget.checked||(typeof x.rentAllIn==='number'&&x.rentAllIn<1500))
+ && (!listed.checked||!x.unavailable);
+}
+function render(){
+ list.classList.toggle('comparison',tab==='contenders');
+ const expanded=new Set(Array.from(list.querySelectorAll('details[open]'),d=>d.closest('article').dataset.id));
+tabs.forEach(b=>{const t=b.dataset.tab;let n=listings.filter(item=>{const s=current(item);return t==='contenders'?item.contender===true:t==='passed'?!!s.passed:t==='all'?!s.passed:t==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;}).length;b.setAttribute('aria-selected',String(t===tab));b.querySelector('.count').textContent=n;});document.getElementById('section-title').textContent=names[tab];if(!loaded)return;const visible=listings.filter(item=>{const s=current(item);return tab==='contenders'?item.contender===true:tab==='passed'?!!s.passed:tab==='all'?!s.passed:tab==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;});
+const total=visible.length;
+const filtered=visible.filter(matchesFilters);
+if(order.value==='price')filtered.sort((a,b)=>(a.rentAllIn??a.baseRent??Infinity)-(b.rentAllIn??b.baseRent??Infinity));
+if(order.value==='size')filtered.sort((a,b)=>(b.sqft||0)-(a.sqft||0));
+document.getElementById('section-count').textContent=filtered.length+(filtered.length===total?'':' of '+total)+(total===1?' listing':' listings');const keep={};list.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.strip');if(st&&st.scrollLeft)keep[c.dataset.id]=st.scrollLeft;});list.innerHTML=filtered.length?filtered.map(tab==='contenders'?contenderCard:card).join(''):'<div class="empty">'+(total?'No matches. Try resetting the filters.':{all:'No active listings right now.',contenders:'No contenders yet.',shortlist:'No shortlisted places yet. Tap a heart to save one.',contacted:'No places marked contacted yet.',passed:'No passed places yet.'})[tab]+'</div>';list.querySelectorAll('details').forEach(d=>{if(expanded.has(d.closest('article').dataset.id))d.open=true;});
+Object.keys(keep).forEach(id=>{const c=list.querySelector('.card[data-id="'+id.replace(/"/g,'')+'"] .strip');if(c){c.style.scrollSnapType='none';c.scrollLeft=keep[id];c.style.scrollSnapType='';const cc=c.parentNode.querySelector('.ph-count');if(cc)cc.textContent=(Math.round(keep[id]/Math.max(1,c.clientWidth))+1)+' / '+c.querySelectorAll('.ph').length;}});}
+function setTab(){const hash=location.hash.slice(1).toLowerCase();tab=Object.prototype.hasOwnProperty.call(names,hash)?hash:'all';openForm=null;resetFilters();window.scrollTo(0,0);}
 tabs.forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.tab;if(location.hash.slice(1)===next){setTab();}else location.hash=next;}));window.addEventListener('hashchange',setTab);setTab();
 function notify(text){try{fetch(NTFY_URL,{method:'POST',body:'Apartment finder\n'+text}).catch(()=>{});}catch(e){}}
 function change(item,patch,message){const old=current(item), prev=Number(old.t)||0;state[item.id]={fav:!!old.fav,contacted:!!old.contacted,passed:!!old.passed,reason:String(old.reason||''),t:Math.max(Date.now(),prev+1),...patch};save();pending=true;schedulePush();notify(message);render();}

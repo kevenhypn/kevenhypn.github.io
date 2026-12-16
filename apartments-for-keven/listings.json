@@ -1,160 +1,307 @@
-{
-  "updated": "2026-12-15",
-  "listings": [
-    {
-      "id": "towns-of-chapel-hill-2621",
-      "name": "Towns of Chapel Hill",
-      "unit": "#2621",
-      "area": "West Plano",
-      "rentAllIn": 1288,
-      "promo": {
-        "text": "4 weeks free",
-        "effectivePrice": 1197
+[... earlier output omitted: 254 lines, 9574 characters dropped from the start ...]
+          [
+            "Washer / dryer",
+            "Included, full-size top-load set in a laundry closet"
+          ],
+          [
+            "Other in-unit",
+            "Walk-in closet, patio/balcony"
+          ],
+          [
+            "Lease",
+            "12 months, Jan 15, 2027 to Jan 10, 2028. Same rate for 12 or 15 months (per leasing call)"
+          ],
+          [
+            "Move-in",
+            "Jan 15, 2027"
+          ],
+          [
+            "Special",
+            "Pre-Lease: $1,000 off 1st month's rent, only if fully approved. No same-day tour required (per leasing call)"
+          ],
+          [
+            "Quote",
+            "#2330906, issued Dec 15, 2026, expires Dec 17, 2026"
+          ],
+          [
+            "Google rating",
+            "3.5 stars from 414 reviews"
+          ],
+          [
+            "Management",
+            "Knightvest"
+          ]
+        ],
+        "drives": [
+          {
+            "to": "Work (JPMC Plano)",
+            "miles": 5.9,
+            "freeFlowMin": 10,
+            "rushMin": "13–17",
+            "note": "Rush-hour range is the earlier estimate for an 8:30 AM arrival"
+          },
+          {
+            "to": "Samantha's (Irving)",
+            "miles": 18.5,
+            "freeFlowMin": 24,
+            "rushMin": "30–38",
+            "note": "Rough rush-hour estimate"
+          }
+        ],
+        "driveSource": "Free-flow driving times and miles from OSRM routing. Rush-hour ranges are rough estimates.",
+        "costs": {
+          "fixed": [
+            [
+              "Base rent",
+              1179
+            ],
+            [
+              "Internet (included)",
+              70
+            ],
+            [
+              "Valet trash",
+              35
+            ],
+            [
+              "Property protection",
+              22
+            ],
+            [
+              "Community fee",
+              15
+            ],
+            [
+              "Technology package",
+              15
+            ],
+            [
+              "Pest control",
+              5
+            ],
+            [
+              "Utility government admin fee",
+              3
+            ],
+            [
+              "Stormwater admin fee",
+              3
+            ],
+            [
+              "Trash admin fee",
+              3
+            ]
+          ],
+          "fixedTotal": 1350,
+          "fixedNote": "Mandatory monthly fees add up to $171, so the Total Monthly Leasing Price on the quote is $1,350.",
+          "variable": [
+            [
+              "Water and sewer",
+              "~$40–60",
+              "Estimate: typical 1BR, not a Benton figure. Billed as variable on the quote"
+            ],
+            [
+              "Electric",
+              "~$80–130",
+              "Estimate: typical 1BR, not a Benton figure. Paid to your own provider; higher in summer"
+            ],
+            [
+              "RentPlus credit reporting",
+              "$10",
+              "Auto-enrolled, can opt out"
+            ],
+            [
+              "Stormwater",
+              "Varies",
+              "Variable on the quote, amount not listed"
+            ],
+            [
+              "Environmental cleanup fee",
+              "Varies",
+              "Variable on the quote, amount not listed"
+            ]
+          ],
+          "totalRange": "~$1,470–1,550",
+          "totalNote": "Fixed $1,350 + estimated water/sewer and electric + $10 RentPlus if kept. Small variable stormwater and cleanup fees not included.",
+          "specialNote": "$1,000 off the first full month ≈ $83/mo averaged over 12 months, which brings the estimated total to about $1,390–1,470/mo.",
+          "specialRange": "~$1,390–1,470",
+          "insuranceNote": "Ask whether the $22 property protection covers renters insurance. If it doesn't, add about $10–15/mo for your own policy.",
+          "schedule": [
+            [
+              "Jan 2027",
+              "$740.33",
+              "prorated"
+            ],
+            [
+              "Feb 2027",
+              "$171.00",
+              ""
+            ],
+            [
+              "Mar–Dec 2027",
+              "$1,350.00",
+              "each month"
+            ],
+            [
+              "Jan 2028",
+              "$435.48",
+              ""
+            ]
+          ],
+          "scheduleNote": "From the quote. Includes base rent and Benton fees, excludes variable fees.",
+          "oneTime": [
+            [
+              "Application / screening fee",
+              50.72
+            ],
+            [
+              "Admin fee",
+              257.55
+            ],
+            [
+              "Deposit",
+              0
+            ]
+          ],
+          "oneTimeTotal": 308.27,
+          "oneTimeNote": "Deposit is $0, but the quote says additional deposits may be required. Pet fee is $350 per pet (not applicable).",
+          "addons": [
+            [
+              "Detached, breezeway or building garage",
+              "$150/mo"
+            ],
+            [
+              "Carport",
+              "$50/mo"
+            ],
+            [
+              "Storage",
+              "$30/mo"
+            ]
+          ],
+          "addonsNote": "No attached garage on this unit (per leasing call). Parking selections aren't guaranteed.",
+          "situational": [
+            [
+              "Conditional admin fee (depends on credit)",
+              "$250 one-time"
+            ],
+            [
+              "Late fee (after the 4th)",
+              "$117.90"
+            ],
+            [
+              "Lease termination fee (200% of rent)",
+              "$2,358"
+            ],
+            [
+              "Reletting fee (85% of rent)",
+              "$1,002.15"
+            ],
+            [
+              "Mid-term transfer",
+              "$750"
+            ],
+            [
+              "End-of-lease transfer",
+              "$250"
+            ],
+            [
+              "Month-to-month",
+              "$500/mo"
+            ],
+            [
+              "Short-term lease, 6–11 months",
+              "$75/mo"
+            ],
+            [
+              "Short-term lease, 3–5 months",
+              "$200/mo"
+            ],
+            [
+              "Roommate change",
+              "$250 per person"
+            ],
+            [
+              "Returned payment (NSF)",
+              "$50"
+            ],
+            [
+              "Paper statement",
+              "$1.25/mo"
+            ]
+          ]
+        },
+        "amenities": [
+          "24-hour package lockers",
+          "Community clubhouse",
+          "Grilling stations",
+          "Covered parking",
+          "Dog park",
+          "Fitness center",
+          "Garages",
+          "Java bar",
+          "Landscaped courtyards",
+          "Outdoor lounge",
+          "Resort-style pool",
+          "Spruce lifestyle services",
+          "Strength training free weights"
+        ],
+        "contact": [
+          [
+            "Leasing agent",
+            "Daviana Navas Arca"
+          ],
+          [
+            "Office phone",
+            "(817) 772-8768"
+          ],
+          [
+            "Office hours",
+            "Mon–Fri 9–6, Sat 10–5, closed Sunday (Central)"
+          ],
+          [
+            "Website",
+            "https://www.bentonluxuryliving.com"
+          ],
+          [
+            "Virtual tours",
+            "https://www.bentonluxuryliving.com/apartments/tx/dallas/virtual-tours"
+          ]
+        ],
+        "notes": [
+          "Leasing call on Dec 15: Daviana confirmed the unit details and offered a virtual tour.",
+          "Daviana emailed the quote and 14 photos on Dec 15 at 4:37 PM ET. The photos show a unit with the same floor plan and renovations as #1427, not #1427 itself.",
+          "The quote misspells the name and has the wrong phone number. Have Benton fix both before applying.",
+          "The quote expires Dec 17, 2026."
+        ],
+        "photoNote": "Photos 1–14 are from Benton's leasing email and show a unit with the same floor plan and renovations as #1427. Photos 15–16 are older listing photos (balcony and pool)."
       },
-      "sqft": 825,
-      "moveIn": "Available now",
-      "kitchen": "Renovated finishes in select units only — unconfirmed for this unit",
-      "washerDryer": "Not confirmed",
-      "garage": "Direct-access garage in some units",
-      "driveMin": "12–15 min",
-      "link": "https://www.zillow.com/apartments/plano-tx/towns-of-chapel-hill/5XkddP/",
-      "dateAdded": "2026-12-15",
-      "photos": [
-        {
-          "src": "photos/towns-of-chapel-hill-2621/1.svg",
-          "caption": "Kitchen",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": {
+          "status": "extra",
+          "price": "$150/mo"
         },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/2.svg",
-          "caption": "Kitchen (white cabinets, granite)",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/3.svg",
-          "caption": "Living room and stairs",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/4.svg",
-          "caption": "Living room with fireplace",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/5.svg",
-          "caption": "Bedroom",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/6.svg",
-          "caption": "Fitness center",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "property"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/7.svg",
-          "caption": "Clubhouse sunroom",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "property"
-        },
-        {
-          "src": "photos/towns-of-chapel-hill-2621/8.svg",
-          "caption": "Courtyard walkway",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "property"
-        }
-      ]
-    },
-    {
-      "id": "benton-1427",
-      "name": "Benton",
-      "unit": "#1427",
-      "area": "Dallas Pkwy at Frankford",
-      "rentAllIn": 1350,
-      "promo": {
-        "text": "6 weeks free if you lease the day you tour",
-        "effectivePrice": 1267
-      },
-      "sqft": 838,
-      "moveIn": "Jan 15",
-      "kitchen": "Quartz or granite counters",
-      "washerDryer": "Not confirmed",
-      "garage": "Attached garage in select homes",
-      "driveMin": "13–17 min",
-      "link": "https://hotpads.com/benton-dallas-tx-75287-sm3pb0/pad",
-      "dateAdded": "2026-12-15",
-      "photos": [
-        {
-          "src": "photos/benton-1427/1.svg",
-          "caption": "Kitchen and living, plan A1Q (3D tour)",
-          "source": "3D tour",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/2.svg",
-          "caption": "Kitchen, renovated model",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/3.svg",
-          "caption": "Kitchen range and fridge",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/4.svg",
-          "caption": "Living room",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/5.svg",
-          "caption": "Bedroom",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/6.svg",
-          "caption": "Bathroom",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/7.svg",
-          "caption": "Balcony",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "model"
-        },
-        {
-          "src": "photos/benton-1427/8.svg",
-          "caption": "Pool",
-          "source": "listing",
-          "exactUnit": false,
-          "kind": "property"
-        }
-      ],
-      "tourUrl": "https://www.bentonluxuryliving.com/apartments/tx/dallas/virtual-tours"
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "yes",
+        "Valet trash": "yes",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "thousand-oaks-austin-ranch-0207",
@@ -215,7 +362,33 @@
           "kind": "property"
         }
       ],
-      "tourUrl": "https://my.matterport.com/show/?m=anhjs3vQZGb"
+      "tourUrl": "https://my.matterport.com/show/?m=anhjs3vQZGb",
+      "checklist": {
+        "Modern/renovated kitchen": "no",
+        "Stainless appliances": "no",
+        "Granite/quartz counters": "no",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": {
+          "status": "extra",
+          "price": "$125/mo"
+        },
+        "Covered parking": "unknown",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "birchstone-west-plano-31-3104",
@@ -285,7 +458,33 @@
           "exactUnit": false,
           "kind": "property"
         }
-      ]
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "unknown",
+        "Stainless appliances": "unknown",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": {
+          "status": "extra",
+          "price": "$50/mo rental"
+        },
+        "Garage": "no",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "unknown",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "creekside-121-1518",
@@ -355,7 +554,30 @@
           "exactUnit": false,
           "kind": "property"
         }
-      ]
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "unknown",
+        "Garage": "no",
+        "Covered parking": "unknown",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "unknown",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "unknown",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "legacy-village-le-2223",
@@ -434,7 +656,30 @@
           "kind": "property"
         }
       ],
-      "tourUrl": "https://my.matterport.com/show/?m=7PUaPiDeeXb"
+      "tourUrl": "https://my.matterport.com/show/?m=7PUaPiDeeXb",
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "mission-gate-05303",
@@ -502,7 +747,30 @@
           "kind": "property"
         }
       ],
-      "tourUrl": "https://tour.tourbuilder.com/?id=tour&tour=6987ce5409137b19e1724468"
+      "tourUrl": "https://tour.tourbuilder.com/?id=tour&tour=6987ce5409137b19e1724468",
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "unknown",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "unknown"
+      }
     },
     {
       "id": "cortland-one-twenty-one-1333",
@@ -580,7 +848,30 @@
           "kind": "property"
         }
       ],
-      "tourUrl": "https://a.peek.us/viewer?token=lOCZsc142v"
+      "tourUrl": "https://a.peek.us/viewer?token=lOCZsc142v",
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      }
     },
     {
       "id": "cortland-west-plano-01739",
@@ -658,7 +949,53 @@
           "kind": "property"
         }
       ],
-      "tourUrl": "https://a.peek.us/viewer?token=IYmYL-ez_y"
+      "tourUrl": "https://a.peek.us/viewer?token=IYmYL-ez_y",
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "no",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      }
     }
+  ],
+  "checklistItems": [
+    "Modern/renovated kitchen",
+    "Stainless appliances",
+    "Granite/quartz counters",
+    "In-unit W/D (full-size)",
+    "Garage",
+    "Covered parking",
+    "Gym",
+    "Pool",
+    "Package lockers",
+    "Walk-in closet",
+    "Balcony/patio",
+    "Hard-surface floors (no carpet)",
+    "Internet included",
+    "Valet trash",
+    "Pet friendly",
+    "Under $1,500 all-in",
+    "≤20 min to work",
+    "South/southwest of campus",
+    "Photos of actual unit",
+    "Virtual tour available",
+    "Move-in fits mid-January"
   ]
 }

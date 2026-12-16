@@ -165,8 +165,8 @@
       "promo": null,
       "sqft": 750,
       "moveIn": "Jan 11",
-      "kitchen": "Unconfirmed — some photos show black appliances",
-      "washerDryer": "Not confirmed",
+      "kitchen": "Classic — black appliances, Formica (per leasing); upgraded Navarro 1BR available ~$1,256 base",
+      "washerDryer": "Yes — full-size side-by-side (per leasing)",
       "garage": "Optional, $125/mo (not in price)",
       "driveMin": "10–13 min",
       "link": "https://www.zillow.com/apartments/the-colony-tx/thousand-oaks/CkBQPV/",
@@ -503,6 +503,162 @@
         }
       ],
       "tourUrl": "https://tour.tourbuilder.com/?id=tour&tour=6987ce5409137b19e1724468"
+    },
+    {
+      "id": "cortland-one-twenty-one-1333",
+      "name": "Cortland One Twenty One",
+      "unit": "#1333",
+      "area": "The Colony / Austin Ranch",
+      "rentAllIn": 1272,
+      "promo": {
+        "text": "6 weeks free on select homes + waived deposit",
+        "effectivePrice": 1122
+      },
+      "sqft": 736,
+      "moveIn": "Jan 6",
+      "kitchen": "Granite, stainless, tile backsplash (renovated A2R plan; same-plan unit #0123 shown)",
+      "washerDryer": "Yes — full-size W/D included",
+      "garage": "Private garages available (select, extra)",
+      "driveMin": "10–15 min",
+      "link": "https://cortland.com/apartments/cortland-one-twenty-one/available-apartments/",
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/cortland-one-twenty-one-1333/1.svg",
+          "caption": "Kitchen, unit 0123 (granite, stainless, tile backsplash)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/2.svg",
+          "caption": "Kitchen sink peninsula and living room, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/3.svg",
+          "caption": "Kitchen and dining, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/4.svg",
+          "caption": "Full-size washer and dryer, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/5.svg",
+          "caption": "Living room toward kitchen, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/6.svg",
+          "caption": "Bathroom vanity, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/7.svg",
+          "caption": "Bedroom, unit 0123",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-one-twenty-one-1333/8.svg",
+          "caption": "Pool and clubhouse",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://a.peek.us/viewer?token=lOCZsc142v"
+    },
+    {
+      "id": "cortland-west-plano-01739",
+      "name": "Cortland West Plano",
+      "unit": "#01739",
+      "area": "Legacy Town Center, Plano",
+      "rentAllIn": 1462,
+      "promo": {
+        "text": "Up to 6 weeks free",
+        "effectivePrice": 1289
+      },
+      "sqft": 696,
+      "moveIn": "Jan 12",
+      "kitchen": "Granite, stainless, white shaker cabinets (renovated A3R plan; same-plan unit #01737 shown)",
+      "washerDryer": "Yes — full-size W/D included",
+      "garage": "Attached/detached garages in select homes",
+      "driveMin": "6–10 min",
+      "link": "https://cortland.com/apartments/cortland-west-plano/available-apartments/",
+      "dateAdded": "2026-12-15",
+      "photos": [
+        {
+          "src": "photos/cortland-west-plano-01739/1.svg",
+          "caption": "Kitchen, unit 01737 (granite, stainless, white shaker cabinets)",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/2.svg",
+          "caption": "Kitchen sink and living room, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/3.svg",
+          "caption": "Living room toward kitchen, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/4.svg",
+          "caption": "Washer and dryer closet, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/5.svg",
+          "caption": "Living room and patio doors, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/6.svg",
+          "caption": "Bathroom vanity, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/7.svg",
+          "caption": "Bedroom, unit 01737",
+          "source": "3D tour",
+          "exactUnit": false,
+          "kind": "neighbor"
+        },
+        {
+          "src": "photos/cortland-west-plano-01739/8.svg",
+          "caption": "Pool and outdoor kitchen",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "tourUrl": "https://a.peek.us/viewer?token=IYmYL-ez_y"
     }
   ]
 }

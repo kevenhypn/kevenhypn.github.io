@@ -128,6 +128,15 @@ summary span{float:right;color:var(--muted);font-weight:500;font-size:12px}
 header{padding-block:16px 8px}.filters{margin:0 0 10px}
 }
 .step{position:absolute;top:48%;background:#102522bc;color:white;border:1px solid #ffffff80;width:46px;height:46px;border-radius:50%;font:30px/1 system-ui}.prev{left:10px}.next{right:10px}
+.picker{background:#eef5f1;border-radius:12px;padding:10px;margin:0 0 13px}
+.pick-head,.pick-row{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.pick-head{font-size:13px;color:var(--blue);margin:0 2px 7px}
+.pick-row select,.pick-row button{border:1px solid #c7dbd1;color:var(--ink);background:white;border-radius:9px;height:42px}
+.pick-row select{min-width:0;flex:1;padding:0 4px;font-size:13px}
+.pick-row button{width:36px;font-size:23px;line-height:1}
+.perfoot{color:var(--blue);font-size:14px;font-weight:700;margin:4px 0}
+.section-head{flex-wrap:wrap;gap:4px}
+@media(max-width:650px){.filters{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.filters select{padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -139,7 +148,7 @@ header{padding-block:16px 8px}.filters{margin:0 0 10px}
 <div class="filters">
 <input type="search" id="query" aria-label="Search listings" placeholder="Property, area or unit">
 <select aria-label="Bedrooms" id="beds"><option value="">Any beds</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="unknown">Unspecified</option></select>
-<select aria-label="Sort listings" id="order"><option value="">Newest first</option><option value="price">Lowest price</option><option value="size">Largest first</option></select>
+<select aria-label="Sort listings" id="order"><option value="">Newest first</option><option value="price">Rent ↑ Low to high</option><option value="high">Rent ↓ High to low</option><option value="size">Sq ft ↓ Largest first</option><option value="small">Sq ft ↑ Smallest first</option><option value="rate">Lowest rent per sq ft</option><option value="name">Property A–Z</option></select>
 <div class="toggles"><label><input type="checkbox" id="budget"> Under $1,500 all-in</label><label><input type="checkbox" id="listed"> Listed units only</label><button type="button" id="clear">Reset</button></div>
 </div><div class="section-head"><h2 id="section-title">All listings</h2><p id="section-count"></p></div><div id="list" role="tabpanel" aria-live="polite"><div class="empty">Loading listings…</div></div><footer>All-in includes required monthly fees before electricity. Base rent excludes fees. Confirm rates and availability with leasing.</footer></main>
 <script>
@@ -249,9 +258,9 @@ html+='<div class="actions"><button class="action contact'+(s.contacted?' on':''
 if(openForm===item.id&&!s.passed){html+='<form class="pass-form"><p>What wasn’t a fit?</p><div class="chips">'+['Too pricey','Dated kitchen','No in-unit W/D','Too far','Bad reviews'].map(x=>'<button class="chip" type="button" data-action="chip" data-reason="'+esc(x)+'" aria-pressed="'+(selectedReason===x)+'">'+esc(x)+'</button>').join('')+'</div><input name="reason" type="text" placeholder="Other reason" aria-label="Other reason" maxlength="500"><div class="form-actions"><button class="action" data-action="cancel" type="button">Cancel</button><button class="action save" type="submit">Save</button></div></form>';}
 return html+'</article>';}
 const get=id=>document.getElementById(id),q=get('query'),beds=get('beds'),order=get('order'),budget=get('budget'),listed=get('listed');
-function resetFilters(){q.value=beds.value=order.value='';budget.checked=listed.checked=false;render();}
+function resetFilters(){choices.clear();q.value=beds.value=order.value='';budget.checked=listed.checked=false;render();}
 get('clear').onclick=resetFilters;
-q.oninput=beds.onchange=order.onchange=budget.onchange=listed.onchange=()=>render();
+q.oninput=beds.onchange=order.onchange=budget.onchange=listed.onchange=()=>{choices.clear();openForm=null;render();};
 function matchesFilters(x){
  const text=[x.name,x.unit,x.area,x.id].join(' ').toLowerCase();
  return q.value.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word))
@@ -259,15 +268,64 @@ function matchesFilters(x){
  && (!budget.checked||(typeof x.rentAllIn==='number'&&x.rentAllIn<1500))
  && (!listed.checked||!x.unavailable);
 }
+const choices=new Map();
+const property=x=>String(x.name||x.id).trim().replace(/\s+/g,' ').toLowerCase();
+const rent=x=>x.rentAllIn??x.baseRent;
+const rate=x=>rent(x)!=null&&x.sqft>0?rent(x)/x.sqft:null;
+function compare(a,b){
+ const key=order.value;
+ if(!key)return 0;
+ if(key==='name')return property(a).localeCompare(property(b));
+ const metric=key==='rate'?rate:key==='size'||key==='small'?x=>x.sqft:rent;
+ const x=metric(a),y=metric(b);
+ if(x==null||y==null)return Number(x==null)-Number(y==null);
+ return (key==='high'||key==='size'?y-x:x-y)||Number(!!a.unavailable)-Number(!!b.unavailable);
+}
+function groupCard(rows){
+ const key=property(rows[0]);
+ const item=rows.find(x=>x.id===choices.get(key))||rows[0];
+ const index=rows.indexOf(item);
+ let picker='';
+ if(rows.length>1){
+  const options=rows.map(x=>{
+   const price=rent(x)==null?(x.unavailable?'Unlisted':'Ask') : money(rent(x))+(x.rentAllIn!=null?' all-in':' base');
+   const label=[x.unit?.split(" #")[0],x.sqft?x.sqft+' ft²':'',price,order.value==='rate'&&rate(x)!=null?'$'+rate(x).toFixed(2)+'/ft²':''].filter(Boolean).join(' · ');
+   return '<option value="'+esc(x.id)+'"'+(x===item?' selected':'')+'>'+esc(label)+'</option>';
+  }).join('');
+  picker='<div class="picker"><div class="pick-head"><strong>Choose a layout</strong><span>'+(index+1)+' of '+rows.length+'</span></div><div class="pick-row"><button type="button" data-shift="-1" aria-label="Previous layout">‹</button><select aria-label="Layout at '+esc(item.name)+'">'+options+'</select><button type="button" data-shift="1" aria-label="Next layout">›</button></div></div>';
+ }
+ const perFoot=order.value==='rate'&&rate(item)!=null?'<p class="perfoot">$'+rate(item).toFixed(2)+' / sq ft</p>':'';
+ const html=tab==='contenders'?contenderCard(item):card(item);
+ return html.replace('<div class="card-top">',()=>picker+'<div class="card-top">').replace('<p class="facts">',()=>perFoot+'<p class="facts">');
+}
+function pick(select,delta){
+ const i=(select.selectedIndex+delta+select.length)%select.length;
+ const item=listings.find(x=>String(x.id)===select.options[i].value);
+ if(!item)return;
+ const target=delta?'[data-shift="'+delta+'"]':'select';
+ choices.set(property(item),item.id);
+ openForm=null;selectedReason='';render();
+ list.querySelector('.card[data-id="'+CSS.escape(String(item.id))+'"] .picker '+target)?.focus({preventScroll:true});
+}
+list.addEventListener('change',e=>{if(e.target.matches('.picker select'))pick(e.target,0);});
+list.addEventListener('click',e=>{
+ const b=e.target.closest('[data-shift]');
+ if(b)pick(b.closest('.picker').querySelector('select'),Number(b.dataset.shift));
+});
 function render(){
  list.classList.toggle('comparison',tab==='contenders');
  const expanded=new Set(Array.from(list.querySelectorAll('details[open]'),d=>d.closest('article').dataset.id));
-tabs.forEach(b=>{const t=b.dataset.tab;let n=listings.filter(item=>{const s=current(item);return t==='contenders'?item.contender===true:t==='passed'?!!s.passed:t==='all'?!s.passed:t==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;}).length;b.setAttribute('aria-selected',String(t===tab));b.querySelector('.count').textContent=n;});document.getElementById('section-title').textContent=names[tab];if(!loaded)return;const visible=listings.filter(item=>{const s=current(item);return tab==='contenders'?item.contender===true:tab==='passed'?!!s.passed:tab==='all'?!s.passed:tab==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;});
+tabs.forEach(b=>{const t=b.dataset.tab;let n=new Set(listings.filter(item=>{const s=current(item);return t==='contenders'?item.contender===true:t==='passed'?!!s.passed:t==='all'?!s.passed:t==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;}).map(property)).size;b.setAttribute('aria-selected',String(t===tab));b.querySelector('.count').textContent=n;});document.getElementById('section-title').textContent=names[tab];if(!loaded)return;const visible=listings.filter(item=>{const s=current(item);return tab==='contenders'?item.contender===true:tab==='passed'?!!s.passed:tab==='all'?!s.passed:tab==='shortlist'?!s.passed&&!!s.fav:!s.passed&&!!s.contacted;});
 const total=visible.length;
 const filtered=visible.filter(matchesFilters);
-if(order.value==='price')filtered.sort((a,b)=>(a.rentAllIn??a.baseRent??Infinity)-(b.rentAllIn??b.baseRent??Infinity));
-if(order.value==='size')filtered.sort((a,b)=>(b.sqft||0)-(a.sqft||0));
-document.getElementById('section-count').textContent=filtered.length+(filtered.length===total?'':' of '+total)+(total===1?' listing':' listings');const keep={};list.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.strip');if(st&&st.scrollLeft)keep[c.dataset.id]=st.scrollLeft;});list.innerHTML=filtered.length?filtered.map(tab==='contenders'?contenderCard:card).join(''):'<div class="empty">'+(total?'No matches. Try resetting the filters.':{all:'No active listings right now.',contenders:'No contenders yet.',shortlist:'No shortlisted places yet. Tap a heart to save one.',contacted:'No places marked contacted yet.',passed:'No passed places yet.'})[tab]+'</div>';list.querySelectorAll('details').forEach(d=>{if(expanded.has(d.closest('article').dataset.id))d.open=true;});
+const groups=new Map();
+for(const x of filtered.sort(compare)){
+ const key=property(x);
+ if(!groups.has(key))groups.set(key,[]);
+ groups.get(key).push(x);
+}
+get('section-count').textContent=groups.size+(groups.size===1?' complex':' complexes')+' · '+filtered.length+(filtered.length===1?' listing':' listings');
+const keep={};list.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.strip');if(st&&st.scrollLeft)keep[c.dataset.id]=st.scrollLeft;});list.innerHTML=filtered.length?Array.from(groups.values(),groupCard).join(''):'<div class="empty">'+(total?'No matches. Try resetting the filters.':{all:'No active listings right now.',contenders:'No contenders yet.',shortlist:'No shortlisted places yet. Tap a heart to save one.',contacted:'No places marked contacted yet.',passed:'No passed places yet.'})[tab]+'</div>';list.querySelectorAll('details').forEach(d=>{if(expanded.has(d.closest('article').dataset.id))d.open=true;});
 Object.keys(keep).forEach(id=>{const c=list.querySelector('.card[data-id="'+id.replace(/"/g,'')+'"] .strip');if(c){c.style.scrollSnapType='none';c.scrollLeft=keep[id];c.style.scrollSnapType='';const cc=c.parentNode.querySelector('.ph-count');if(cc)cc.textContent=(Math.round(keep[id]/Math.max(1,c.clientWidth))+1)+' / '+c.querySelectorAll('.ph').length;}});}
 function setTab(){const hash=location.hash.slice(1).toLowerCase();tab=Object.prototype.hasOwnProperty.call(names,hash)?hash:'all';openForm=null;resetFilters();window.scrollTo(0,0);}
 tabs.forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.tab;if(location.hash.slice(1)===next){setTab();}else location.hash=next;}));window.addEventListener('hashchange',setTab);setTab();
@@ -281,7 +339,7 @@ let needsPush=false,changed=false;Object.keys(remote).forEach(id=>{if(!validMap(
 if(needsPush){const snapshot=JSON.stringify(state), ts=Date.now();const condition=version?'currentDocument.updateTime='+encodeURIComponent(version):'currentDocument.exists=false';const result=await fetch(CLOUD_URL+'&'+condition,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:snapshot},updatedAt:{integerValue:String(ts)}}})});if(result.status===409||result.status===412){pending=true;}else if(!result.ok)throw Error('push failed');if(JSON.stringify(state)!==snapshot)pending=true;}
 firstPull=true;sync.textContent=pending?'Syncing…':'✓ Synced';}catch(e){firstPull=true;pending=false;sync.textContent='Saved on this device only';}finally{busy=false;if(pending&&!pushTimer)pushTimer=setTimeout(syncNow,600);}}
 syncNow();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});setInterval(()=>{if(document.visibilityState==='visible')syncNow();},20000);
-fetch('listings.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load failed');return r.json();}).then(data=>{if(!data||!Array.isArray(data.listings))throw Error('invalid listings');if(Array.isArray(data.checklistItems)&&data.checklistItems.length)checklistItems=data.checklistItems.map(String);listings=data.listings.map((item,index)=>({item,index})).filter(x=>x.item&&x.item.id!=null).sort((a,b)=>{const ad=dateParts(a.item.dateAdded),bd=dateParts(b.item.dateAdded);return (bd?bd.getTime():0)-(ad?ad.getTime():0)||a.index-b.index;}).map(x=>x.item);loaded=true;render();}).catch(()=>{list.innerHTML='<div class="error" role="alert">Could not load listings. Please refresh the page and try again.</div>';});
+fetch('listings.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load failed');return r.json();}).then(data=>{if(!data||!Array.isArray(data.listings))throw Error('invalid listings');if(Array.isArray(data.checklistItems)&&data.checklistItems.length)checklistItems=data.checklistItems.map(String);listings=data.listings.map((item,index)=>({item,index})).filter(x=>x.item&&x.item.id!=null&&!(Number(x.item.sqft)<550 && x.item.sqft!=null && x.item.sqft!=="")).sort((a,b)=>{const ad=dateParts(a.item.dateAdded),bd=dateParts(b.item.dateAdded);return (bd?bd.getTime():0)-(ad?ad.getTime():0)||a.index-b.index;}).map(x=>x.item);loaded=true;render();}).catch(()=>{list.innerHTML='<div class="error" role="alert">Could not load listings. Please refresh the page and try again.</div>';});
 })();
 </script>
 </body>

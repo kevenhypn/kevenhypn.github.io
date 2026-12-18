@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -10468,6 +10468,294 @@
         "Pest control": 6,
         "Service fee": 8.5
       }
+    },
+    {
+      "id": "windsor-metro-west-4208",
+      "name": "Windsor Metro West",
+      "unit": "#4208",
+      "area": "Legacy West, Plano",
+      "rentAllIn": 1415,
+      "baseRent": 1323,
+      "promo": {
+        "text": "1 month free on 1BRs (13-mo lease)",
+        "effectivePrice": 1313
+      },
+      "sqft": 604,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "kitchen": "Quartz countertops, CleanSteel (stainless) appliances, glass-top range, white shaker cabinets, single-basin sink",
+      "washerDryer": "Yes — in-unit W/D included",
+      "garage": "Multi-level parking garage + EV chargers (reserved $50/mo optional)",
+      "driveMin": "3–5 min",
+      "link": "https://www.windsorcommunities.com/properties/windsor-metro-west/floorplans/",
+      "dateAdded": "2026-12-18",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/windsor-metro-west-4208/1.svg",
+          "caption": "Modern kitchen with white shaker cabinets, quartz peninsula, and stainless appliances",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/2.svg",
+          "caption": "Open-concept kitchen island and living room with wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/3.svg",
+          "caption": "Bedroom with wood-style flooring, ceiling fan, and large window",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/4.svg",
+          "caption": "Bathroom with quartz vanity, built-in linen shelving, and tub/shower",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/5.svg",
+          "caption": "Private balcony overlooking the courtyard",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/6.svg",
+          "caption": "Resort-style pool and cabanas",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-metro-west-4208/7.svg",
+          "caption": "Sunlit fitness center with cardio and spin studio",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "no",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Amenity fee": 30,
+        "Boiler management": 17,
+        "Trash/recycling": 35,
+        "Utility admin fee": 7,
+        "Pest control": 3
+      }
+    },
+    {
+      "id": "windsor-mustang-park-03307",
+      "name": "Windsor Mustang Park",
+      "unit": "#03307",
+      "area": "Carrollton (Castle Hills / Plano Pkwy)",
+      "rentAllIn": 1333,
+      "baseRent": 1280,
+      "promo": null,
+      "sqft": 762,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "kitchen": "White cabinets, light granite/quartz counters, stainless steel appliances, island (select homes — confirm renovated finish on #03307)",
+      "washerDryer": "Yes — full-size W/D included",
+      "garage": "Reserved garages + covered parking available",
+      "driveMin": "12–15 min",
+      "link": "https://www.windsorcommunities.com/properties/windsor-mustang-park/floorplans/",
+      "dateAdded": "2026-12-18",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/windsor-mustang-park-03307/1.svg",
+          "caption": "Renovated kitchen with white cabinets, stainless appliances, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-mustang-park-03307/2.svg",
+          "caption": "Kitchen breakfast bar and light stone countertops",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-mustang-park-03307/3.svg",
+          "caption": "Stainless steel glass-top range, microwave, and refrigerator",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-mustang-park-03307/4.svg",
+          "caption": "Living space with wood-style flooring, ceiling fan, and large windows",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-mustang-park-03307/5.svg",
+          "caption": "Bathroom with white vanity, stone counter, and framed mirror",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-mustang-park-03307/6.svg",
+          "caption": "Resort-style swimming pool and pergola",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Amenity fee": 25,
+        "Valet trash": 20,
+        "Utility admin fee": 5,
+        "Pest control": 3
+      }
+    },
+    {
+      "id": "berkshire-auburn-145",
+      "name": "Berkshire Auburn",
+      "unit": "#145",
+      "area": "Far North Dallas / Addison (Arapaho & DNT)",
+      "rentAllIn": 1402,
+      "baseRent": 1402,
+      "promo": {
+        "text": "Up to 1 month free on select homes (base rent shown; confirm monthly fees)",
+        "effectivePrice": 1309
+      },
+      "sqft": 754,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Jan 16",
+      "kitchen": "Quartz/granite countertops with island, stainless steel appliances, custom cabinetry, wood-style flooring",
+      "washerDryer": "Yes — full-size side-by-side W/D included",
+      "garage": "Structured parking garage with direct building access",
+      "driveMin": "14–18 min",
+      "link": "https://berkshireauburn.com/floorplans/a4/",
+      "dateAdded": "2026-12-18",
+      "tourUrl": "https://berkshireauburn.com/virtual-tours/",
+      "photos": [
+        {
+          "src": "photos/berkshire-auburn-145/1.svg",
+          "caption": "Modern kitchen with stainless appliances, island, and full-size side-by-side W/D",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/berkshire-auburn-145/2.svg",
+          "caption": "Kitchen island, pendant lighting, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/berkshire-auburn-145/3.svg",
+          "caption": "Living room with wood-style flooring, ceiling fan, and patio door",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/berkshire-auburn-145/4.svg",
+          "caption": "Bedroom with large window and ceiling fan",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/berkshire-auburn-145/5.svg",
+          "caption": "Bathroom with quartz vanity, undermount sink, and framed mirror",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/berkshire-auburn-145/6.svg",
+          "caption": "Open living area with double patio doors",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
     }
   ],
   "checklistItems": [

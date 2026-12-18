@@ -32,9 +32,11 @@
   .nope{background:transparent;border:1px solid #e6d8d2;color:#7a6c77;border-radius:14px;padding:7px 14px;font-size:14px;font-family:inherit;cursor:pointer}
   .nope:active{background:#f7efeb}
   .fbform{display:flex;flex-direction:column;gap:8px;margin-top:4px;text-align:left}
-  .fbform textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #e6d8d2;border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;background:#fffdfa}
+  .fbform textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #e6d8d2;border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;background:#fffdfa}
   .fbform textarea:focus{outline:2px solid #f0b9cc;border-color:transparent}
-  .send{align-self:flex-end;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:14px;padding:7px 20px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .fbactions{display:flex;justify-content:flex-end;gap:8px}
+  .fbcancel{background:none;border:none;color:#7a6c77;border-radius:14px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+  .send{background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:14px;padding:7px 20px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
   .send[disabled]{opacity:.6}
   .fbmsg{margin:4px 0 0;font-size:14px;color:#5a4f5c}
   .fbmsg.err{color:#b23a3a}
@@ -499,12 +501,14 @@
     var fb=document.createElement('div');
     fb.className='fb';
     fb.innerHTML='<button type="button" class="nope">👎 Not for me</button>'+
-      '<div class="fbform" hidden><textarea placeholder="What didn\'t you like? (optional)" rows="3"></textarea><button type="button" class="send">Send</button></div>'+
+      '<div class="fbform" hidden><textarea placeholder="What didn\'t you like? (optional)" rows="3"></textarea><div class="fbactions"><button type="button" class="fbcancel">Cancel</button><button type="button" class="send">Send</button></div></div>'+
       '<p class="fbmsg" hidden></p>';
     card.appendChild(fb);
     card._fb=fb;
     var nope=fb.querySelector('.nope'), form=fb.querySelector('.fbform'), ta=fb.querySelector('textarea'),
-        send=fb.querySelector('.send'), msg=fb.querySelector('.fbmsg');
+        send=fb.querySelector('.send'), msg=fb.querySelector('.fbmsg'), cancel=fb.querySelector('.fbcancel');
+    function closeForm(){ form.hidden=true; nope.hidden=false; msg.hidden=true; }
+    cancel.addEventListener('click',function(){ closeForm(); ta.value=''; });
 
     var mb=document.createElement('button');
     mb.type='button';mb.className='moveback';mb.textContent='↩️ Move back to Jobs';
@@ -539,20 +543,12 @@
     send.addEventListener('click',function(){
       var typed=ta.value.trim();
       var reason=typed||'none given';
-      var body='👎 '+card._title+' — '+card._emp+'\nReason: '+reason+'\nTime: '+new Date().toLocaleString();
-      send.disabled=true;send.textContent='Sending…';
-      fetch(URL_FB,{method:'POST',body:body}).then(function(r){
-        send.disabled=false;send.textContent='Send';
-        if(!r.ok){throw new Error('bad status');}
-        state[card._id]={status:'passed',reason:typed};
-        lsSet(OLD_PREFIX+card._id,'1');
-        saveLocal();
-        ta.value='';form.hidden=true;nope.hidden=false;msg.hidden=true;
-        leaveThen(card,function(){ render(); toast('Moved to Passed 👎'); });
-      }).catch(function(){
-        send.disabled=false;send.textContent='Send';
-        msg.textContent="Couldn't send — try again";msg.hidden=false;msg.className='fbmsg err';
-      });
+      notify('👎 '+card._title+' — '+card._emp+'\nReason: '+reason+'\nTime: '+new Date().toLocaleString());
+      state[card._id]={status:'passed',reason:typed};
+      lsSet(OLD_PREFIX+card._id,'1');
+      saveLocal();
+      ta.value='';closeForm();
+      leaveThen(card,function(){ render(); toast('Moved to Passed 👎'); });
     });
 
     mb.addEventListener('click',function(){
@@ -603,10 +599,19 @@
     }else{
       visible.sort(function(a,b){return a._order-b._order;});
     }
-    cards.forEach(function(c){ c.hidden=true; });
+    cards.forEach(function(c){ if(visible.indexOf(c)<0) c.hidden=true; });
+    // Only move nodes whose position actually changed, so an open reason box keeps focus.
+    var anchor=null;
+    for(var vi=visible.length-1; vi>=0; vi--){
+      var vc=visible[vi];
+      var wantNext = anchor || footer;
+      var nextEl = vc.nextSibling;
+      while(nextEl && (nextEl.nodeType!==1 || nextEl.hidden)){ nextEl=nextEl.nextSibling; } // skip whitespace and hidden cards
+      if(vc.parentNode!==list || nextEl!==wantNext){ list.insertBefore(vc,wantNext); }
+      anchor=vc;
+    }
     visible.forEach(function(c){
       c.hidden=false;
-      list.insertBefore(c,footer);
       var s=st(c);
       var heart=c._heart;
       if(tab==='passed'){ heart.hidden=true; }
@@ -618,7 +623,7 @@
         heart.setAttribute('aria-label',on?'Remove from To Apply':'Save to To Apply');
         heart.setAttribute('aria-pressed',on?'true':'false');
       }
-      c._fb.hidden = tab!=='jobs';
+      c._fb.hidden = !(tab==='jobs'||tab==='saved');
       c._mb.hidden = tab!=='passed';
       var applied=!!s.applied;
       c._arow.hidden = tab!=='saved';

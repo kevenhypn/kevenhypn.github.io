@@ -10756,6 +10756,276 @@
         "Move-in fits mid-January": "yes"
       },
       "charges": {}
+    },
+    {
+      "id": "midway-urban-village-09302",
+      "name": "Midway Urban Village",
+      "unit": "#09302 (Soho)",
+      "area": "Farmers Branch / Addison (Midway & McEwen)",
+      "rentAllIn": 1410,
+      "baseRent": 1410,
+      "promo": {
+        "text": "8 weeks free for Jan move-in (12 weeks free by 12/31; base rent shown, confirm monthly fees; also #08205/#09403 620 sf Jan 11 at $1,519 base)",
+        "effectivePrice": 1193
+      },
+      "sqft": 555,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Now (other 1BRs Jan 11)",
+      "kitchen": "Quartz countertops, stainless steel appliances, large shaker-style cabinets, undermount oversized sink, wood-style vinyl plank flooring",
+      "washerDryer": "Yes — stackable GE washer and dryer provided",
+      "garage": "Garage lot, covered carports, EV charging stations, direct-access garages on select homes",
+      "driveMin": "17–21 min",
+      "link": "https://www.midwayurban.com/floorplans",
+      "dateAdded": "2026-12-18",
+      "tourUrl": null,
+      "photos": [
+        {
+          "src": "photos/midway-urban-village-09302/1.svg",
+          "caption": "Modern kitchen with quartz island, pendant lighting, stainless steel appliances, and shaker cabinets",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/midway-urban-village-09302/2.svg",
+          "caption": "Kitchen counter seating, stainless steel range and refrigerator, and subway tile backsplash",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/midway-urban-village-09302/3.svg",
+          "caption": "Open-concept living room and kitchen with oversized warehouse-style windows and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/midway-urban-village-09302/4.svg",
+          "caption": "Bright bedroom with ceiling fan and closet storage",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/midway-urban-village-09302/5.svg",
+          "caption": "Modern bathroom with quartz dual-sink vanity and framed mirrors",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/midway-urban-village-09302/6.svg",
+          "caption": "On-site MUV Micro Market and resident lounge",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
+    },
+    {
+      "id": "halcyon-castle-hills-04306",
+      "name": "Halcyon Castle Hills",
+      "unit": "#04306",
+      "area": "Castle Hills / Lewisville (Windhaven Pkwy)",
+      "rentAllIn": 1452,
+      "baseRent": 1452,
+      "promo": {
+        "text": "Up to 6 weeks free on select units (Zillow total monthly price incl. required fees)",
+        "effectivePrice": 1285
+      },
+      "sqft": 648,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Jan 8",
+      "kitchen": "Renovated kitchen with granite countertops, stainless steel appliances, tile backsplash, and wood-style flooring",
+      "washerDryer": "Yes — full-size washer/dryer in select/upgraded homes (confirm on #04306)",
+      "garage": "Covered parking, detached garages, and direct-access garages on select homes",
+      "driveMin": "8–12 min",
+      "link": "https://www.halcyoncastlehills.com/floorplans",
+      "dateAdded": "2026-12-18",
+      "tourUrl": "https://www.zillow.com/apartments/lewisville-tx/halcyon-castle-hills/63Q7d7/",
+      "photos": [
+        {
+          "src": "photos/halcyon-castle-hills-04306/1.svg",
+          "caption": "Renovated kitchen with granite island, pendant lights, stainless dishwasher, and wood-style floors",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/halcyon-castle-hills-04306/2.svg",
+          "caption": "Modern kitchen with stainless steel appliances, granite countertops, and tile backsplash",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/halcyon-castle-hills-04306/3.svg",
+          "caption": "Open-concept living area and kitchen with island seating and ceiling fan",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/halcyon-castle-hills-04306/4.svg",
+          "caption": "Spacious living room with wood-style flooring, ceiling fan, and private balcony door",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/halcyon-castle-hills-04306/5.svg",
+          "caption": "Modern bathroom with granite vanity, undermount sink, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/halcyon-castle-hills-04306/6.svg",
+          "caption": "View from the granite kitchen island into the bright living space",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
+    },
+    {
+      "id": "windsor-castle-hills-15207",
+      "name": "Windsor Castle Hills",
+      "unit": "#15207 (A3)",
+      "area": "Castle Hills / Carrollton (Parker Rd)",
+      "rentAllIn": 1452,
+      "baseRent": 1399,
+      "promo": null,
+      "sqft": 700,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Now (9-mo term; also #15205 at $1,452)",
+      "kitchen": "Modern white shaker cabinetry, granite island countertops, tile backsplash, stainless steel appliances, wood-style plank flooring",
+      "washerDryer": "Yes — full-size washer and dryer included",
+      "garage": "Covered parking and garages available",
+      "driveMin": "10–14 min",
+      "link": "https://www.windsorcommunities.com/properties/windsor-castle-hills/floorplans/",
+      "dateAdded": "2026-12-18",
+      "tourUrl": "https://www.windsorcommunities.com/properties/windsor-castle-hills/floorplans/",
+      "photos": [
+        {
+          "src": "photos/windsor-castle-hills-15207/1.svg",
+          "caption": "Modern kitchen with white shaker cabinets, granite island, pendant lights, and stainless appliances",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-castle-hills-15207/2.svg",
+          "caption": "Kitchen island and stainless steel appliances opening to the living room",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-castle-hills-15207/3.svg",
+          "caption": "Open-concept living room and kitchen with wood-style plank flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-castle-hills-15207/4.svg",
+          "caption": "Bright bedroom with large window and ceiling fan",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-castle-hills-15207/5.svg",
+          "caption": "Bathroom with granite vanity, white cabinetry, and walk-in closet access",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-castle-hills-15207/6.svg",
+          "caption": "Resort-style community pool and courtyard at twilight",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
     }
   ],
   "checklistItems": [

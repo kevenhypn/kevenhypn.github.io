@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -11008,6 +11008,195 @@
         "Granite/quartz counters": "yes",
         "In-unit W/D (full-size)": "yes",
         "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
+    },
+    {
+      "id": "4230-fairway-coyote-ridge-1-1302",
+      "name": "4230 Fairway Coyote Ridge",
+      "unit": "#1-1302 (Design 1C)",
+      "area": "Carrollton (Coyote Ridge / SH-121)",
+      "rentAllIn": 1321,
+      "baseRent": 1321,
+      "promo": {
+        "text": "Up to $1,500 off select homes",
+        "effectivePrice": 1196
+      },
+      "sqft": 791,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Jan 7",
+      "kitchen": "White shaker cabinets, grey granite island countertops, tile backsplash, stainless steel appliances, glass pendant lights, light wood-style plank flooring",
+      "washerDryer": "Yes — in-home washer and dryer included",
+      "garage": "Attached garages ($150+/mo), detached garages ($125+/mo), and carports ($50+/mo) available",
+      "driveMin": "10–14 min",
+      "link": "https://www.4230fairway.com/floor-plan/1-bedroom/design-1c.html",
+      "dateAdded": "2026-12-19",
+      "tourUrl": "https://www.4230fairway.com/gallery.html",
+      "photos": [
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/1.svg",
+          "caption": "Modern kitchen with white shaker cabinets, grey granite island, stainless steel appliances, tile backsplash, and built-in desk nook",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/2.svg",
+          "caption": "Open-concept living and dining area with wood-style plank flooring, crown molding, and breakfast bar",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/3.svg",
+          "caption": "Bedroom with ceiling fan, walk-in closet, and en-suite bathroom with granite vanity",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/4.svg",
+          "caption": "Bright bedroom with dual windows and ceiling fan",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/5.svg",
+          "caption": "Resort-style swimming pool with sun shelf loungers and clubhouse",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        },
+        {
+          "src": "photos/4230-fairway-coyote-ridge-1-1302/6.svg",
+          "caption": "24-hour fitness center with Peloton bikes and cardio equipment",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "no",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
+    },
+    {
+      "id": "windsor-addison-1083",
+      "name": "Windsor Addison",
+      "unit": "#1083 (A3)",
+      "area": "North Dallas / Addison (Dallas Pkwy & Arapaho)",
+      "rentAllIn": 1348,
+      "baseRent": 1273,
+      "promo": {
+        "text": "1 month free if you apply by Jan 6",
+        "effectivePrice": 1221
+      },
+      "sqft": 596,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Jan 7 (10-mo; also #3127 Jan 17 at $1,358, #1118 Jan 18 at $1,363)",
+      "kitchen": "White quartz island countertops, subway tile backsplash, pendant lights, stainless steel appliances, dark wood cabinetry, wood-style plank flooring",
+      "washerDryer": "Yes — full-size side-by-side washer and dryer included",
+      "garage": "Covered parking & EV charging stations available",
+      "driveMin": "14–18 min",
+      "link": "https://www.windsorcommunities.com/properties/windsor-addison/floorplans/",
+      "dateAdded": "2026-12-19",
+      "tourUrl": "https://www.windsorcommunities.com/properties/windsor-addison/floorplans/",
+      "photos": [
+        {
+          "src": "photos/windsor-addison-1083/1.svg",
+          "caption": "Modern kitchen with white quartz island, subway tile backsplash, pendant lights, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/2.svg",
+          "caption": "Open-concept living and dining area with wood-style plank flooring and natural light",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/3.svg",
+          "caption": "Kitchen and dining area with quartz countertops and modern finishes",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/4.svg",
+          "caption": "Bright bedroom with ceiling fan and large windows",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/5.svg",
+          "caption": "Modern bathroom with spacious vanity",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/6.svg",
+          "caption": "In-home full-size side-by-side washer and dryer included",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-addison-1083/7.svg",
+          "caption": "Resort-style swimming pool and courtyard at Windsor Addison",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
         "Covered parking": "yes",
         "Gym": "yes",
         "Pool": "yes",

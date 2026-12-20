@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -11398,6 +11398,210 @@
         "Move-in fits mid-January": "yes"
       },
       "charges": {}
+    },
+    {
+      "id": "camden-addison-2222",
+      "name": "Camden Addison",
+      "unit": "#2222 (Floor Plan A)",
+      "area": "Addison (Westgrove & DNT)",
+      "rentAllIn": 1281,
+      "baseRent": 1249,
+      "promo": null,
+      "sqft": 775,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Jan 9, 2027 (also #2533 & #2233 avail Dec 21 at $1,281 all-in)",
+      "kitchen": "Newly renovated kitchen: white quartz countertops, white shaker cabinetry, gray subway tile backsplash, stainless steel appliance package including microwave, hardwood-style flooring",
+      "washerDryer": "Yes — full-size washer and dryer included in-unit",
+      "garage": "Private garages (select floor plans) & rentable carports available",
+      "driveMin": "11–15 min",
+      "link": "https://www.camdenliving.com/apartments/addison-tx/camden-addison/available-apartments/a-floor-plan",
+      "dateAdded": "2026-12-20",
+      "tourUrl": "https://helixmedia360.com/Camden/Camden.Addison.html?s=pano32489&h=-79.2333&v=0.0000&f=90.0000",
+      "photos": [
+        {
+          "src": "photos/camden-addison-2222/1.svg",
+          "caption": "Renovated kitchen with white quartz countertops, white shaker cabinets, gray subway tile backsplash, stainless steel appliances, and in-unit laundry room in background",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/camden-addison-2222/2.svg",
+          "caption": "Bright open-concept living room with ceiling fan, large windows, and balcony access",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/camden-addison-2222/3.svg",
+          "caption": "Renovated bathroom with white quartz vanity, white shaker cabinetry, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/camden-addison-2222/4.svg",
+          "caption": "Spacious walk-in closet with built-in shelving",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/camden-addison-2222/5.svg",
+          "caption": "Private garages available at Camden Addison",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/camden-addison-2222/6.svg",
+          "caption": "Two-tier resort-style swimming pool and clubhouse",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/camden-addison-2222/7.svg",
+          "caption": "24-hour fitness center with cardio machines, free weights, and cable equipment",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "no",
+        "Internet included": "unknown",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (15-mo)": "$1,249/mo",
+        "Front door trash pickup": "$32/mo",
+        "Estimated all-in (excl. electric/water)": "$1,281/mo",
+        "One-time move-in fees": "$340"
+      }
+    },
+    {
+      "id": "sola-galleria-5232",
+      "name": "Sola Galleria",
+      "unit": "#5232 (A5 Upgraded Interior)",
+      "area": "Farmers Branch / Galleria (Galleria Pl & DNT)",
+      "rentAllIn": 1422,
+      "baseRent": 1389,
+      "promo": {
+        "text": "Specials available (8 wks free advertised for move-in by Dec 31; confirm January move-in special)",
+        "effectivePrice": 1208
+      },
+      "sqft": 705,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available Now (flexible for Jan; also #3304 Jan 11 at $1,469 base & A2 #1212 Dec 21 at $1,355 base)",
+      "kitchen": "Upgraded interior kitchen: granite island & countertops, stainless steel appliances, dark espresso modern cabinetry, pendant lighting, wood-style plank flooring",
+      "washerDryer": "Yes — in-home washer and dryer included",
+      "garage": "Parking garage & attached garages available",
+      "driveMin": "16–20 min",
+      "link": "https://www.livesolagalleria.com/floorplans/a5",
+      "dateAdded": "2026-12-20",
+      "tourUrl": null,
+      "photos": [
+        {
+          "src": "photos/sola-galleria-5232/1.svg",
+          "caption": "Upgraded kitchen with granite island, pendant lighting, stainless steel appliances, dark modern cabinetry, and wood-style plank flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/sola-galleria-5232/2.svg",
+          "caption": "Open-concept kitchen and living room with ceiling fan and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/sola-galleria-5232/3.svg",
+          "caption": "Bright bedroom with large windows, ceiling fan, and wood-style plank flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/sola-galleria-5232/4.svg",
+          "caption": "Modern bathroom with backlit LED mirror, granite vanity, and dark tile tub surround",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/sola-galleria-5232/5.svg",
+          "caption": "Living area with French doors to patio/balcony and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/sola-galleria-5232/6.svg",
+          "caption": "Resort-style courtyard swimming pool and sundeck",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/sola-galleria-5232/7.svg",
+          "caption": "Resident social lounge with demonstration kitchen and pool table",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent": "$1,389/mo",
+        "Doorstep trash": "$25/mo",
+        "Pest control": "$4/mo",
+        "Est. trash admin/other fees": "~$4/mo",
+        "Estimated all-in (excl. electric/water)": "~$1,422/mo (confirm exact fees & Jan special)"
+      }
     }
   ],
   "checklistItems": [

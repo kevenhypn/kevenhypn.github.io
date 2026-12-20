@@ -11215,6 +11215,189 @@
         "Move-in fits mid-January": "yes"
       },
       "charges": {}
+    },
+    {
+      "id": "avalon-castle-hills-004-4319",
+      "name": "Avalon Castle Hills",
+      "unit": "#004-4319 (A1)",
+      "area": "Lewisville / Castle Hills (SH 121)",
+      "rentAllIn": 1379,
+      "baseRent": 1362,
+      "promo": null,
+      "sqft": 668,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Avail. Dec 20 (13-mo; flexible for Jan; also #002-2323 767 sf at $1,393 all-in)",
+      "kitchen": "Modern 2019 build: granite/quartz island countertops, white subway tile backsplash, stainless steel appliances, dark espresso cabinetry, pendant lights, wood-style hard-surface flooring throughout",
+      "washerDryer": "Yes — full-size side-by-side washer and dryer included in dedicated laundry nook",
+      "garage": "Optional parking & garages available ($40–$160/mo)",
+      "driveMin": "10–14 min",
+      "link": "https://www.avaloncommunities.com/texas/lewisville-apartments/avalon-castle-hills/apartment/TX013-TX013-004-4319/",
+      "dateAdded": "2026-12-19",
+      "tourUrl": "https://my.matterport.com/show/?m=xTYw3FSZrQ5",
+      "photos": [
+        {
+          "src": "photos/avalon-castle-hills-004-4319/1.svg",
+          "caption": "Modern kitchen with island, white subway tile backsplash, stainless steel appliances, and dark cabinetry",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/2.svg",
+          "caption": "Kitchen island with stainless steel refrigerator, sink, and dishwasher",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/3.svg",
+          "caption": "Bright living room with wood-style hard-surface flooring and French doors to balcony",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/4.svg",
+          "caption": "Bright bedroom with large windows (#004-4319 features hard-surface bedroom flooring)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/5.svg",
+          "caption": "Modern bathroom vanity with stone countertop and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/6.svg",
+          "caption": "Dedicated laundry nook with full-size side-by-side washer and dryer included",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/avalon-castle-hills-004-4319/7.svg",
+          "caption": "Resort-style swimming pool and courtyard at Avalon Castle Hills",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "unknown",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
+    },
+    {
+      "id": "adair-off-addison-16a-1068a",
+      "name": "Adair off Addison",
+      "unit": "#16A-1068A (Design 1A Premier 2)",
+      "area": "North Dallas / Addison (Prestonwood & Arapaho)",
+      "rentAllIn": 1279,
+      "baseRent": 1213,
+      "promo": null,
+      "sqft": 655,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available Now (Premier 2 renovated unit; flexible for Jan)",
+      "kitchen": "Premier 2 renovated kitchen: white quartz-style countertops, white shaker cabinets, tile backsplash, stainless steel appliances, gooseneck faucet, wood-style plank flooring",
+      "washerDryer": "Yes — full-size washer and dryer included in-unit",
+      "garage": "Carports from $35/mo & standard parking from $17/mo",
+      "driveMin": "13–17 min",
+      "link": "https://www.liveatadairoffaddison.com/floor-plan/1-bedroom/design-1a-premier-2.html",
+      "dateAdded": "2026-12-19",
+      "tourUrl": "https://my.matterport.com/show/?m=qN7YUtmDn2c",
+      "photos": [
+        {
+          "src": "photos/adair-off-addison-16a-1068a/1.svg",
+          "caption": "Renovated Design 1A Premier 2 kitchen with white countertops, white shaker cabinets, tile backsplash, and stainless steel appliances",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/adair-off-addison-16a-1068a/2.svg",
+          "caption": "Bright dining area with pass-through to the renovated kitchen",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/adair-off-addison-16a-1068a/3.svg",
+          "caption": "Living room with wood-style plank flooring, fireplace, and patio access",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/adair-off-addison-16a-1068a/4.svg",
+          "caption": "Bright bedroom with wood-style plank flooring, ceiling fan, and ensuite bath",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/adair-off-addison-16a-1068a/5.svg",
+          "caption": "Resort-style swimming pool and sun deck",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        },
+        {
+          "src": "photos/adair-off-addison-16a-1068a/6.svg",
+          "caption": "24-hour fitness center with cardio and strength equipment",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "no",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "unknown",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {}
     }
   ],
   "checklistItems": [

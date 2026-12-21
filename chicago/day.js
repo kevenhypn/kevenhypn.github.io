@@ -15,7 +15,12 @@ const stops=[
 ['','Apple Michigan Avenue','401 N Michigan Ave','Follow the steps along the glass store from Pioneer Court toward the water. Stay up on the plaza if the stairs are icy. Look across the river for LondonHouse.','https://www.apple.com/retail/michiganavenue/'],
 ['','Wrigley Building','400 N Michigan Ave','Look up at the white clock tower from the opposite sidewalk. Cross at the lights and look through the arch for a second frame.','https://www.architecture.org/online-resources/buildings-of-chicago/wrigley-building'],
 ['','Quartino','626 N State St','Finish with Italian small plates in River North. Split a pasta, pick a pizza and check for a table before walking over.','https://quartinoristorante.com/chicago/'],
-['','Giordano’s','740 N Rush St','Split a stuffed deep dish near the garage. Ask about the bake time before sitting down and leave room for a walk back.','https://giordanos.com/locations/gold-coast-magnificent-mile/']
+['','Giordano’s','740 N Rush St','Split a stuffed deep dish near the garage. Ask about the bake time before sitting down and leave room for a walk back.','https://giordanos.com/locations/gold-coast-magnificent-mile/'],
+['','Navy Pier','600 E Grand Ave','Explore the pier for free or head to Festival Hall for indoor Winter WonderFest. Same-day tickets are $32 each, subject to availability. Head outside around 4:10 PM for skyline photos before sunset. Mark done when you leave the pier.','https://navypier.org/pier-events/wintrust-winter-wonderfest/']
+]
+gallery[17]=[
+ ['https://navypier.org/wp-content/uploads/2025/08/navy-pier-crowd-chicago-skyline-scaled.jpg','https://navypier.org/'],
+ ['https://navypier.org/wp-content/uploads/2026/12/Navy-Pier-Winter-WonderFest-2026_01.jpg',stops[17][4]]
 ]
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const paths={camera:'M2 6H7L9 3H15L17 6H22V20H2ZM17 13a5 5 0 11-10 0 5 5 0 1110 0',heart:'M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z',walk:'M3 7V4l6-2 6 3 6-2v16l-6 2-6-3-6 2V7M9 2v16M15 5v16',park:'M9 18V6h4a4 4 0 010 8H9M5 2h14q3 0 3 3v14q0 3-3 3H5q-3 0-3-3V5q0-3 3-3',list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',pin:'M12 22S4 14 4 10a8 8 0 0116 0c0 4-8 12-8 12M15 10a3 3 0 11-6 0 3 3 0 116 0',share:'M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2'}
@@ -46,12 +51,13 @@ const notes=[
 [41.88940,-87.62372,10,0,0,'Frame the river with the glass walls'],
 [41.88955,-87.62493,10,0,0,'The clock tower over your shoulders'],
 [41.89331,-87.62811,75,90,1050,'A dinner photo before the first bite'],
-[41.89602,-87.62563,85,65,1050,'The first cheese pull']
+[41.89602,-87.62563,85,65,1050,'The first cheese pull'],
+[41.8917,-87.6092,135,0,855,'Look west from the south promenade for a skyline selfie at sunset']
 ]
 const optional=[6,8,10,11,12,13,14]
 const base=[41.893656,-87.62548], garageStop={name:'630 N Rush Garage',address:garage,xy:base}
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
-const shared=/^#trip-([0-9a-v]{17})([01])((?:-[0-9a-g][0-9a-z]{3}){0,17})$/.exec(location.hash)
+const shared=/^#trip-([0-9a-v]{17,18})([01])((?:-[0-9a-h][0-9a-z]{3}){0,18})(?:~([01])([01]))?$/.exec(location.hash)
 const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
 let local=true,data=null
 try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
@@ -60,6 +66,9 @@ if(!data){
  if(snapshot)Array.from(snapshot,(v,i)=>{data['s'+i]=v%3;data['h'+i]=Math.floor(v/3)})
  if(shared){
   data.d=Number(shared[2])
+  data.pier=Number(shared[1].length===18)
+  data.walkBack=Number(shared[4]||0)
+  data.tickets=Number(shared[5]||0)
   for(const entry of shared[3].split('-').slice(1)){
    const id=parseInt(entry[0],36),minute=parseInt(entry.slice(1),36)
    if(minute<2880)data['finish'+id]=minute
@@ -105,7 +114,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPla
 const pageUrl=new URL(location.href)
 const resume=pageUrl.searchParams.get('resume')
 let restoredId
-if(resume && !snapshot && !shared && /^(?:1[0-6]|[0-9])[.](?:x|[0-9]{1,4})(?:-(?:1[0-6]|[0-9])[.](?:x|[0-9]{1,4})){0,16}$/.test(resume)){
+if(resume && !snapshot && !shared && /^(?:1[0-7]|[0-9])[.](?:x|[0-9]{1,4})(?:-(?:1[0-7]|[0-9])[.](?:x|[0-9]{1,4})){0,16}$/.test(resume)){
  for(const pair of resume.split('-')){
   const [id,minute]=pair.split('.')
   if(minute==='x'){
@@ -122,7 +131,7 @@ if(resume && !snapshot && !shared && /^(?:1[0-6]|[0-9])[.](?:x|[0-9]{1,4})(?:-(?
  if(local)history.replaceState(null,'',pageUrl)
 }
 // Apply a single correction to this browser's plan without replacing the other stops.
-const correction=/^#finish-(1[0-6]|[0-9])-([01]\d|2[0-3])([0-5]\d)$/.exec(location.hash)
+const correction=/^#finish-(1[0-7]|[0-9])-([01]\d|2[0-3])([0-5]\d)$/.exec(location.hash)
 function recordFinish(i,minute){
  data['s'+i]=1
  data['finish'+i]=minute
@@ -133,7 +142,8 @@ if(correction){
  if(local)history.replaceState(null,'',location.pathname+location.search)
 }
 // Resume the afternoon once. Keep subsequent manual edits, including undo.
-const afternoon=location.pathname.endsWith('/afternoon.html')
+const pierPage=location.pathname.endsWith('/pier.html')
+const afternoon=pierPage || location.pathname.endsWith('/afternoon.html')
 const morning=[0,1,2,3,11]
 const matchingMorning=morning.every(i=>data['s'+i]===1) && data.s4===2 && data.s5===2
 if(!shared && !snapshot && !correction && !resume && !data.afternoonApplied &&
@@ -149,6 +159,13 @@ if(!shared && !snapshot && !correction && !resume && !data.afternoonApplied &&
  data.afternoonApplied=true
  save()
  restoredId='12'
+}
+// Only seed the new route once. Keep all actual finish times and later edits.
+if(!shared && !snapshot && !data.pier && (pierPage || (matchingMorning && data.s12===1 && data.s6===1))){
+ data.pier=1
+ data.s6=1
+ for(const i of [7,14,10])if(!data['s'+i])data['s'+i]=2
+ save()
 }
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
 const chicagoClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
@@ -167,33 +184,53 @@ function walk(a,b){
 function buildPlan(){
  let prev=base,t=536,miles=0,budget=0,minutes=0
  const plan=[],removed=[]
- for(const i of [0,1,2,3,11,4,5,12,6,7,8,13,14,10,9,15+value('d')]){
+ for(const i of [0,1,2,3,11,4,5,12,6,7,...(data.pier?[17]:[]),8,13,14,10,9,15+value('d')]){
   const [,name,address,desc,url]=stops[i]
   const [lat,lon,duration,cost,earliest,shot]=notes[i]
   const item={i,name,address,desc,url,duration,cost,shot,xy:[lat,lon],must:optional.includes(i)===!!value('p'+i),done:value('s'+i)===1}
   if(value('s'+i)===2){removed.push(item);continue}
-  const leg=walk(prev,item.xy)
+  const leavingPier=plan.at(-1)?.i===17
+  const leg=i===17?{ride:true,min:20,miles:0,label:'Uber to Navy Pier'}:
+   leavingPier && !data.walkBack?{ride:true,min:20,miles:0,label:'Suggested ride · ~20 min'}:walk(prev,item.xy)
+  if(data.pier && value('s17')!==2){
+   if(i===17)item.cost=data.tickets?64:0
+   if(i===8)item.duration=15
+   if(i===9)item.duration=10
+   if(i===13)item.duration=8
+   if(i===15)item.duration=60
+  }
   const finish=data['finish'+i]
   const timed=item.done && Number.isInteger(finish)
   const arrival=Math.max(earliest,t+leg.min)
-  item.wait=item.done?0:arrival-t-leg.min
+  item.wait=item.done||i===17?0:arrival-t-leg.min
+  if(i===17)item.duration=Math.max(0,985-arrival)
   const time=timed?'Done '+clock(finish):item.done?'Done':clock(arrival)
   plan.push({...item,leg,timed,time,num:plan.length+1})
-  t=timed?finish:arrival+duration
-  prev=item.xy;budget+=cost;miles+=leg.miles;minutes+=leg.min
+  t=timed?finish:arrival+item.duration
+  prev=item.xy;budget+=item.cost;miles+=leg.miles;if(!leg.ride)minutes+=leg.min
  }
  const back=plan.length?walk(prev,base):{miles:0,min:0}
- return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,end:clock(t+back.min)}
+ return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,late:t+back.min>1140,end:clock(t+back.min)}
 }
 let day
-const price=x=>x.cost?'$'+x.cost+' for two':x.i===8?'Free bridge option':x.i===1?'Shopping extra':'Free'
+const direction=x=>x.leg.ride?maps(x.address).replace('mode=walking','mode=driving'):maps(x.address)
+const price=x=>x.i===17?(x.cost?'$64 for two':'Free pier access'):x.cost?'$'+x.cost+' for two':x.i===8?'Free bridge option':x.i===1?'Shopping extra':'Free'
 function render(){
  day=buildPlan()
  const {plan,removed,miles,budget,minutes}=day
  const count=plan.filter(x=>x.done).length+' of '+plan.length+' done'
  $('#count').textContent=count
  $('#status').textContent=count+' · '+(local?'Saved on this device':'Device storage unavailable')+(removed.length?' · '+removed.length+' removed':'')
- $('#summary').innerHTML='<span><b>'+miles.toFixed(1)+' mi</b>Round trip</span><span><b>'+minutes+' min</b>Walking</span><span><b>~$'+budget+'</b>For two</span>'
+ $('#summary').innerHTML='<span><b>'+miles.toFixed(1)+' mi</b>On foot</span><span><b>'+minutes+' min</b>Walking</span><span><b>~$'+budget+'</b>For two</span>'
+ const pier=plan.find(x=>x.i===17)
+ tabs[1].lastChild.textContent=pier?'Route':'Walk'
+ $('#pierPanel').hidden=!pier
+ if(pier){
+  $('#backMode').selectedIndex=value('walkBack')
+  $('#tickets').checked=!!data.tickets
+  $('#eta').textContent='Garage estimate · '+day.end+(day.late?' · Past 7 PM. Skip a stop or shorten dinner.':'')
+  $('#pierTip').textContent=pier.done?'Pier visit complete. Times below follow your actual finish.':'Sunset around 4:22 PM. Aim to leave at 4:25 PM. Tap Mark done as you leave to adjust the rest of the day.'
+ }
  $('#dinner').selectedIndex=value('d')
  const dinner=15+value('d')
  $('#meal').textContent=stops[dinner][3]+' Allow $'+notes[dinner][3]+' for two.'+(value('s'+dinner)===2?' Removed from the plan.':'')
@@ -210,23 +247,29 @@ function render(){
   <time>${time}</time><button class=priority aria-label="Toggle priority for ${name}" aria-pressed="${must}" data-do="p">${must?'Must-do':'Optional'}</button>
   <h3><button class=stop data-do="guide"><img loading=lazy alt="" src="${gallery[i][0][0]}"><span>${name}<span class=hint>Photos &amp; details ›</span></span></button></h3>
   <div class=addr>${address}</div>
-  <div class=meta>Walk ${leg.label} · ${price(x)}${x.wait>=15?'<br>'+x.wait+' min of free time before this stop':''}</div>
-  <div class=actions><a href="${maps(address)}">${icon('pin')}Apple Maps</a><button data-do="1" aria-pressed="${done}">${done?'✓ Done':'Mark done'}</button><button data-do="2">Remove</button></div></article>`
+  ${i===17?'<p>Free pier stroll or <a href="'+x.url+'">Winter WonderFest</a> ($32 each). Skyline photos at 4:10 PM · Leave around 4:25 PM.</p>':''}
+  <div class=meta>${leg.ride?'':'Walk '}${leg.label} · ${price(x)}${x.wait>=15?'<br>'+x.wait+' min of free time before this stop':''}</div>
+  <div class=actions><a href="${direction(x)}">${icon('pin')}Apple Maps</a><button data-do="1" aria-pressed="${done}">${done?'✓ Done':'Mark done'}</button><button data-do="2">Remove</button></div></article>`
  }).join('')||'<p>No stops here. '+(plan.length?'Try another filter.':'Choose Removed to restore stops.')+'</p>'
  route()
  shots()
 }
 function route(){
  const {plan,back,end}=day
- let html='<h2>The walking loop</h2>'
+ let html='<h2>Our route</h2>'
  if(!plan.length){$('#route').innerHTML=html+'<p>Restore stops on the itinerary to build your walk.</p>';return}
  html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave the garage at 8:56 AM')+' · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
  if(plan.some(x=>x.i===5))html+='<aside>The photo booth is the farthest south. Consider a short ride there if it’s cold.</aside>'
  const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:'Return',leg:back}]
- for(let j=0;j<places.length-1;j+=4){
-  const leg=places.slice(j,j+5)
-  const url=maps(leg.at(-1).address)+'&source='+dest(leg[0].address)+leg.slice(1,-1).map(x=>'&waypoint='+dest(x.address)).join('')
-  html+='<h3>Leg '+(j/4+1)+'</h3>'+leg.map((x,n)=>'<div class=row><time>'+x.time+'</time><a href="'+maps(x.address)+'">'+x.name+' ›'+(n?'<br><span>'+x.leg.label+'</span>':'')+'</a></div>').join('')+'<p><a class="pill primary" href="'+url+'">Walk this leg ›</a></p>'
+ let start=0,number=1
+ while(start<places.length-1){
+  const ride=places[start+1].leg.ride
+  let endIndex=start+1
+  while(!ride && endIndex<places.length-1 && endIndex-start<4 && !places[endIndex+1].leg.ride)endIndex++
+  const leg=places.slice(start,endIndex+1)
+  const url=direction(leg.at(-1))+'&source='+dest(leg[0].address)+leg.slice(1,-1).map(x=>'&waypoint='+dest(x.address)).join('')
+  html+='<h3>Leg '+number+++' · '+(ride?'Ride':'Walk')+'</h3>'+leg.map((x,n)=>'<div class=row><time>'+x.time+'</time><a href="'+(n?direction(x):maps(x.address))+'">'+x.name+' ›'+(n?'<br><span>'+x.leg.label+'</span>':'')+'</a></div>').join('')+'<p><a class="pill primary" href="'+url+'">'+(ride?'View drive':'Walk this leg')+' ›</a></p>'
+  start=endIndex
  }
  $('#route').innerHTML=html
 }
@@ -238,7 +281,7 @@ function creditLine(i,j,url){
 }
 function guide(x){
  const pictures=gallery[x.i].map(([src,credit],j)=>`<div><a href="${src}" target=_blank><img src="${src}" alt="${x.name} · photo ${j+1}"></a>${creditLine(x.i,j,credit)}</div>`).join('')
- $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${x.duration} min · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${maps(x.address)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
+ $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${x.duration} min · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${direction(x)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
  const form=document.createElement('form')
  form.style.marginTop='18px'
  form.innerHTML='<label>Finish time (Chicago) <input type=time required></label><button class="pill primary">Save as done</button>'
@@ -280,15 +323,17 @@ $('#list').onclick=e=>{
   timer=setTimeout(()=>toast.hidden=true,6500)
  }
 }
+$('#backMode').onchange=e=>edit('walkBack',e.target.selectedIndex)
+$('#tickets').onchange=e=>edit('tickets',Number(e.target.checked))
 $('#filter').onchange=render
 $('#dinner').onchange=e=>edit('d',e.target.selectedIndex)
 function settings(){
- const code=stops.map((_,i)=>(value('s'+i)+4*value('h'+i)+8*value('p'+i)+16*value('c'+i)).toString(32)).join('')
+ const code=stops.slice(0,data.pier?18:17).map((_,i)=>(value('s'+i)+4*value('h'+i)+8*value('p'+i)+16*value('c'+i)).toString(32)).join('')
  const times=stops.map((_,i)=>{
   const minute=data['finish'+i]
   return value('s'+i)===1 && Number.isInteger(minute)?'-'+i.toString(36)+minute.toString(36).padStart(3,'0'):''
  }).join('')
- $('#sharebox input').value=pageUrl.href.split('#')[0]+'#trip-'+code+value('d')+times
+ $('#sharebox input').value=pageUrl.href.split('#')[0]+'#trip-'+code+value('d')+times+(data.pier?'~'+value('walkBack')+value('tickets'):'')
  $('#msg').textContent=''
  $('#sharebox').showModal()
 }
@@ -387,7 +432,14 @@ async function weather(){
 }
 render();album();weather();setInterval(weather,900000)
 
-if(afternoon && !shared && !snapshot && data.s12===1)restoredId='12'
+if(data.pier && !correction && !resume && !shared && !snapshot){
+ restoredId=undefined
+ if(pierPage || afternoon){
+  $('#filter').selectedIndex=1
+  render()
+  $('#pierPanel').scrollIntoView({block:'center'})
+ }
+}else if(afternoon && !shared && !snapshot && data.s12===1)restoredId='12'
 if(correction || restoredId){
  const card=$('article[data-i="'+(restoredId??correction[1])+'"]')
  card?.scrollIntoView({block:'center'})

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8><link rel=icon href="data:,"><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Our day in Chicago · Dec 21</title>
+<meta name=theme-color content="#faf5e9"><meta name=robots content=noindex><meta name=referrer content=no-referrer>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf5e9;color:#153b46;font:16px/1.5 system-ui,sans-serif;--red:#af3222;--line:#dcd6c5}
+main,header,nav{width:min(1120px,92%);margin:auto}
+header,nav,.row,.tools,.actions{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #153b46}
+small,time,header,.tag{font:bold 12px/1.4 system-ui;letter-spacing:1.6px;text-transform:uppercase}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button{background:none;border:none;padding:0}
+button:hover,a:hover{color:var(--red)}
+header button,.pill,.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:650;text-decoration:none;border:1px solid #153b4655;border-radius:30px;padding:9px 15px;letter-spacing:0}
+svg{width:18px;height:18px;vertical-align:middle;flex:none}
+.stars,time,.tag,em{color:var(--red)}
+.stars{letter-spacing:4px;font-size:18px}
+.hero{display:grid;grid-template-columns:38% 62%;align-items:center;margin:24px 0;overflow:hidden;background:#f8efda}
+.hero img{width:100%;display:block}
+h1,h2,h3{font-family:Georgia,serif;margin:0;font-weight:normal;line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(64px,8.6vw,107px)}
+em{display:block;font-size:.56em;letter-spacing:-.04em}
+.intro{padding-left:8%}
+.intro small{display:block;margin-top:21px}
+nav{border-block:1px solid #153b46;gap:32px;background:#faf5e9;position:sticky;top:0;z-index:2}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 3px;font-size:15px;font-weight:650;border-bottom:3px solid transparent}
+nav [aria-selected=true]{color:var(--red);border-color:currentColor}
+#count{margin-left:auto;font-weight:600;font-size:14px}
+section{max-width:820px;margin:32px auto 80px}
+h2{font-size:38px}
+h3{font-size:29px;letter-spacing:-.035em}
+.tools{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+select{background:transparent;color:inherit;border:1px solid #aaa998;border-radius:30px;padding:10px;font:600 14px system-ui}
+article{position:relative;padding:23px 0 25px 60px;border-bottom:1px solid var(--line)}
+article:before{position:absolute;left:19px;top:0;bottom:0;border-left:1px dashed #88958c;content:""}
+article:first-child:before{top:32px}
+article:last-child:before{bottom:calc(100% - 35px)}
+.num{display:grid;place-items:center;position:absolute;top:23px;left:0;border-radius:50%;background:#164650;color:white;width:39px;height:39px;font-weight:650;font-size:14px}
+.heart{float:right;width:44px;height:44px;color:var(--red)}
+.heart svg{width:24px;height:24px}
+.heart[aria-pressed=true] svg{fill:currentColor}
+p{margin:10px 0 18px;color:#3b5357}
+.addr,footer,#status{font-size:14px;color:#54686b}
+.addr{margin-top:6px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions a,.primary,.actions button[aria-pressed=true]{background:#153e48;color:white}
+.actions a:hover,.primary:hover{background:#a63121;color:white}
+.actions button:last-child{border:0;text-decoration:underline}
+.done .num{background:#457454}
+.skip h3{text-decoration:line-through;color:#607478}
+aside,details{padding:18px 22px;background:#f2ebd9;margin:18px 0;border-radius:10px}
+summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid var(--line);padding:20px 0 40px}
+dialog{background:#faf5e9;color:inherit;width:min(92%,440px);border:0;border-radius:16px;padding:25px}
+dialog::backdrop{background:#102b36aa}
+input{width:100%;padding:10px;font:inherit;margin-bottom:12px}
+#route .row{padding:12px 0;border-bottom:1px solid var(--line)}
+#route .row a{margin-left:auto;text-align:right}
+#route h3{margin-top:28px}
+@media(max-width:760px){
+header{font-size:10px;letter-spacing:1px;padding:12px 0;gap:4px}
+header button{padding:8px 12px;font-size:13px}
+.stars{font-size:15px;letter-spacing:2px}
+.hero{display:flex;flex-direction:column;margin:14px 0}
+.intro{padding:17px 0 0;text-align:center}
+h1{font-size:clamp(49px,14vw,80px)}
+em{display:inline;font-size:.62em}
+.intro small{margin:9px 0 3px;font-size:10px}
+nav{gap:0;justify-content:space-between}
+nav button{font-size:14px;gap:5px;padding:13px 1px}
+#count{display:none}
+section{margin:24px auto 45px}
+h2{font-size:32px}h3{font-size:25px}
+article{padding:18px 0 21px 44px}
+.num{width:32px;height:32px;top:19px;font-size:12px}
+article:before{left:15px}
+.actions a,.actions button{padding:10px 12px}
+.actions button:last-child{padding-inline:5px}
+p{font-size:15px}
+.tools{margin-bottom:5px}
+}
+</style>
+<header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share day</button></header>
+<main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; River North</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
+<nav><button aria-selected=true>Itinerary</button><button>Walk</button><button>Parking</button><span id=count></span></nav>
+<main>
+<section><div class=tools><h2>Our stops</h2><select aria-label="Filter stops" id=filter><option>All stops</option><option>Up next</option><option>Favorites</option><option>Done</option><option>Skipped</option></select></div>
+<div id=status aria-live=polite></div><div id=list></div></section>
+<section hidden id=route></section>
+<section hidden><h2>Park once at ROW</h2>
+<p>606 N Rush St · SpotHero facility 2331. The entrance is about a minute or two on foot from 630 N Rush. Leave the car here after checkout. The first coffee and last cookie are both nearby, and driving between Loop stops would mean finding parking all over again.</p>
+<div class=actions><a href="https://www.google.com/maps/dir/?api=1&destination=606+N+Rush+St+Chicago&travelmode=walking">Walk to car ›</a><a href="https://spothero.com/facility/2331/620-n-rush-st-parking">SpotHero details ›</a></div>
+<aside><b>Before leaving the garage</b><p>Check your actual pass for entry and exit times and re-entry. Photograph the level and aisle. Skip spaces marked Reserved or First Class Parking. Leave luggage with the hotel if available.</p>
+<b>Charging is first on the checklist</b><p>EV charging is listed, but a plug isn’t guaranteed. Check connector, rate, idle fees and time limit before plugging in. If the car finishes early, move it to a regular spot before the walk. Ask the attendant if unsure.</p><a href="https://www.50eohioparking.com/">Garage information</a> · <a href="tel:+13129352960">Call InterPark</a></aside>
+<p>SpotHero lists 7′2″ clearance and excludes pickup trucks and passenger vans. Aim to return at least 30 minutes before your pass ends.</p></section>
+<footer>Chicago local time · All times are suggestions. Tap a heart to save a stop. Skipping removes it from the walk. <button id=sharing><u>Share a copy</u></button></footer>
+</main>
+<dialog><h3>Share our day</h3><p>Copy a snapshot of your favorites, skips and checkmarks. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
+<script src=day.js></script>
+</html>

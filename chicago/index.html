@@ -81,13 +81,51 @@ article:before{left:15px}
 p{font-size:15px}
 .tools{margin-bottom:5px}
 }
+body{padding-bottom:60px}
+#summary{background:#153e48;color:white;padding:16px;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;margin:12px 0}
+#summary b{display:block;font:26px Georgia;color:#fff1cd}
+#summary span{font-size:13px}
+#weather{font-size:14px;margin:14px 0}
+#weather a{font-size:12px}
+#car{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:4%;background:#a43221;color:white;box-shadow:0 4px 15px #153e4833;z-index:3}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);padding:14px;background:#153e48;color:white;border-radius:12px;z-index:4;width:max-content;max-width:93%}
+#toast button{text-decoration:underline;margin-left:10px;color:#ffdfaa}
+#details{width:min(95%,615px);max-height:90dvh;padding:0 20px 24px}
+#details .tools{position:sticky;top:0;background:#faf5e9;padding:12px 0;z-index:1}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.strip img,.album img{width:100%;height:clamp(125px,26vw,205px);object-fit:cover;border-radius:9px;display:block;background:#e7dfcf}
+.strip a{font-size:11px;overflow-wrap:anywhere}
+.stop{text-align:left;display:flex;align-items:center;gap:14px;width:calc(100% - 40px);padding:10px 0}
+.stop img{width:80px;height:76px;border-radius:8px;object-fit:cover;flex:none}
+.stop span{display:block}
+.stop .hint{font:13px system-ui;letter-spacing:0;color:#a0321d;margin-top:5px}
+.actions button[data-do="2"]{color:#963121}
+.meta{color:#476268;font-size:14px;margin:3px 0 12px}
+.priority{font-weight:600;font-size:13px;color:#285962;padding:4px 8px;background:#e8ecdf;border-radius:5px;margin-left:6px}
+#shots label{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#shots input{width:21px;height:21px;flex:none;accent-color:#165461;margin:0}
+#shots small{display:block;color:#a0321d;font-size:10px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(144px,100%),1fr));gap:12px;margin:18px 0}
+.album div{font-size:13px;overflow-wrap:anywhere}
+.album button,.album a{display:inline-block;text-decoration:underline;margin:6px 8px 6px 0;padding:6px 0}
+.album img{height:150px}
+#pick{max-width:100%;margin:10px 0}
+#route .row span{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:540px){nav button{font-size:13px;gap:4px}nav svg{width:15px}article{padding-left:38px}.stop{gap:9px}.stop img{width:62px;height:65px}.actions{gap:5px}.actions button,.actions a{padding:10px 9px;font-size:13px}#summary{padding:12px 4px}#summary b{font-size:22px}#summary span{font-size:12px}h3{font-size:23px}h2{font-size:29px}.priority{font-size:12px}}
+@media(max-width:370px){nav svg{display:none}.stop{width:100%}.actions button,.actions a{padding:9px 6px}.actions svg{display:none}}
 </style>
 <header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share day</button></header>
 <main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; River North</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
-<nav><button aria-selected=true>Itinerary</button><button>Walk</button><button>Parking</button><span id=count></span></nav>
+<nav><button aria-selected=true>Itinerary</button><button>Walk</button><button>Parking</button><button>Photos</button><span id=count></span></nav>
 <main>
-<section><div class=tools><h2>Our stops</h2><select aria-label="Filter stops" id=filter><option>All stops</option><option>Up next</option><option>Favorites</option><option>Done</option><option>Skipped</option></select></div>
-<div id=status aria-live=polite></div><div id=list></div></section>
+<section><div class=tools><h2>Our stops</h2><select aria-label="Filter stops" id=filter><option>All stops</option><option>Up next</option><option>Favorites</option><option>Done</option><option>Removed</option><option>Must-do</option><option>Optional</option></select></div>
+<div id=status aria-live=polite></div><div id=summary></div><div id=weather>Checking Chicago weather…</div>
+<details><summary>Budget, dinner &amp; indoor options</summary>
+<p>These are planning allowances for two, not menu quotes. Parking, charging, shopping and transport are extra. Walking estimates follow the street grid at about 2.5 mph, with time for crossings. Early arrivals wait for opening hours or evening lights.</p>
+<label>Dinner near ROW <select id=dinner><option>Quartino · Italian</option><option>Giordano’s · deep dish</option></select></label>
+<p id=meal></p><div id=indoor></div></details>
+<div id=list></div></section>
 <section hidden id=route></section>
 <section hidden><h2>Park once at ROW</h2>
 <p>606 N Rush St · SpotHero facility 2331. The entrance is about a minute or two on foot from 630 N Rush. Leave the car here after checkout. The first coffee and last cookie are both nearby, and driving between Loop stops would mean finding parking all over again.</p>
@@ -95,8 +133,17 @@ p{font-size:15px}
 <aside><b>Before leaving the garage</b><p>Check your actual pass for entry and exit times and re-entry. Photograph the level and aisle. Skip spaces marked Reserved or First Class Parking. Leave luggage with the hotel if available.</p>
 <b>Charging is first on the checklist</b><p>EV charging is listed, but a plug isn’t guaranteed. Check connector, rate, idle fees and time limit before plugging in. If the car finishes early, move it to a regular spot before the walk. Ask the attendant if unsure.</p><a href="https://www.50eohioparking.com/">Garage information</a> · <a href="tel:+13129352960">Call InterPark</a></aside>
 <p>SpotHero lists 7′2″ clearance and excludes pickup trucks and passenger vans. Aim to return at least 30 minutes before your pass ends.</p></section>
-<footer>Chicago local time · All times are suggestions. Tap a heart to save a stop. Skipping removes it from the walk. <button id=sharing><u>Share a copy</u></button></footer>
+<section hidden><h2>Our photos</h2>
+<p>Add full-size files to this browser’s album. They stay on this device and aren’t included in trip links. Keep a backup in Photos or Files. Clearing site data or running low on storage can erase browser copies.</p>
+<details><summary>Keep the original quality on iPhone</summary><p>In Photos, choose Share → Export Unmodified Original and save to Files. Then choose those files below using Browse. A photo picker can convert an image before handing it to a website. The album saves the exact bytes it receives, including metadata such as location.</p><a href="https://support.apple.com/guide/iphone/import-and-export-photos-and-videos-iph480caa1f3/27/ios/27">Apple’s export guide</a></details>
+<label>Tag photos with a stop <select id=pick></select></label><br>
+<button class="primary pill" id=add>Add original files</button><input type=file multiple hidden id=upload accept="image/*,.heic,.heif,.dng,.mov">
+<p id=notice role=status></p><div class=album></div>
+<h3 id=shotcount>Photo checklist</h3><div id=shots></div></section>
+<footer>Chicago local time · Tap a stop for photos. Remove updates the whole plan. Use the Removed filter to restore stops. <button id=sharing><u>Share a copy</u></button></footer>
 </main>
-<dialog><h3>Share our day</h3><p>Copy a snapshot of your favorites, skips and checkmarks. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="day.js?v=apple1"></script>
+<a id=car class=pill>Walk to car ›</a><div hidden id=toast role=status></div>
+<dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
+<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites and checkmarks. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
+<script src="photos.js?v=2"></script><script src="day.js?v=trip3"></script>
 </html>

@@ -5,75 +5,268 @@ const stops=[
 ['11:20 AM','The Chicago Theatre','175 N State St','Just the marquee! Stand across State Street for the full vertical sign, then take one close up under the lights.','https://www.msg.com/directions/'],
 ['11:45 AM','Christkindlmarket','50 W Washington St','Lunch at Daley Plaza. Do a lap for ornaments, then warm up with a bratwurst and hot chocolate. Open 11 AM to 8 PM this Monday. Allow extra time for lines.','https://www.christkindlmarket.com/daleyplaza/'],
 ['1:45 PM','Photo strips at KPOP NARA','545 S State St','The Strip Club Photobooth Studio closes Mondays. Try the Life4Cuts booth here instead. The shop is open 10 AM to 7 PM. Check the booth before shopping for merch.','https://kpopnara.com/locations/chicago'],
-['3:00 PM','The Bean','Cloud Gate, Millennium Park','Head north through the park. Get the skyline in the reflection, then walk underneath for a second shot. Skip this detour if the market ran long.','https://chicago.gov/city/en/depts/dca/supp_info/chicago_s_publicartcloudgateinmillenniumpark.html'],
+['3:00 PM','The Bean','Cloud Gate, Millennium Park','Head north through the park. Get the skyline in the reflection, then walk underneath for a second shot. ','https://chicago.gov/city/en/depts/dca/supp_info/chicago_s_publicartcloudgateinmillenniumpark.html'],
 ['4:00 PM','Millennium Park tree','Michigan Ave & Washington St','Catch the city Christmas tree as the sky gets dark. The tree is confirmed through January 10. We couldn’t pin down the exact red-bow tree.','https://chicago.gov/Holiday'],
 ['4:45 PM','LondonHouse & river lights','85 E Wacker Dr','Ask the host about rooftop access and any minimum spend. The winter igloos require separate arrangements. For a free view, walk onto DuSable Bridge and frame the Wrigley Building clock above the river.','https://londonhousechicago.com/press-releases/2026/11/19/rudolphs-rooftop-winter-igloos/'],
-['6:00 PM','The Cookie Bar','161 E Huron St','Walk north under the Mag Mile lights. Pick two Summer House cookies to split after dinner. Open until 8 PM Monday. Finish with dinner near Rush Street and walk back to ROW.','https://www.lettuce.com/restaurants/the-cookie-bar-by-summer-house/']
+['6:00 PM','The Cookie Bar','161 E Huron St','Walk north under the Mag Mile lights. Pick two Summer House cookies to split after dinner. Open until 8 PM Monday. ','https://www.lettuce.com/restaurants/the-cookie-bar-by-summer-house/'],
+['','Garrett Popcorn','625 N Michigan Ave','Take a bag of Garrett Mix back to the car. The caramel and cheese popcorn are meant to be eaten together.','https://www.garrettpopcorn.com/'],
+['','Macy’s holiday windows','111 N State St','Walk along the State Street windows under the big clock. If there’s time, ask about viewing the Great Tree on the seventh floor. Access to the Walnut Room can be limited.','https://www.macys.com/stores/il/chicago/state-street_215.html'],
+['','Chicago Cultural Center','78 E Washington St','Warm up inside this former library across from Millennium Park. Look for Preston Bradley Hall’s Tiffany glass dome on the third floor. Free entry, building open 10 AM to 5 PM. Rooms can close for events.','https://chicago.gov/city/en/depts/dca/supp_info/ccc.html'],
+['','Apple Michigan Avenue','401 N Michigan Ave','Follow the steps along the glass store from Pioneer Court toward the water. Stay up on the plaza if the stairs are icy. Look across the river for LondonHouse.','https://www.apple.com/retail/michiganavenue/'],
+['','Wrigley Building','400 N Michigan Ave','Look up at the white clock tower from the opposite sidewalk. Cross at the lights and look through the arch for a second frame.','https://www.architecture.org/online-resources/buildings-of-chicago/wrigley-building'],
+['','Quartino','626 N State St','Finish with Italian small plates in River North. Split a pasta, pick a pizza and check for a table before walking over.','https://quartinoristorante.com/chicago/'],
+['','Giordano’s','740 N Rush St','Split a stuffed deep dish near the garage. Ask about the bake time before sitting down and leave room for a walk back.','https://giordanos.com/locations/gold-coast-magnificent-mile/']
 ]
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const paths={heart:'M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z',walk:'M3 7V4l6-2 6 3 6-2v16l-6 2-6-3-6 2V7M9 2v16M15 5v16',park:'M9 18V6h4a4 4 0 010 8H9M5 2h14q3 0 3 3v14q0 3-3 3H5q-3 0-3-3V5q0-3 3-3',list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',pin:'M12 22S4 14 4 10a8 8 0 0116 0c0 4-8 12-8 12M15 10a3 3 0 11-6 0 3 3 0 116 0',share:'M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2'}
+const paths={camera:'M2 6H7L9 3H15L17 6H22V20H2ZM17 13a5 5 0 11-10 0 5 5 0 1110 0',heart:'M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z',walk:'M3 7V4l6-2 6 3 6-2v16l-6 2-6-3-6 2V7M9 2v16M15 5v16',park:'M9 18V6h4a4 4 0 010 8H9M5 2h14q3 0 3 3v14q0 3-3 3H5q-3 0-3-3V5q0-3 3-3',list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',pin:'M12 22S4 14 4 10a8 8 0 0116 0c0 4-8 12-8 12M15 10a3 3 0 11-6 0 3 3 0 116 0',share:'M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const tabs=all('nav button')
 tabs.forEach((t,i)=>{
- t.innerHTML=icon(['list','walk','park'][i])+t.innerHTML
+ t.innerHTML=icon(['list','walk','park','camera'][i])+t.innerHTML
  t.onclick=()=>{tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));all('section').forEach((s,j)=>s.hidden=i!==j);if($('nav').getBoundingClientRect().top<=1)scrollTo(0,$('.hero').getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle($('.hero')).marginBottom))}
 })
 const garage='606 N Rush St', dest=a=>encodeURIComponent(a+', Chicago, IL')
 const maps=a=>'https://maps.apple.com/directions?mode=walking&destination='+dest(a)
+// IDs 0–9 keep progress from the original itinerary and shared links.
+// Latitude, longitude, minutes on site, allowance for two, earliest visit, photo prompt.
+const notes=[
+[41.89453,-87.62462,48,24,0,'Two cups under the copper tubes'],
+[41.89211,-87.62508,30,0,600,'A blind box reveal at North Bridge'],
+[41.88636,-87.62460,23,16,0,'Line up the skyline cup with the real skyline'],
+[41.88539,-87.62798,10,0,0,'A full-length portrait under the red marquee'],
+[41.88395,-87.63014,75,45,660,'Two mugs in front of the market stalls'],
+[41.87505,-87.62766,28,15,600,'A four-frame strip with a different pose in each'],
+[41.88266,-87.62330,24,0,0,'Find both of you in the Bean’s reflection'],
+[41.88323,-87.62427,20,0,960,'A portrait under the city tree at dusk'],
+[41.88780,-87.62569,30,0,0,'River lights from the roof or the bridge'],
+[41.89484,-87.62316,15,14,660,'A cookie toast under the lights'],
+[41.89347,-87.62413,12,15,660,'The blue bag against the Mag Mile lights'],
+[41.88397,-87.62758,16,0,0,'Pose under the great clock'],
+[41.88378,-87.62499,20,0,600,'A wide-angle shot looking up at the glass dome'],
+[41.88940,-87.62372,10,0,0,'Frame the river with the glass walls'],
+[41.88955,-87.62493,10,0,0,'The clock tower over your shoulders'],
+[41.89331,-87.62811,75,90,1050,'A dinner photo before the first bite'],
+[41.89602,-87.62563,85,65,1050,'The first cheese pull']
+]
+const optional=[6,8,10,11,12,13,14]
+const base=[41.89274,-87.62539], garageStop={name:'ROW Garage',address:garage,xy:base}
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
-const key=()=> 'chicago-dec21:'+ (snapshot||'main')
-function read(){
- const defaults={}
- if(snapshot)Array.from(snapshot, (v,i)=>{
- defaults['s'+i]=v%3
- defaults['h'+i]=Math.floor(v/3)
- })
- try{return JSON.parse(localStorage.getItem(key()))||defaults}catch{return defaults}
-}
-let data=read(),local=true
-function save(){try{localStorage.setItem(key(),JSON.stringify(data))}catch{local=false}}
-const value=k=>data[k]||0
-function status(){
- const n=stops.filter((_,i)=>value('s'+i)==1).length
- $('#count').textContent=n+' of 10 done'
- $('#status').textContent=n+' of 10 done · '+(local?(snapshot?'Your copy · saved on device':'Saved on this device'):'Device storage unavailable')
-}
-function render(){
- status()
- const filter=$('#filter').selectedIndex
- $('#list').innerHTML=stops.map(([time,name,address,desc,url],i)=>{
- const s=value('s'+i),h=value('h'+i)
- if(![true,!s,h,s===1,s===2][filter])return ''
- return `<article class="${['','done','skip'][s]}" data-i="${i}"><span class=num>${s===1?'✓':s===2?'–':String(i+1).padStart(2,'0')}</span><button class=heart aria-label="Favorite ${name}" aria-pressed="${!!h}" data-do="0">${icon('heart')}</button><time>${time}</time><h3>${name}</h3><div class=addr>${address} · <a href="${url}" target=_blank>Details ›</a></div><p>${desc}</p><div class=actions><a href="${maps(address)}">${icon('pin')}Apple Maps</a><button data-do="1" aria-pressed="${s===1}">${s===1?'✓ Done':'Mark done'}</button><button data-do="2">${s===2?'Restore':'Skip'}</button></div></article>`
- }).join('')||'<p>No stops in this view. Choose All stops to see the full day.</p>'
- const active=stops.filter((_,i)=>value('s'+i)!==2)
- let html='<h2>The walking loop</h2><p>Start and finish at ROW. Each leg opens in Apple Maps with up to three intermediate stops. For directions from your current location, tap any individual stop.</p><aside>Cold out? The photo booth is the farthest south. Take a short ride there from the market and back to Millennium Park to save the longest stretch on foot.</aside>'
- const places=[['Start','ROW Garage',garage],...active,['Return','ROW Garage',garage]]
- for(let i=0;i<places.length-1&&active.length;i+=4){
- const leg=places.slice(i,i+5),via=leg.slice(1,-1).map(a=>'&waypoint='+dest(a[2])).join('')
- const url=maps(leg.at(-1)[2])+'&source='+dest(leg[0][2])+via
- html+='<h3>Leg '+(i/4+1)+'</h3>'+leg.map(([t,n,a])=>'<div class=row><time>'+t+'</time><a href="'+maps(a)+'">'+n+' ›</a></div>').join('')+'<p><a class="pill primary" target=_blank href="'+url+'">Walk this leg ›</a></p>'
+const shared=/^#trip-([0-9a-v]{17})([01])$/.exec(location.hash)
+const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
+let local=true,data={}
+try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
+if(!data){
+ data={}
+ if(snapshot)Array.from(snapshot,(v,i)=>{data['s'+i]=v%3;data['h'+i]=Math.floor(v/3)})
+ if(shared){
+  data.d=Number(shared[2])
+  Array.from(shared[1],(v,i)=>{
+   const n=parseInt(v,32)
+   if((n&3)<3)data['s'+i]=n&3
+   data['h'+i]=(n>>2)&1;data['p'+i]=(n>>3)&1;data['c'+i]=(n>>4)&1
+  })
  }
- $('#route').innerHTML=html+(active.length?'':'All stops skipped. Restore a stop on the itinerary.')
 }
-$('#filter').onchange=render
+const value=k=>data[k]||0
+function save(){try{localStorage.setItem(key,JSON.stringify(data));local=true}catch{local=false}}
+const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM')
+function walk(a,b){
+ const miles=69*Math.abs(a[0]-b[0])+51.4*Math.abs(a[1]-b[1])
+ const min=Math.ceil(miles*24)+1
+ return {miles,min,label:miles.toFixed(2)+' mi · '+min+' min'}
+}
+function buildPlan(){
+ let prev=base,t=535,miles=0,budget=0,minutes=0
+ const plan=[],removed=[]
+ for(const i of [0,1,2,3,11,4,5,12,6,7,8,13,14,10,9,15+value('d')]){
+  const [,name,address,desc,url]=stops[i]
+  const [lat,lon,duration,cost,earliest,shot]=notes[i]
+  const item={i,name,address,desc,url,duration,cost,shot,xy:[lat,lon],must:optional.includes(i)===!!value('p'+i),done:value('s'+i)===1}
+  if(value('s'+i)===2){removed.push(item);continue}
+  const leg=walk(prev,item.xy)
+  item.wait=Math.max(0,earliest-t-leg.min)
+  t=Math.max(earliest,t+leg.min)
+  plan.push({...item,leg,time:clock(t),num:plan.length+1})
+  prev=item.xy;t+=duration;budget+=cost;miles+=leg.miles;minutes+=leg.min
+ }
+ const back=plan.length?walk(prev,base):{miles:0,min:0}
+ return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,end:clock(t+back.min)}
+}
+let day
+const price=x=>x.cost?'$'+x.cost+' for two':x.i===8?'Free bridge option':x.i===1?'Shopping extra':'Free'
+function render(){
+ day=buildPlan()
+ const {plan,removed,miles,budget,minutes}=day
+ const count=plan.filter(x=>x.done).length+' of '+plan.length+' done'
+ $('#count').textContent=count
+ $('#status').textContent=count+' · '+(local?'Saved on this device':'Device storage unavailable')+(removed.length?' · '+removed.length+' removed':'')
+ $('#summary').innerHTML='<span><b>'+miles.toFixed(1)+' mi</b>Round trip</span><span><b>'+minutes+' min</b>Walking</span><span><b>~$'+budget+'</b>For two</span>'
+ $('#dinner').selectedIndex=value('d')
+ const dinner=15+value('d')
+ $('#meal').textContent=stops[dinner][3]+' Allow $'+notes[dinner][3]+' for two.'+(value('s'+dinner)===2?' Removed from the plan.':'')
+ const indoor=plan.filter(x=>![3,4,6,7,8,13,14].includes(x.i))
+ $('#indoor').innerHTML='<b>Warm-up stops</b><p>'+ (indoor.map(x=>'<a href="'+maps(x.address)+'">'+x.name+'</a>').join(' · ')||'Add an indoor stop for a break.')+'</p>'
+ const filter=$('#filter').selectedIndex
+ const visible=filter===4?removed:plan.filter(x=>[true,!x.done,value('h'+x.i),x.done,false,x.must,!x.must][filter])
+ $('#list').innerHTML=visible.map(x=>{
+  const {i,name,address,time,desc,done,must,leg}=x
+  const h=!!value('h'+i)
+  if(filter===4)return '<article data-i="'+i+'"><h3>'+name+'</h3><button class=pill data-do="2">Restore stop</button></article>'
+  return `<article class="${done?'done':''}" data-i="${i}"><span class=num>${done?'✓':String(x.num).padStart(2,'0')}</span>
+  <button class=heart aria-label="Favorite ${name}" aria-pressed="${h}" data-do="0">${icon('heart')}</button>
+  <time>${time}</time><button class=priority aria-label="Toggle priority for ${name}" aria-pressed="${must}" data-do="p">${must?'Must-do':'Optional'}</button>
+  <h3><button class=stop data-do="guide"><img loading=lazy alt="" src="${gallery[i][0][0]}"><span>${name}<span class=hint>Photos &amp; details ›</span></span></button></h3>
+  <div class=addr>${address}</div>
+  <div class=meta>Walk ${leg.label} · ${price(x)}${x.wait>=15?'<br>'+x.wait+' min of free time before this stop':''}</div>
+  <div class=actions><a href="${maps(address)}">${icon('pin')}Apple Maps</a><button data-do="1" aria-pressed="${done}">${done?'✓ Done':'Mark done'}</button><button data-do="2">Remove</button></div></article>`
+ }).join('')||'<p>No stops here. '+(plan.length?'Try another filter.':'Choose Removed to restore stops.')+'</p>'
+ route()
+ shots()
+}
+function route(){
+ const {plan,back,end}=day
+ let html='<h2>The walking loop</h2>'
+ if(!plan.length){$('#route').innerHTML=html+'<p>Restore stops on the itinerary to build your walk.</p>';return}
+ html+='<p>Leave ROW at 8:55 AM · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
+ if(plan.some(x=>x.i===5))html+='<aside>The photo booth is the farthest south. Consider a short ride there if it’s cold.</aside>'
+ const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:'Return',leg:back}]
+ for(let j=0;j<places.length-1;j+=4){
+  const leg=places.slice(j,j+5)
+  const url=maps(leg.at(-1).address)+'&source='+dest(leg[0].address)+leg.slice(1,-1).map(x=>'&waypoint='+dest(x.address)).join('')
+  html+='<h3>Leg '+(j/4+1)+'</h3>'+leg.map((x,n)=>'<div class=row><time>'+x.time+'</time><a href="'+maps(x.address)+'">'+x.name+' ›'+(n?'<br><span>'+x.leg.label+'</span>':'')+'</a></div>').join('')+'<p><a class="pill primary" href="'+url+'">Walk this leg ›</a></p>'
+ }
+ $('#route').innerHTML=html
+}
+function creditLine(i,j,url){
+ const attribution={'3-0':['Daniel Schwen','4.0'],'3-1':['Victorgrigas','3.0'],'12-0':['Grant Henninger','4.0'],'14-1':['daryl_mitchell','2.0']}[i+'-'+j]
+ const domain=new URL(url).hostname.replace('www.','')
+ if(!attribution)return '<a target=_blank href="'+url+'">'+domain+' ›</a>'
+ return '<a target=_blank href="'+url+'">'+attribution[0]+'</a> · <a target=_blank href="https://creativecommons.org/licenses/by-sa/'+attribution[1]+'/">CC BY-SA '+attribution[1]+'</a>'
+}
+function guide(x){
+ const pictures=gallery[x.i].map(([src,credit],j)=>`<div><a href="${src}" target=_blank><img src="${src}" alt="${x.name} · photo ${j+1}"></a>${creditLine(x.i,j,credit)}</div>`).join('')
+ $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${x.duration} min · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${maps(x.address)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
+ $('#addHere').onclick=()=>{$('#details').close();tabs[3].click();$('#pick').value=x.i;$('#add').click()}
+ $('#details').showModal();$('#details').scrollTop=0
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('.strip img,.stop img'))e.target.src.endsWith('winter.svg')?e.target.hidden=true:e.target.src='winter.svg'},true)
+let timer
+function edit(k,v){data[k]=v;save();render()}
 $('#list').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
- const i=b.closest('article').dataset.i,a=+b.dataset.do,k=(a?'s':'h')+i
- const v=value(k)===(a||1)?0:a||1
- data[k]=v;save();render()
- $('#list').querySelector('[data-i="'+i+'"] [data-do="'+a+'"]')?.focus({preventScroll:true})
+ const i=+b.closest('article').dataset.i,a=b.dataset.do
+ if(a==='guide')return guide(day.plan.find(x=>x.i===i))
+ const k=({0:'h',1:'s',2:'s',p:'p'})[a]+i,old=value(k)
+ const v=a==='2'?2:1
+ $('#toast').hidden=true
+ edit(k,old===v?0:v)
+ if(a==='2'){
+  const toast=$('#toast');clearTimeout(timer);toast.hidden=false
+  toast.innerHTML=stops[i][1]+(old===2?' restored':' removed')+'<button>Undo</button>'
+  toast.querySelector('button').onclick=()=>{edit(k,old);toast.hidden=true}
+  timer=setTimeout(()=>toast.hidden=true,6500)
  }
+}
+$('#filter').onchange=render
+$('#dinner').onchange=e=>edit('d',e.target.selectedIndex)
+$('#car').href=maps(garage)
 function settings(){
- const code=stops.map((_,i)=>value('s'+i)+3*value('h'+i)).join('')
- $('input').value=location.href.split('#')[0]+'#day-'+code
+ const code=stops.map((_,i)=>(value('s'+i)+4*value('h'+i)+8*value('p'+i)+16*value('c'+i)).toString(32)).join('')
+ $('#sharebox input').value=location.href.split('#')[0]+'#trip-'+code+value('d')
  $('#msg').textContent=''
- $('dialog').showModal()
+ $('#sharebox').showModal()
 }
 $('#share').innerHTML=icon('share')+'Share day'
 $('#share').onclick=$('#sharing').onclick=settings
-$('#close').onclick=()=>$('dialog').close()
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#msg').textContent='Copied. Send this link to your travel partner.'}catch{$('input').select();$('#msg').textContent='Copy the selected link.'}}
-
-window.onhashchange=()=>{data=read();$('#filter').selectedIndex=0;render()}
-render()
+$('#close').onclick=()=>$('#sharebox').close()
+$('#copy').onclick=async()=>{const input=$('#sharebox input');try{await navigator.clipboard.writeText(input.value);$('#msg').textContent='Copied. Send this link to your travel partner.'}catch{input.select();$('#msg').textContent='Copy the selected link.'}}
+window.onhashchange=()=>location.reload()
+function shots(){
+ const current=$('#pick').value
+ const {plan}=day
+ $('#pick').innerHTML='<option value="">Whole day</option>'+plan.map(x=>'<option value="'+x.i+'">'+x.name+'</option>').join('')
+ if(plan.some(x=>String(x.i)===current))$('#pick').value=current
+ $('#shotcount').textContent='Photo checklist · '+plan.filter(x=>value('c'+x.i)).length+'/'+plan.length
+ $('#shots').innerHTML=plan.map(x=>`<label><input type=checkbox data-i="${x.i}" ${value('c'+x.i)?'checked':''}><span><small>${x.name}</small>${x.shot}</span></label>`).join('')
+}
+$('#shots').onchange=e=>edit('c'+e.target.dataset.i,Number(e.target.checked))
+const notice=$('#notice')
+let dbPromise
+function database(){
+ if(!dbPromise)dbPromise=new Promise((ok,fail)=>{
+  const req=indexedDB.open('chicago-originals-2026',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('album',{autoIncrement:true})
+  req.onsuccess=()=>ok(req.result)
+  req.onerror=()=>fail(req.error)
+ })
+ return dbPromise
+}
+async function albumOp(fn){
+ const db=await database()
+ return new Promise((ok,fail)=>{
+  const tx=db.transaction('album','readwrite')
+  const request=fn(tx.objectStore('album'))
+  tx.oncomplete=()=>ok(request.result)
+  tx.onabort=()=>fail(tx.error)
+ })
+}
+let previewURLs=[]
+async function album(){
+ try{
+  const ids=await albumOp(s=>s.getAllKeys())
+  const grid=$('.album')
+  previewURLs.forEach(url=>URL.revokeObjectURL(url));previewURLs=[]
+  grid.replaceChildren()
+  for(const id of ids.reverse()){
+   const item=await albumOp(s=>s.get(id))
+   if(!item)continue
+   const {blob,name,tag}=item
+   const card=document.createElement('div')
+   const url=URL.createObjectURL(blob);previewURLs.push(url)
+   const img=new Image();img.loading='lazy';img.alt='Original file · preview unavailable'
+   img.onerror=()=>{img.replaceWith(document.createTextNode('Preview unavailable · '))}
+   if(!/video|quicktime/.test(blob.type))img.src=url;else img.hidden=true
+   card.append(img,document.createTextNode((tag===''?'Our day':stops[tag][1])+' · '+name+' · '+(blob.size/1048576).toFixed(2)+' MB'),document.createElement('br'))
+   const link=document.createElement('a');link.textContent='Save original';link.download=name;link.href=url;card.append(link)
+   const files=[new File([blob],name,{type:blob.type})]
+   if(navigator.canShare?.({files})){
+    const share=document.createElement('button');share.textContent='Share'
+    share.onclick=async()=>{try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')notice.textContent='Use Save original to share from Files.'}}
+    card.append(share)
+   }
+   const remove=document.createElement('button');remove.textContent='Delete'
+   remove.onclick=async()=>{
+    if(!confirm('Delete this album copy of '+name+' from this browser?'))return
+    try{await albumOp(s=>s.delete(id));notice.textContent='Album copy deleted.';await album()}catch{notice.textContent='Could not delete this file.'}
+   }
+   card.append(remove);grid.append(card)
+  }
+ }catch{notice.textContent='Browser storage unavailable. Keep originals in Photos or Files.'}
+}
+$('#add').onclick=()=>$('#upload').click()
+$('#upload').onchange=async e=>{
+ const files=Array.from(e.target.files),tag=$('#pick').value
+ let saved=0
+ $('#add').disabled=true
+ for(const file of files){
+  if(!file.size||!(/^(image|video)\//.test(file.type)||/\.(heic|heif|dng|mov)$/i.test(file.name)))continue
+  notice.textContent='Saving '+file.name+'…'
+  try{await albumOp(s=>s.add({name:file.name,blob:file.slice(0,file.size,file.type),tag}));saved++}catch{break}
+ }
+ e.target.value='';$('#add').disabled=false
+ notice.textContent=saved+' of '+files.length+' saved on this device.'+(saved<files.length?' Check file type and free storage.':'')
+ await album()
+}
+async function weather(){
+ let label='Weather unavailable · <a href="https://forecast.weather.gov/MapClick.php?lat=41.89&lon=-87.63">Chicago forecast</a>'
+ try{
+  const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.89&longitude=-87.63&current=temperature_2m,apparent_temperature,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago',{signal:AbortSignal.timeout(9000)})
+  const {current:c}=await res.json()
+  const w=c.weather_code
+  const sky=w===0?'Clear':w<3?'Partly cloudy':w===3?'Overcast':w<50?'Fog':w<60?'Drizzle':w<70?'Rain':w<80?'Snow':w<85?'Showers':w<95?'Snow showers':'Thunderstorms'
+  if(![c.temperature_2m,c.apparent_temperature,w].every(Number.isFinite)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(c.time))throw Error()
+  label='<b>Chicago · '+Math.round(c.temperature_2m)+'°F</b> · '+sky+' · Feels like '+Math.round(c.apparent_temperature)+'°F · <a href="https://open-meteo.com/">Open-Meteo '+clock(Number(c.time.slice(11,13))*60+Number(c.time.slice(-2)))+'</a>'
+ }catch{}
+ $('#weather').innerHTML=label
+}
+render();album();weather();setInterval(weather,900000)

@@ -19,7 +19,7 @@ tabs.forEach((t,i)=>{
  t.onclick=()=>{tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));all('section').forEach((s,j)=>s.hidden=i!==j);if($('nav').getBoundingClientRect().top<=1)scrollTo(0,$('.hero').getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle($('.hero')).marginBottom))}
 })
 const garage='606 N Rush St', dest=a=>encodeURIComponent(a+', Chicago, IL')
-const maps=a=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+dest(a)
+const maps=a=>'https://maps.apple.com/directions?mode=walking&destination='+dest(a)
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
 const key=()=> 'chicago-dec21:'+ (snapshot||'main')
 function read(){
@@ -44,15 +44,15 @@ function render(){
  $('#list').innerHTML=stops.map(([time,name,address,desc,url],i)=>{
  const s=value('s'+i),h=value('h'+i)
  if(![true,!s,h,s===1,s===2][filter])return ''
- return `<article class="${['','done','skip'][s]}" data-i="${i}"><span class=num>${s===1?'✓':s===2?'–':String(i+1).padStart(2,'0')}</span><button class=heart aria-label="Favorite ${name}" aria-pressed="${!!h}" data-do="0">${icon('heart')}</button><time>${time}</time><h3>${name}</h3><div class=addr>${address} · <a href="${url}" target=_blank>Details ›</a></div><p>${desc}</p><div class=actions><a target=_blank href="${maps(address)}">${icon('pin')}Directions</a><button data-do="1" aria-pressed="${s===1}">${s===1?'✓ Done':'Mark done'}</button><button data-do="2">${s===2?'Restore':'Skip'}</button></div></article>`
+ return `<article class="${['','done','skip'][s]}" data-i="${i}"><span class=num>${s===1?'✓':s===2?'–':String(i+1).padStart(2,'0')}</span><button class=heart aria-label="Favorite ${name}" aria-pressed="${!!h}" data-do="0">${icon('heart')}</button><time>${time}</time><h3>${name}</h3><div class=addr>${address} · <a href="${url}" target=_blank>Details ›</a></div><p>${desc}</p><div class=actions><a href="${maps(address)}">${icon('pin')}Apple Maps</a><button data-do="1" aria-pressed="${s===1}">${s===1?'✓ Done':'Mark done'}</button><button data-do="2">${s===2?'Restore':'Skip'}</button></div></article>`
  }).join('')||'<p>No stops in this view. Choose All stops to see the full day.</p>'
  const active=stops.filter((_,i)=>value('s'+i)!==2)
- let html='<h2>The walking loop</h2><p>Start and finish at ROW. Each leg opens in Google Maps with up to three intermediate stops. For directions from your current location, tap any individual stop.</p><aside>Cold out? The photo booth is the farthest south. Take a short ride there from the market and back to Millennium Park to save the longest stretch on foot.</aside>'
+ let html='<h2>The walking loop</h2><p>Start and finish at ROW. Each leg opens in Apple Maps with up to three intermediate stops. For directions from your current location, tap any individual stop.</p><aside>Cold out? The photo booth is the farthest south. Take a short ride there from the market and back to Millennium Park to save the longest stretch on foot.</aside>'
  const places=[['Start','ROW Garage',garage],...active,['Return','ROW Garage',garage]]
  for(let i=0;i<places.length-1&&active.length;i+=4){
- const leg=places.slice(i,i+5),via=leg.slice(1,-1).map(a=>dest(a[2])).join('%7C')
- const url=maps(leg.at(-1)[2])+'&origin='+dest(leg[0][2])+(via?'&waypoints='+via:'')
- html+='<h3>Leg '+(i/4+1)+'</h3>'+leg.map(([t,n,a])=>'<div class=row><time>'+t+'</time><a target=_blank href="'+maps(a)+'">'+n+' ›</a></div>').join('')+'<p><a class="pill primary" target=_blank href="'+url+'">Walk this leg ›</a></p>'
+ const leg=places.slice(i,i+5),via=leg.slice(1,-1).map(a=>'&waypoint='+dest(a[2])).join('')
+ const url=maps(leg.at(-1)[2])+'&source='+dest(leg[0][2])+via
+ html+='<h3>Leg '+(i/4+1)+'</h3>'+leg.map(([t,n,a])=>'<div class=row><time>'+t+'</time><a href="'+maps(a)+'">'+n+' ›</a></div>').join('')+'<p><a class="pill primary" target=_blank href="'+url+'">Walk this leg ›</a></p>'
  }
  $('#route').innerHTML=html+(active.length?'':'All stops skipped. Restore a stop on the itinerary.')
 }

@@ -25,7 +25,7 @@ tabs.forEach((t,i)=>{
  t.innerHTML=icon(['list','walk','park','camera'][i])+t.innerHTML
  t.onclick=()=>{tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));all('section').forEach((s,j)=>s.hidden=i!==j);if($('nav').getBoundingClientRect().top<=1)scrollTo(0,$('.hero').getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle($('.hero')).marginBottom))}
 })
-const garage='606 N Rush St', dest=a=>encodeURIComponent(a+', Chicago, IL')
+const garage='630 N Rush St', dest=a=>encodeURIComponent(a+', Chicago, IL')
 const maps=a=>'https://maps.apple.com/directions?mode=walking&destination='+dest(a)
 // IDs 0–9 keep progress from the original itinerary and shared links.
 // Latitude, longitude, minutes on site, allowance for two, earliest visit, photo prompt.
@@ -49,7 +49,7 @@ const notes=[
 [41.89602,-87.62563,85,65,1050,'The first cheese pull']
 ]
 const optional=[6,8,10,11,12,13,14]
-const base=[41.89274,-87.62539], garageStop={name:'ROW Garage',address:garage,xy:base}
+const base=[41.893656,-87.62548], garageStop={name:'630 N Rush Garage',address:garage,xy:base}
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
 const shared=/^#trip-([0-9a-v]{17})([01])((?:-[0-9a-g][0-9a-z]{3}){0,17})$/.exec(location.hash)
 const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
@@ -88,7 +88,7 @@ function walk(a,b){
  return {miles,min,label:miles.toFixed(2)+' mi · '+min+' min'}
 }
 function buildPlan(){
- let prev=base,t=535,miles=0,budget=0,minutes=0
+ let prev=base,t=536,miles=0,budget=0,minutes=0
  const plan=[],removed=[]
  for(const i of [0,1,2,3,11,4,5,12,6,7,8,13,14,10,9,15+value('d')]){
   const [,name,address,desc,url]=stops[i]
@@ -143,7 +143,7 @@ function route(){
  const {plan,back,end}=day
  let html='<h2>The walking loop</h2>'
  if(!plan.length){$('#route').innerHTML=html+'<p>Restore stops on the itinerary to build your walk.</p>';return}
- html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave ROW at 8:55 AM')+' · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
+ html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave the garage at 8:56 AM')+' · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
  if(plan.some(x=>x.i===5))html+='<aside>The photo booth is the farthest south. Consider a short ride there if it’s cold.</aside>'
  const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:'Return',leg:back}]
  for(let j=0;j<places.length-1;j+=4){

@@ -169,7 +169,6 @@ $('#list').onclick=e=>{
 }
 $('#filter').onchange=render
 $('#dinner').onchange=e=>edit('d',e.target.selectedIndex)
-$('#car').href=maps(garage)
 function settings(){
  const code=stops.map((_,i)=>(value('s'+i)+4*value('h'+i)+8*value('p'+i)+16*value('c'+i)).toString(32)).join('')
  $('#sharebox input').value=location.href.split('#')[0]+'#trip-'+code+value('d')

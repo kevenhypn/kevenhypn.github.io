@@ -81,13 +81,11 @@ article:before{left:15px}
 p{font-size:15px}
 .tools{margin-bottom:5px}
 }
-body{padding-bottom:60px}
 #summary{background:#153e48;color:white;padding:16px;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;margin:12px 0}
 #summary b{display:block;font:26px Georgia;color:#fff1cd}
 #summary span{font-size:13px}
 #weather{font-size:14px;margin:14px 0}
 #weather a{font-size:12px}
-#car{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:4%;background:#a43221;color:white;box-shadow:0 4px 15px #153e4833;z-index:3}
 #toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);padding:14px;background:#153e48;color:white;border-radius:12px;z-index:4;width:max-content;max-width:93%}
 #toast button{text-decoration:underline;margin-left:10px;color:#ffdfaa}
 #details{width:min(95%,615px);max-height:90dvh;padding:0 20px 24px}
@@ -129,7 +127,7 @@ body{padding-bottom:60px}
 <section hidden id=route></section>
 <section hidden><h2>Park once at ROW</h2>
 <p>606 N Rush St · SpotHero facility 2331. The entrance is about a minute or two on foot from 630 N Rush. Leave the car here after checkout. The first coffee and last cookie are both nearby, and driving between Loop stops would mean finding parking all over again.</p>
-<div class=actions><a href="https://maps.apple.com/directions?mode=walking&amp;destination=606%20N%20Rush%20St%2C%20Chicago%2C%20IL">Walk to car ›</a><a href="https://spothero.com/facility/2331/620-n-rush-st-parking">SpotHero details ›</a></div>
+<div class=actions><a href="https://maps.apple.com/directions?mode=walking&amp;destination=606%20N%20Rush%20St%2C%20Chicago%2C%20IL">Garage directions ›</a><a href="https://spothero.com/facility/2331/620-n-rush-st-parking">SpotHero details ›</a></div>
 <aside><b>Before leaving the garage</b><p>Check your actual pass for entry and exit times and re-entry. Photograph the level and aisle. Skip spaces marked Reserved or First Class Parking. Leave luggage with the hotel if available.</p>
 <b>Charging is first on the checklist</b><p>EV charging is listed, but a plug isn’t guaranteed. Check connector, rate, idle fees and time limit before plugging in. If the car finishes early, move it to a regular spot before the walk. Ask the attendant if unsure.</p><a href="https://www.50eohioparking.com/">Garage information</a> · <a href="tel:+13129352960">Call InterPark</a></aside>
 <p>SpotHero lists 7′2″ clearance and excludes pickup trucks and passenger vans. Aim to return at least 30 minutes before your pass ends.</p></section>
@@ -142,8 +140,8 @@ body{padding-bottom:60px}
 <h3 id=shotcount>Photo checklist</h3><div id=shots></div></section>
 <footer>Chicago local time · Tap a stop for photos. Remove updates the whole plan. Use the Removed filter to restore stops. <button id=sharing><u>Share a copy</u></button></footer>
 </main>
-<a id=car class=pill>Walk to car ›</a><div hidden id=toast role=status></div>
+<div hidden id=toast role=status></div>
 <dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
 <dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites and checkmarks. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="photos.js?v=2"></script><script src="day.js?v=trip3"></script>
+<script src="photos.js?v=2"></script><script src="day.js?v=trip4"></script>
 </html>

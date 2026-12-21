@@ -138,10 +138,10 @@ p{font-size:15px}
 <button class="primary pill" id=add>Add original files</button><input type=file multiple hidden id=upload accept="image/*,.heic,.heif,.dng,.mov">
 <p id=notice role=status></p><div class=album></div>
 <h3 id=shotcount>Photo checklist</h3><div id=shots></div></section>
-<footer>Chicago local time · Tap a stop for photos. Remove updates the whole plan. Use the Removed filter to restore stops. <button id=sharing><u>Share a copy</u></button></footer>
+<footer>Mark done when you leave a stop. Later times update using Chicago time. Tap a stop for photos. Remove updates the whole plan. Use the Removed filter to restore stops. <button id=sharing><u>Share a copy</u></button></footer>
 </main>
 <div hidden id=toast role=status></div>
 <dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
-<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites and checkmarks. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="photos.js?v=2"></script><script src="day.js?v=trip4"></script>
+<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites, checkmarks and finish times. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
+<script src="photos.js?v=2"></script><script src="day.js?v=trip5"></script>
 </html>

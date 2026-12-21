@@ -51,7 +51,7 @@ const notes=[
 const optional=[6,8,10,11,12,13,14]
 const base=[41.89274,-87.62539], garageStop={name:'ROW Garage',address:garage,xy:base}
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
-const shared=/^#trip-([0-9a-v]{17})([01])$/.exec(location.hash)
+const shared=/^#trip-([0-9a-v]{17})([01])((?:-[0-9a-g][0-9a-z]{3}){0,17})$/.exec(location.hash)
 const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
 let local=true,data={}
 try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
@@ -60,6 +60,10 @@ if(!data){
  if(snapshot)Array.from(snapshot,(v,i)=>{data['s'+i]=v%3;data['h'+i]=Math.floor(v/3)})
  if(shared){
   data.d=Number(shared[2])
+  for(const entry of shared[3].split('-').slice(1)){
+   const id=parseInt(entry[0],36),minute=parseInt(entry.slice(1),36)
+   if(minute<2880)data['finish'+id]=minute
+  }
   Array.from(shared[1],(v,i)=>{
    const n=parseInt(v,32)
    if((n&3)<3)data['s'+i]=n&3
@@ -69,7 +73,15 @@ if(!data){
 }
 const value=k=>data[k]||0
 function save(){try{localStorage.setItem(key,JSON.stringify(data));local=true}catch{local=false}}
-const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM')
+const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
+const chicagoClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
+function finishNow(i){
+ const [hours,minutes]=chicagoClock.format(new Date()).split(':').map(Number)
+ const now=hours*60+minutes
+ // Carry a late-night walk across midnight without shifting early morning test taps.
+ const prior=day.plan.slice(0,day.plan.findIndex(x=>x.i===i)).filter(x=>x.timed).at(-1)
+ return prior && data['finish'+prior.i]>=1200 && now<360 ? now+1440 : now
+}
 function walk(a,b){
  const miles=69*Math.abs(a[0]-b[0])+51.4*Math.abs(a[1]-b[1])
  const min=Math.ceil(miles*24)+1
@@ -84,10 +96,14 @@ function buildPlan(){
   const item={i,name,address,desc,url,duration,cost,shot,xy:[lat,lon],must:optional.includes(i)===!!value('p'+i),done:value('s'+i)===1}
   if(value('s'+i)===2){removed.push(item);continue}
   const leg=walk(prev,item.xy)
-  item.wait=Math.max(0,earliest-t-leg.min)
-  t=Math.max(earliest,t+leg.min)
-  plan.push({...item,leg,time:clock(t),num:plan.length+1})
-  prev=item.xy;t+=duration;budget+=cost;miles+=leg.miles;minutes+=leg.min
+  const finish=data['finish'+i]
+  const timed=item.done && Number.isInteger(finish)
+  const arrival=Math.max(earliest,t+leg.min)
+  item.wait=item.done?0:arrival-t-leg.min
+  const time=timed?'Done '+clock(finish):clock(arrival)
+  plan.push({...item,leg,timed,time,num:plan.length+1})
+  t=timed?finish:arrival+duration
+  prev=item.xy;budget+=cost;miles+=leg.miles;minutes+=leg.min
  }
  const back=plan.length?walk(prev,base):{miles:0,min:0}
  return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,end:clock(t+back.min)}
@@ -127,7 +143,7 @@ function route(){
  const {plan,back,end}=day
  let html='<h2>The walking loop</h2>'
  if(!plan.length){$('#route').innerHTML=html+'<p>Restore stops on the itinerary to build your walk.</p>';return}
- html+='<p>Leave ROW at 8:55 AM · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
+ html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave ROW at 8:55 AM')+' · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
  if(plan.some(x=>x.i===5))html+='<aside>The photo booth is the farthest south. Consider a short ride there if it’s cold.</aside>'
  const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:'Return',leg:back}]
  for(let j=0;j<places.length-1;j+=4){
@@ -158,6 +174,10 @@ $('#list').onclick=e=>{
  if(a==='guide')return guide(day.plan.find(x=>x.i===i))
  const k=({0:'h',1:'s',2:'s',p:'p'})[a]+i,old=value(k)
  const v=a==='2'?2:1
+ if(a==='1'){
+  if(old===1)delete data['finish'+i]
+  else data['finish'+i]=finishNow(i)
+ }
  $('#toast').hidden=true
  edit(k,old===v?0:v)
  if(a==='2'){
@@ -171,7 +191,11 @@ $('#filter').onchange=render
 $('#dinner').onchange=e=>edit('d',e.target.selectedIndex)
 function settings(){
  const code=stops.map((_,i)=>(value('s'+i)+4*value('h'+i)+8*value('p'+i)+16*value('c'+i)).toString(32)).join('')
- $('#sharebox input').value=location.href.split('#')[0]+'#trip-'+code+value('d')
+ const times=stops.map((_,i)=>{
+  const minute=data['finish'+i]
+  return value('s'+i)===1 && Number.isInteger(minute)?'-'+i.toString(36)+minute.toString(36).padStart(3,'0'):''
+ }).join('')
+ $('#sharebox input').value=location.href.split('#')[0]+'#trip-'+code+value('d')+times
  $('#msg').textContent=''
  $('#sharebox').showModal()
 }

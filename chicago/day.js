@@ -132,6 +132,24 @@ if(correction){
  recordFinish(+correction[1],Number(correction[2])*60+Number(correction[3]))
  if(local)history.replaceState(null,'',location.pathname+location.search)
 }
+// Resume the afternoon once. Keep subsequent manual edits, including undo.
+const afternoon=location.pathname.endsWith('/afternoon.html')
+const morning=[0,1,2,3,11]
+const matchingMorning=morning.every(i=>data['s'+i]===1) && data.s4===2 && data.s5===2
+if(!shared && !snapshot && !correction && !resume && !data.afternoonApplied &&
+   (afternoon || (matchingMorning && !data.s12 && !data.s6))){
+ if(afternoon){
+  for(const i of morning)if(!data['s'+i])data['s'+i]=1
+  for(const i of [4,5])if(!data['s'+i])data['s'+i]=2
+ }
+ if(data.s12!==1 || !Number.isInteger(data.finish12)){
+  data.s12=1
+  data.finish12=13*60+7
+ }
+ data.afternoonApplied=true
+ save()
+ restoredId='12'
+}
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
 const chicagoClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
 function finishNow(i){
@@ -159,7 +177,7 @@ function buildPlan(){
   const timed=item.done && Number.isInteger(finish)
   const arrival=Math.max(earliest,t+leg.min)
   item.wait=item.done?0:arrival-t-leg.min
-  const time=timed?'Done '+clock(finish):clock(arrival)
+  const time=timed?'Done '+clock(finish):item.done?'Done':clock(arrival)
   plan.push({...item,leg,timed,time,num:plan.length+1})
   t=timed?finish:arrival+duration
   prev=item.xy;budget+=cost;miles+=leg.miles;minutes+=leg.min
@@ -369,13 +387,14 @@ async function weather(){
 }
 render();album();weather();setInterval(weather,900000)
 
+if(afternoon && !shared && !snapshot && data.s12===1)restoredId='12'
 if(correction || restoredId){
  const card=$('article[data-i="'+(restoredId??correction[1])+'"]')
  card?.scrollIntoView({block:'center'})
  if(card){
   const message=document.createElement('p')
   message.setAttribute('role','status')
-  message.textContent=local?'Saved on this device':'Keep this tab open. Device storage is unavailable.'
+  message.textContent=local?$('#count').textContent+' · Saved on this device':'Keep this tab open. Device storage is unavailable.'
   card.append(message)
  }
 }

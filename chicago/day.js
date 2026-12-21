@@ -73,6 +73,17 @@ if(!data){
 }
 const value=k=>data[k]||0
 function save(){try{localStorage.setItem(key,JSON.stringify(data));local=true}catch{local=false}}
+// Apply a single correction to this browser's plan without replacing the other stops.
+const correction=/^#finish-(1[0-6]|[0-9])-([01]\d|2[0-3])([0-5]\d)$/.exec(location.hash)
+function recordFinish(i,minute){
+ data['s'+i]=1
+ data['finish'+i]=minute
+ save()
+}
+if(correction){
+ recordFinish(+correction[1],Number(correction[2])*60+Number(correction[3]))
+ if(local)history.replaceState(null,'',location.pathname+location.search)
+}
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
 const chicagoClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
 function finishNow(i){
@@ -162,6 +173,21 @@ function creditLine(i,j,url){
 function guide(x){
  const pictures=gallery[x.i].map(([src,credit],j)=>`<div><a href="${src}" target=_blank><img src="${src}" alt="${x.name} · photo ${j+1}"></a>${creditLine(x.i,j,credit)}</div>`).join('')
  $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${x.duration} min · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${maps(x.address)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
+ const form=document.createElement('form')
+ form.style.marginTop='18px'
+ form.innerHTML='<label>Finish time (Chicago) <input type=time required></label><button class="pill primary">Save as done</button>'
+ const field=form.querySelector('input')
+ if(x.timed){
+  const minutes=data['finish'+x.i]%1440
+  field.value=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  recordFinish(x.i,field.valueAsNumber/60000)
+  $('#details').close()
+  render()
+ }
+ $('#info').append(form)
  $('#addHere').onclick=()=>{$('#details').close();tabs[3].click();$('#pick').value=x.i;$('#add').click()}
  $('#details').showModal();$('#details').scrollTop=0
 }
@@ -293,3 +319,8 @@ async function weather(){
  $('#weather').innerHTML=label
 }
 render();album();weather();setInterval(weather,900000)
+
+if(correction){
+ const card=$('article[data-i="'+correction[1]+'"]')
+ card?.scrollIntoView({block:'center'})
+}

@@ -53,7 +53,7 @@ const base=[41.893656,-87.62548], garageStop={name:'630 N Rush Garage',address:g
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
 const shared=/^#trip-([0-9a-v]{17})([01])((?:-[0-9a-g][0-9a-z]{3}){0,17})$/.exec(location.hash)
 const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
-let local=true,data={}
+let local=true,data=null
 try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
 if(!data){
  data={}
@@ -72,7 +72,55 @@ if(!data){
  }
 }
 const value=k=>data[k]||0
-function save(){try{localStorage.setItem(key,JSON.stringify(data));local=true}catch{local=false}}
+// Merge only fields edited in this tab, so older open copies cannot undo other stops.
+let baseline={...data}
+function save(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(key))||{...data}
+  for(const k of new Set([...Object.keys(data),...Object.keys(baseline)])){
+   if(data[k]===baseline[k])continue
+   if(k in data)stored[k]=data[k]
+   else delete stored[k]
+  }
+  const serialized=JSON.stringify(stored)
+  localStorage.setItem(key,serialized)
+  local=localStorage.getItem(key)===serialized
+  if(local){data=stored;baseline={...data}}
+ }catch{local=false}
+}
+function refreshPlan(){
+ if(!local)return
+ try{
+  const latest=JSON.parse(localStorage.getItem(key))
+  if(latest && JSON.stringify(latest)!==JSON.stringify(baseline)){
+   data=latest;baseline={...latest};render()
+  }
+ }catch{local=false}
+}
+window.addEventListener('storage',e=>{if(e.key===key)refreshPlan()})
+window.addEventListener('pageshow',refreshPlan)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPlan()})
+
+// A recovery link fills gaps in the current plan, including on a new phone.
+const pageUrl=new URL(location.href)
+const resume=pageUrl.searchParams.get('resume')
+let restoredId
+if(resume && !snapshot && !shared && /^(?:1[0-6]|[0-9])[.](?:x|[0-9]{1,4})(?:-(?:1[0-6]|[0-9])[.](?:x|[0-9]{1,4})){0,16}$/.test(resume)){
+ for(const pair of resume.split('-')){
+  const [id,minute]=pair.split('.')
+  if(minute==='x'){
+   if(!('s'+id in data))data['s'+id]=2
+  }else if(+minute<2880){
+   restoredId=id
+   if(data['s'+id]===1 && Number.isInteger(data['finish'+id]))continue
+   data['s'+id]=1
+   data['finish'+id]=Number(minute)
+  }
+ }
+ save()
+ pageUrl.searchParams.delete('resume')
+ if(local)history.replaceState(null,'',pageUrl)
+}
 // Apply a single correction to this browser's plan without replacing the other stops.
 const correction=/^#finish-(1[0-6]|[0-9])-([01]\d|2[0-3])([0-5]\d)$/.exec(location.hash)
 function recordFinish(i,minute){
@@ -183,7 +231,8 @@ function guide(x){
  }
  form.onsubmit=e=>{
   e.preventDefault()
-  recordFinish(x.i,field.valueAsNumber/60000)
+  const [hour,minute]=field.value.split(':').map(Number)
+  recordFinish(x.i,hour*60+minute)
   $('#details').close()
   render()
  }
@@ -221,7 +270,7 @@ function settings(){
   const minute=data['finish'+i]
   return value('s'+i)===1 && Number.isInteger(minute)?'-'+i.toString(36)+minute.toString(36).padStart(3,'0'):''
  }).join('')
- $('#sharebox input').value=location.href.split('#')[0]+'#trip-'+code+value('d')+times
+ $('#sharebox input').value=pageUrl.href.split('#')[0]+'#trip-'+code+value('d')+times
  $('#msg').textContent=''
  $('#sharebox').showModal()
 }
@@ -320,7 +369,13 @@ async function weather(){
 }
 render();album();weather();setInterval(weather,900000)
 
-if(correction){
- const card=$('article[data-i="'+correction[1]+'"]')
+if(correction || restoredId){
+ const card=$('article[data-i="'+(restoredId??correction[1])+'"]')
  card?.scrollIntoView({block:'center'})
+ if(card){
+  const message=document.createElement('p')
+  message.setAttribute('role','status')
+  message.textContent=local?'Saved on this device':'Keep this tab open. Device storage is unavailable.'
+  card.append(message)
+ }
 }

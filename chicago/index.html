@@ -119,7 +119,7 @@ p{font-size:15px}
 <main>
 <section><div class=tools><h2>Our stops</h2><select aria-label="Filter stops" id=filter><option>All stops</option><option>Up next</option><option>Favorites</option><option>Done</option><option>Removed</option><option>Must-do</option><option>Optional</option></select></div>
 <div id=status aria-live=polite></div><div id=summary></div><div id=weather>Checking Chicago weather…</div>
-<aside hidden id=pierPanel><h3>Navy Pier afternoon</h3><p id=pierTip></p>
+<aside hidden id=recap></aside><aside hidden id=pierPanel><h3>Navy Pier afternoon</h3><p id=pierTip></p>
 <label>From the pier <select id=backMode><option>Rideshare</option><option>Walk</option></select></label>
 <p><label><input id=tickets style="width:auto;margin:0" type=checkbox> Include Winter WonderFest · $64 for two</label></p>
 <b id=eta></b><div class=addr>Ride times are estimates. Fares are extra.</div></aside>
@@ -146,5 +146,5 @@ p{font-size:15px}
 <div hidden id=toast role=status></div>
 <dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
 <dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites, checkmarks and finish times. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="photos.js?v=2"></script><script src="day.js?v=trip10"></script>
+<script src="photos.js?v=2"></script><script src="day.js?v=trip11"></script>
 </html>

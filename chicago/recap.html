@@ -198,7 +198,6 @@ section{margin-top:16px}
 </g><g id=paths></g><g id=pins></g>
 </svg></div>
 <div class=focus><button id=prev aria-label="Previous stop">←</button><div id=selection aria-live=polite></div><button id=next aria-label="Next stop">→</button></div>
-<p>The car stayed at the AC Hotel garage. We walked everywhere except for the two Lyft rides to and from Navy Pier. Mileage follows the street grid between stops and excludes walking inside venues.</p>
 </div><div class=list id=key></div></div></section>
 <section id=spending hidden><h2>What we spent</h2><div class=stats><div><b id=both></b><span>Both days</span></div><div><b id=today></b><span>Dec 21</span></div><div><b id=yesterday></b><span>Dec 20</span></div></div><p id=note></p><div id=bills></div><p id=notice role=status></p></section>
 <footer>Chicago &nbsp; ✶ &nbsp; December 21, 2026 <span id=message role=status></span></footer>
@@ -418,7 +417,7 @@ let selected=0
 function select(i){
  selected=(i+stops.length)%stops.length
  const [name,addr,time]=stops[selected]
- $('#selection').innerHTML='<b>'+(selected===0?'0 · ':'')+name+(selected===0?' · '+money(startTotal()):'')+'</b><span>'+addr+(time?' · '+time:'')+'</span>'
+ $('#selection').innerHTML='<b>'+(selected===0?'0 · ':'')+name+'</b>'+(selected===0?'':'<span>'+addr+(time?' · '+time:'')+'</span>')
  document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('active',j===(selected===last?0:selected)))
  const rows=[...$('#key').children]
  rows.forEach((r,j)=>r.classList.toggle('active',selected===j))
@@ -454,7 +453,7 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
   const b=document.createElement('button')
   b.innerHTML='<i>'+label+'</i><span><strong>'+name+'</strong>'+(parent.id==='timeline'?'<span class=muted>'+addr+'</span>':'')+'</span><time>'+time+'</time>'
   b.onclick=()=>{show(1);select(i)}
-  if(parent.id==='timeline'||i===0){
+  if(parent.id==='timeline'){
    const amount=document.createElement('span')
    amount.dataset.spend=id
    amount.style.cssText='display:block;color:#153b46;text-align:right;margin-top:5px;font-size:14px;letter-spacing:0'

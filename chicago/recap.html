@@ -146,14 +146,14 @@ section{margin-top:16px}
 <path fill="#bed2ab" d="M217 582H520V705H217Z M330 503H455V562H330Z"/>
 <path fill="#9dcdd1" d="M585 0L570 170H538V218H800V705H466L424 550V410L457 363L501 292H568V269H800V0Z"/>
 <path fill="#9dcdd1" d="M0 386Q120 385 220 401T451 392L487 425Q326 451 217 433T0 420Z"/>
-<path fill="#e6d4ae" d="M510 202H800V258H510Z"/>
+<path fill="#e6d4ae" d="M510 195H790V268H510Z"/>
 <path stroke="#fffaf0" stroke-width="13" fill="none" d="M210 0V705M100 418V705M182 0V377M0 95H560M0 532H445M0 584H435M0 237H580M0 317H500M416 0V705"/>
 <g font-family="Georgia,serif" font-size="25" fill="#3b646b" font-style="italic">
 <text x="604" y="522">Lake Michigan</text><text x="245" y="424" font-size="22">Chicago River</text>
 <text x="293" y="633">Millennium</text><text x="323" y="662">Park</text></g>
 <g fill="#4b6261" font-size="20" font-weight="600" letter-spacing="2">
 <text x="22" y="32">RIVER NORTH</text><text x="330" y="42">STREETERVILLE</text>
-<text x="20" y="683">THE LOOP</text><text x="565" y="186">NAVY PIER</text>
+<text x="20" y="683">THE LOOP</text><text x="570" y="135">NAVY PIER</text>
 <text transform="translate(253 367) rotate(-90)" font-size="16">MICHIGAN AVE</text>
 <text x="742" y="64" font-size="24">N</text><path d="M752 12L741 40L752 34L763 40Z" fill="#153b46"/>
 </g><g id=paths></g><g id=pins></g>
@@ -355,8 +355,8 @@ const stops=[
  ['Crave Cookies','The Loop · Before the Cultural Center','12:52 PM',187,662,'100,616 187,616','crave'],
  ['Chicago Cultural Center','78 E Washington St','1:07 PM',175,578,'187,584','12'],
  ['The Bean','Millennium Park','1:48 PM',259,637,'210,584 210,637','6'],
- ['Navy Pier','Lyft 2:00–2:07 PM · 130 E Randolph St to 600 E Grand Ave','3:26 PM',719,222,'259,584 416,584 416,317 501,237','17'],
- ['LondonHouse','Lyft 3:26–3:32 PM · 786 E Grand Ave to 75 E Wacker Dr','3:54 PM',150,439,'520,253 445,326 445,463 262,463','8'],
+ ['Navy Pier','Lyft 2:00–2:07 PM · Walked from the entrance to the far end and back to the middle','3:26 PM',746,128,'259,584 416,584 416,317 501,237','17'],
+ ['LondonHouse','Lyft 3:26–3:32 PM · Mid-pier pickup to 75 E Wacker Dr','3:54 PM',150,439,'520,253 445,326 445,463 262,463','8'],
  ['RAMEN-SAN Deluxe','165 E Huron St','5:02 PM',310,85,'193,439 193,375 225,354 225,95','18'],
  ['The Cookie Bar','161 E Huron St','5:36 PM',290,151,'284,95','9'],
  ['Back in the car','630 N Rush St','5:52 PM',138,149,'245,149','end']
@@ -370,11 +370,12 @@ const walks=[
   [41.8878,-87.6246],[41.88636,-87.62460],[41.88539,-87.62798],
   [41.88397,-87.62758],[41.8823,-87.6247],[41.88378,-87.62499],
   [41.88266,-87.62330],[41.8845,-87.6234]], // 130 E Randolph
- [[41.8917,-87.6103],[41.8917,-87.6077]], // Grand Ave at Navy Pier
  [[41.8878,-87.6261],[41.88780,-87.62569],[41.8878,-87.6245],
   [41.89484,-87.62298],[41.89484,-87.62316],garage]
 ]
-let miles=0
+// Navy Pier is about 3,300 ft. Walk its full length, then half back to the Lyft pickup.
+const pierMiles=3300*1.5/5280
+let miles=pierMiles
 for(const walk of walks){
  for(let j=1;j<walk.length;j++){
   const [lat,lon]=walk[j], [prevLat,prevLon]=walk[j-1]
@@ -405,10 +406,16 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
   }
   if(id==='17'){
    draw(from+' 259,584')
-   draw(via+' 605,237',true)
-   draw('605,237 '+to)
+   draw(via+' 540,213',true)
+   draw('540,213 778,213 778,247 659,247')
+   $('#paths').insertAdjacentHTML('beforeend',`<g fill="#164650">
+    <path d="M636 201l22 12-22 12z M726 235l-22 12 22 12z"/>
+    <g stroke="white" stroke-width="3"><circle cx="540" cy="213" r="9"/><circle cx="659" cy="247" r="9"/></g>
+    <g font-size="21" font-weight="600" text-anchor="middle">
+     <text x="544" y="185">Drop-off</text><text x="660" y="299">Pickup</text>
+    </g></g>`)
   }else if(id==='8'){
-   draw(from+' '+via+' 120,463',true)
+   draw('659,247 '+via+' 120,463',true)
    draw('120,463 '+to)
   }else draw(from+' '+via+' '+to)
  }

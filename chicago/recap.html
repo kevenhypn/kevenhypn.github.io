@@ -92,31 +92,29 @@ section{margin-top:16px}
 .muted{font-size:13px}
 }
 #timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
-#timeline .entry{position:relative;min-width:0}
-#timeline .wide{grid-column:span 2}
-#timeline .frame{display:flex;gap:5px;border-radius:12px;overflow:hidden;height:min(34vw,410px);background:#eee6d3}
-#timeline .photo{display:block;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;overflow:hidden}
-#timeline .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-@media(hover:hover){#timeline .photo:hover img{transform:scale(1.035)}}
+#timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+#timeline .entry{min-width:0;position:relative;border-bottom:1px solid var(--line)}
+#timeline .frame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#timeline .photo{display:block;width:100%;aspect-ratio:1;min-width:0;overflow:hidden;padding:0;border:0;border-radius:10px;background:#000;cursor:pointer}
+#timeline .filled{cursor:zoom-in}
+#timeline .photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#timeline .photo img[src$="8395.webp"]{object-position:65% center}
+#timeline .photo img[src$="3635.webp"]{object-position:74% center}
+#timeline .photo img[src$="3528.webp"]{object-position:center 40%}
+@media(hover:hover){#timeline .photo:hover img{transform:scale(1.03)}}
 #timeline .photo:focus-visible{outline:4px solid #f7b87a;outline-offset:-5px}
-#timeline .place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px 1px 0;border:0}
-#timeline strong{font:normal clamp(23px,2.25vw,30px)/1.1 Georgia,serif;letter-spacing:-.035em}
-#timeline .muted{display:block;font-size:13px;margin-top:6px}
-#timeline time{text-align:right;letter-spacing:.6px;font-size:11px;white-space:nowrap;padding-top:4px}
-#timeline .place i{position:absolute;left:12px;top:12px;background:#faf5e9;color:#153b46;box-shadow:0 1px 6px #1112}
-#timeline .place:hover i{background:#af3222;color:white}
-#timeline .chapter{grid-column:1/-1;display:flex;align-items:center;gap:15px;margin:10px 0 -10px}
-.chapter:after{content:'';flex:1;height:1px;background:#153b4666}
-.chapter small{color:var(--red)}
-#timeline .compact{grid-column:1/-1;border-block:1px solid var(--line);padding:13px 0}
-#timeline .compact .place{display:flex;align-items:center;padding:0}
-#timeline .compact .place i{position:static;background:#153b46;color:#fff;box-shadow:none}
-#timeline .compact strong{font-size:22px}
-#timeline .compact .muted{margin:2px 0}
-#timeline .compact .frame{width:65px;height:65px;float:right;margin-left:14px}
-#timeline .compact:has(.frame) .place{width:calc(100% - 80px)}
-#timeline .photo:not(.filled){display:grid;place-content:center;justify-items:center;font-size:11px;cursor:pointer}
-#timeline .photo svg{width:24px}
+#timeline .place{display:flex;align-items:start;gap:10px;padding:14px 0 18px;border:0}
+#timeline .place i{flex:none}
+#timeline strong{font:normal clamp(22px,2.1vw,28px)/1.1 Georgia,serif;letter-spacing:-.035em}
+#timeline .muted{display:block;font-size:13px;margin-top:5px}
+#timeline time{text-align:right;letter-spacing:.5px;font-size:11px;white-space:nowrap;padding-top:4px}
+#choosePhoto[hidden]{display:none}
+@media(max-width:800px){
+ #timeline{grid-template-columns:minmax(0,1fr);gap:22px}
+ #timeline .place{gap:8px;padding:12px 0 16px}
+ #timeline strong{font-size:24px}
+ #picture img{height:58dvh}
+}
 #picture{width:min(96%,920px);padding:14px;border-radius:15px}
 #picture img{width:100%;height:68dvh;object-fit:contain;margin:10px 0}
 #picture button{border-radius:24px;font-size:14px}
@@ -127,43 +125,6 @@ section{margin-top:16px}
 #picture details{margin-top:10px;font-size:13px}
 #picture summary{cursor:pointer}
 #photoStatus:empty{display:none}
-@media(max-width:740px){
- #timeline{grid-template-columns:minmax(0,1fr);gap:26px}
- #timeline .wide{grid-column:auto}
- #timeline .frame{height:auto;aspect-ratio:4/5;max-height:70svh}
- #timeline .wide .frame,#timeline .landscape .frame{aspect-ratio:4/3}
- #timeline .frame:has(.photo+.photo){aspect-ratio:auto;display:grid;grid-template-rows:1fr 1fr;height:76svh;max-height:800px}
- #timeline strong{font-size:27px}
- #timeline .chapter{margin-bottom:-8px}
- #timeline .place{padding-top:10px}
- #picture img{height:58dvh}
-}
-
-@media(min-width:741px){
- #timeline .duo{grid-column:2/4;grid-row:2/4}
- #timeline .duo .frame{height:min(37vw,425px)}
- #timeline .duo .photo:last-child{width:155%}
- #timeline .entry:nth-child(2) .frame{height:min(26vw,305px)}
- #timeline .entry:nth-child(3){grid-column:1;grid-row:3}
- #timeline .entry:nth-last-child(3){grid-column:span 2}
- #timeline .landscape img{object-position:53% center}
- #timeline .duo .photo:last-child img{object-position:64% center!important}
- #timeline .entry:nth-last-child(3) img{object-position:center 46%}
-}
-#timeline .frame .photo{min-height:0;min-width:0}
-#timeline .compact .photo:not(.filled){cursor:pointer}
-#timeline .compact .place i{flex:none}
-#timeline .duo .photo:last-child img{object-position:center 55%}
-
-#choosePhoto[hidden]{display:none}
-#timeline .photo:not(.filled){background:#000;color:transparent;font-size:0}
-#timeline .photo:not(.filled) svg{display:none}
-#timeline .compact .frame{background:black}
-#timeline .photo:not(.filled):focus-visible{outline-color:#f7b87a}
-@media(max-width:740px){
- #timeline .frame:has(.photo+.photo){grid-template-rows:1.25fr 1fr;height:90svh}
- #timeline .duo .photo:first-child img{object-position:50% 32%}
-}
 </style>
 <header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share recap</button></header>
 <main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; Navy Pier</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
@@ -227,6 +188,13 @@ $('#share').onclick=async()=>{
 const photoDialog=$('#picture'), picker=$('#choosePhoto')
 const cards=new Map()
 const publishedPhotos={
+ 'garage-second':[3216,'A peace sign in the elevator'],
+ '3-second':[3290,'The Chicago Theatre sign above State Street'],
+ '11-second':[3312,'On the escalator with shopping bags at Macy’s'],
+ '12-second':[3401,'By the stained glass window at the Cultural Center'],
+ '6-second':[3474,'Standing together in front of the Bean'],
+ '17-second':[3528,'Looking out at the skyline from Navy Pier'],
+ '8-second':[3635,'A rooftop view down the river at LondonHouse'],
  garage:[8348,'Our room at the AC Hotel'],
  outside:[3223,'A selfie under the Starbucks Reserve sign'],
  0:[8395,'Together inside the Chicago Roastery'],
@@ -292,9 +260,9 @@ async function photoStore(mode,action){
 function drawPhoto(card){
  const {button,name,src}=card
  button.classList.toggle('filled',!!src)
- button.setAttribute('aria-label',(src?'View photo of ':'Add photo for ')+name)
+ button.setAttribute('aria-label',(src?'View photo of ':'Add photo for ')+name+', '+button.dataset.slot+' of 2')
  if(!src){
-  button.innerHTML='<svg aria-hidden="true" width="25" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h4l2-3h6l2 3h4q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z"/><circle cx="13" cy="12" r="4.5"/></svg>Add photo'
+  button.replaceChildren()
   return
  }
  const img=new Image()
@@ -313,6 +281,7 @@ let chosen
 function addPhotoButton(row,id,name){
  const button=document.createElement('button')
  button.className='photo'
+ button.dataset.slot=row.children.length+1
  const card={button,name,id,src:tripPhotos[id]}
  cards.set(id,card)
  row.append(button)
@@ -461,15 +430,13 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
   }
   if(parent.id==='timeline'){
    const row=document.createElement('div')
-   const chapters={0:'Morning',6:'The Loop',9:'Millennium Park',11:'Pier & river',13:'Dinner & dessert'}
-   if(chapters[i])parent.insertAdjacentHTML('beforeend','<div class="chapter"><small>✶ &nbsp; '+chapters[i]+'</small></div>')
-   row.className='entry'+([9,11].includes(i)?' wide':'')+([1,15].includes(i)?' compact':'')+(i===2?' duo':'')+(i===7?' landscape':'')
+   row.className='entry'
    b.className='place'
    const frame=document.createElement('div')
    frame.className='frame'
    row.append(frame)
-   if(i===2)addPhotoButton(frame,'outside',name)
-   addPhotoButton(frame,id,name)
+   const slots=id==='0'?['outside',id]:[id,id+'-second']
+   slots.forEach(slot=>addPhotoButton(frame,slot,name))
    row.append(b)
    parent.append(row)
   }else parent.append(b)

@@ -91,31 +91,79 @@ section{margin-top:16px}
 .list button{gap:8px;font-size:15px}
 .muted{font-size:13px}
 }
-#timeline .entry{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:12px 0}
-#timeline .entry button{border:0;padding:0}
-#timeline .place{flex:1;min-width:0;overflow-wrap:anywhere}
-#timeline time{white-space:nowrap}
-#timeline .photo{width:94px;aspect-ratio:1;flex:none;border-radius:12px;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:4px;background:#eee7d5;color:#37565b;font-size:12px;font-weight:600}
-.photo img{width:100%;height:100%;object-fit:cover}
-#timeline .photo.filled{display:block}
-#timeline .photo:hover{outline:2px solid #ac422c}
-#picture{width:min(94%,680px);padding:15px}
-#picture img{width:100%;max-height:65dvh;object-fit:contain;margin:12px 0}
-#picture button{border-radius:24px;margin:3px;font-size:14px}
+#timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+#timeline .entry{position:relative;min-width:0}
+#timeline .wide{grid-column:span 2}
+#timeline .frame{display:flex;gap:5px;border-radius:12px;overflow:hidden;height:min(34vw,410px);background:#eee6d3}
+#timeline .photo{display:block;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;overflow:hidden}
+#timeline .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+@media(hover:hover){#timeline .photo:hover img{transform:scale(1.035)}}
+#timeline .photo:focus-visible{outline:4px solid #f7b87a;outline-offset:-5px}
+#timeline .place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px 1px 0;border:0}
+#timeline strong{font:normal clamp(23px,2.25vw,30px)/1.1 Georgia,serif;letter-spacing:-.035em}
+#timeline .muted{display:block;font-size:13px;margin-top:6px}
+#timeline time{text-align:right;letter-spacing:.6px;font-size:11px;white-space:nowrap;padding-top:4px}
+#timeline .place i{position:absolute;left:12px;top:12px;background:#faf5e9;color:#153b46;box-shadow:0 1px 6px #1112}
+#timeline .place:hover i{background:#af3222;color:white}
+#timeline .chapter{grid-column:1/-1;display:flex;align-items:center;gap:15px;margin:10px 0 -10px}
+.chapter:after{content:'';flex:1;height:1px;background:#153b4666}
+.chapter small{color:var(--red)}
+#timeline .compact{grid-column:1/-1;border-block:1px solid var(--line);padding:13px 0}
+#timeline .compact .place{display:flex;align-items:center;padding:0}
+#timeline .compact .place i{position:static;background:#153b46;color:#fff;box-shadow:none}
+#timeline .compact strong{font-size:22px}
+#timeline .compact .muted{margin:2px 0}
+#timeline .compact .frame{width:65px;height:65px;float:right;margin-left:14px}
+#timeline .compact:has(.frame) .place{width:calc(100% - 80px)}
+#timeline .photo:not(.filled){display:grid;place-content:center;justify-items:center;font-size:11px;cursor:pointer}
+#timeline .photo svg{width:24px}
+#picture{width:min(96%,920px);padding:14px;border-radius:15px}
+#picture img{width:100%;height:68dvh;object-fit:contain;margin:10px 0}
+#picture button{border-radius:24px;font-size:14px}
 #picture h3{font-size:22px}
 #picture .row{justify-content:space-between}
-@media(max-width:600px){
- #timeline .entry{gap:9px}
- #timeline .photo{width:70px;font-size:11px}
- #timeline .place{display:grid;grid-template-columns:25px 1fr auto;gap:5px 8px}
- #timeline .place i{width:25px;line-height:25px;font-size:12px}
- #timeline .muted{display:block;grid-column:1/-1}
- #timeline .place>span{display:contents}
- #timeline strong{font-size:15px}
- #timeline time{grid-column:3;grid-row:1/3;font-size:10px;letter-spacing:0}
- #timeline .muted{grid-column:1/3;font-size:12px}
+#picture p{margin:6px 0;font-size:12px}
+#picture .controls{display:flex;align-items:center;justify-content:center;gap:12px}
+#picture details{margin-top:10px;font-size:13px}
+#picture summary{cursor:pointer}
+#photoStatus:empty{display:none}
+@media(max-width:740px){
+ #timeline{grid-template-columns:minmax(0,1fr);gap:26px}
+ #timeline .wide{grid-column:auto}
+ #timeline .frame{height:auto;aspect-ratio:4/5;max-height:70svh}
+ #timeline .wide .frame,#timeline .landscape .frame{aspect-ratio:4/3}
+ #timeline .frame:has(.photo+.photo){aspect-ratio:auto;display:grid;grid-template-rows:1fr 1fr;height:76svh;max-height:800px}
+ #timeline strong{font-size:27px}
+ #timeline .chapter{margin-bottom:-8px}
+ #timeline .place{padding-top:10px}
+ #picture img{height:58dvh}
 }
-#timeline .photo svg{width:25px}
+
+@media(min-width:741px){
+ #timeline .duo{grid-column:2/4;grid-row:2/4}
+ #timeline .duo .frame{height:min(37vw,425px)}
+ #timeline .duo .photo:last-child{width:155%}
+ #timeline .entry:nth-child(2) .frame{height:min(26vw,305px)}
+ #timeline .entry:nth-child(3){grid-column:1;grid-row:3}
+ #timeline .entry:nth-last-child(3){grid-column:span 2}
+ #timeline .landscape img{object-position:53% center}
+ #timeline .duo .photo:last-child img{object-position:64% center!important}
+ #timeline .entry:nth-last-child(3) img{object-position:center 46%}
+}
+#timeline .frame .photo{min-height:0;min-width:0}
+#timeline .compact .photo:not(.filled){cursor:pointer}
+#timeline .compact .place i{flex:none}
+#timeline .duo .photo:last-child img{object-position:center 55%}
+
+#choosePhoto[hidden]{display:none}
+#timeline .photo:not(.filled){background:#000;color:transparent;font-size:0}
+#timeline .photo:not(.filled) svg{display:none}
+#timeline .compact .frame{background:black}
+#timeline .photo:not(.filled):focus-visible{outline-color:#f7b87a}
+@media(max-width:740px){
+ #timeline .frame:has(.photo+.photo){grid-template-rows:1.25fr 1fr;height:90svh}
+ #timeline .duo .photo:first-child img{object-position:50% 32%}
+}
 </style>
 <header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share recap</button></header>
 <main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; Navy Pier</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
@@ -124,7 +172,7 @@ section{margin-top:16px}
 <main>
 <section id=day>
 <div class=stats><div><b id=count></b><span>Stops</span></div><div><b id=miles></b><span>Miles walked</span></div><div><b id=amount></b><span>Trip total</span></div></div>
-<div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Tap a stop for the map or a picture to enlarge it.</p><p id=photoStatus role=status>Photos added here stay on this device.</p><div class=list id=timeline></div></div>
+<div><p id=photoStatus role=status></p><div class=list id=timeline></div></div>
 </section>
 <section id=route hidden><h2>Our route</h2><div class=columns><div>
 <div class=legend><span>Walk</span><span>Lyft</span>Approximate paths</div>
@@ -157,7 +205,7 @@ section{margin-top:16px}
 </main>
 <dialog><form><h3 id=merchant></h3><label>Amount in dollars<input inputmode=decimal id=cost pattern="[0-9]{1,6}([.][0-9]{1,2})?"></label><p>Leave blank to clear the amount.</p><button>Save</button> <button type=button id=cancel>Cancel</button></form></dialog>
 <input id=choosePhoto type=file accept="image/*" hidden>
-<dialog id=picture aria-labelledby=pictureTitle><div class=row><h3 id=pictureTitle></h3><button id=closePhoto>Close</button></div><img id=fullPhoto alt=""><button id=replacePhoto>Replace photo</button><button id=removePhoto>Remove photo</button><p>Changes stay on this device.</p></dialog>
+<dialog id=picture aria-labelledby=pictureTitle><div class=row><h3 id=pictureTitle></h3><button id=closePhoto>Close</button></div><img id=fullPhoto alt=""><div class=controls><button id=older aria-label="Previous photo">←</button><span id=position aria-live=polite></span><button id=newer aria-label="Next photo">→</button></div><details><summary>Customize on this device</summary><button id=replacePhoto>Replace photo</button><button id=removePhoto>Remove photo</button><p>Changes stay on this device.</p></details></dialog>
 <script>
 const $=s=>document.querySelector(s)
 const tabs=[...document.querySelectorAll('nav button')]
@@ -179,7 +227,53 @@ $('#share').onclick=async()=>{
 // The old planner's album and the new cover choices stay on this device.
 const photoDialog=$('#picture'), picker=$('#choosePhoto')
 const cards=new Map()
-const tripPhotos={} // stop ID -> published image URL
+const publishedPhotos={
+ garage:[8348,'Our room at the AC Hotel'],
+ outside:[3223,'A selfie under the Starbucks Reserve sign'],
+ 0:[8395,'Together inside the Chicago Roastery'],
+ 1:[8411,'A photo beside the crowned POP MART figure'],
+ egg:[8499,'Breakfast sandwich at Egg Tuck'],
+ 2:[8527,'The Chicago skyline cup at Venteux'],
+ 3:[3267,'Under the Chicago Theatre marquee'],
+ 11:[3338,'Holiday presents and trees at Macy’s'],
+ crave:[8619,'A cookie in front of the Crave Cookies sign'],
+ 12:[8640,'Inside the Cultural Center beneath the stained glass'],
+ 6:[8772,'Our reflection in the Bean'],
+ 17:[8859,'The Chicago skyline from Navy Pier'],
+ 8:[3648,'Inside the LondonHouse holiday snow globe'],
+ 18:[8925,'A bowl of ramen and fried chicken at dinner'],
+ 9:[3727,'Two treats in front of The Cookie Bar']
+}
+const tripPhotos=Object.fromEntries(Object.entries(publishedPhotos).map(([id,[n]])=>[id,'memories/'+n+'.webp']))
+function openCard(card){
+ chosen=card
+ $('#pictureTitle').textContent=card.name
+ $('#fullPhoto').src=card.src
+ $('#fullPhoto').alt=card.button.firstChild.alt
+ $('#removePhoto').hidden=!!tripPhotos[card.id]&&card.src===tripPhotos[card.id]
+ $('#removePhoto').textContent=tripPhotos[card.id]?'Restore original':'Remove photo'
+ const photos=[...cards.values()].filter(c=>c.src)
+ $('#position').textContent=(photos.indexOf(card)+1)+' / '+photos.length
+ if(!photoDialog.open)photoDialog.showModal()
+}
+function stepPhoto(delta){
+ const photos=[...cards.values()].filter(c=>c.src)
+ openCard(photos[(photos.indexOf(chosen)+delta+photos.length)%photos.length])
+}
+$('#older').onclick=()=>stepPhoto(-1)
+$('#newer').onclick=()=>stepPhoto(1)
+photoDialog.onkeydown=e=>{
+ if(e.key==='ArrowLeft')stepPhoto(-1)
+ if(e.key==='ArrowRight')stepPhoto(1)
+}
+let touch
+$('#fullPhoto').ontouchstart=e=>touch=e.touches.length===1?e.touches[0].clientX:null
+$('#fullPhoto').ontouchend=e=>{
+ if(touch==null)return
+ const change=e.changedTouches[0].clientX-touch
+ if(Math.abs(change)>55)stepPhoto(change<0?1:-1)
+ touch=null
+}
 const dbReady=new Promise((resolve,reject)=>{
  const req=indexedDB.open('chicago-recap-covers',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('photos')
@@ -205,7 +299,7 @@ function drawPhoto(card){
   return
  }
  const img=new Image()
- img.alt=name
+ img.alt=src===tripPhotos[card.id]?publishedPhotos[card.id][1]:name
  img.loading='lazy'
  img.onerror=()=>{if(card.src===src){card.src='';drawPhoto(card)}}
  img.src=src
@@ -222,16 +316,12 @@ function addPhotoButton(row,id,name){
  button.className='photo'
  const card={button,name,id,src:tripPhotos[id]}
  cards.set(id,card)
- row.prepend(button)
+ row.append(button)
  drawPhoto(card)
  button.onclick=()=>{
   chosen=card
   if(!card.src){picker.click();return}
-  $('#pictureTitle').textContent=name
-  $('#fullPhoto').src=card.src
-  $('#fullPhoto').alt=name
-  $('#removePhoto').hidden=!!tripPhotos[id]&&card.src===tripPhotos[id]
-  photoDialog.showModal()
+  openCard(card)
  }
 }
 $('#closePhoto').onclick=()=>photoDialog.close()
@@ -294,7 +384,7 @@ const stops=[
  ['Venteux Café','224 N Michigan Ave','11:37 AM',205,510,'210,453','2'],
  ['Chicago Theatre','175 N State St','11:48 AM',99,505,'100,510','3'],
  ['Macy’s','111 N State St','12:23 PM',99,574,'','11'],
- ['Crave Cookies','Before the Cultural Center · approximate location','12:52 PM',187,662,'100,616 187,616','crave'],
+ ['Crave Cookies','The Loop · Before the Cultural Center','12:52 PM',187,662,'100,616 187,616','crave'],
  ['Chicago Cultural Center','78 E Washington St','1:07 PM',175,578,'187,584','12'],
  ['The Bean','Millennium Park','1:48 PM',259,637,'210,584 210,637','6'],
  ['Navy Pier','Lyft 2:00–2:07 PM · 130 E Randolph St to 600 E Grand Ave','3:26 PM',719,222,'259,584 416,584 416,317 501,237','17'],
@@ -372,9 +462,15 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
   }
   if(parent.id==='timeline'){
    const row=document.createElement('div')
-   row.className='entry'
+   const chapters={0:'Morning',6:'The Loop',9:'Millennium Park',11:'Pier & river',13:'Dinner & dessert'}
+   if(chapters[i])parent.insertAdjacentHTML('beforeend','<div class="chapter"><small>✶ &nbsp; '+chapters[i]+'</small></div>')
+   row.className='entry'+([9,11].includes(i)?' wide':'')+([1,15].includes(i)?' compact':'')+(i===2?' duo':'')+(i===7?' landscape':'')
    b.className='place'
-   addPhotoButton(row,id,name)
+   const frame=document.createElement('div')
+   frame.className='frame'
+   row.append(frame)
+   if(i===2)addPhotoButton(frame,'outside',name)
+   addPhotoButton(frame,id,name)
    row.append(b)
    parent.append(row)
   }else parent.append(b)

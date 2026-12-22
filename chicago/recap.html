@@ -91,6 +91,31 @@ section{margin-top:16px}
 .list button{gap:8px;font-size:15px}
 .muted{font-size:13px}
 }
+#timeline .entry{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:12px 0}
+#timeline .entry button{border:0;padding:0}
+#timeline .place{flex:1;min-width:0;overflow-wrap:anywhere}
+#timeline time{white-space:nowrap}
+#timeline .photo{width:94px;aspect-ratio:1;flex:none;border-radius:12px;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:4px;background:#eee7d5;color:#37565b;font-size:12px;font-weight:600}
+.photo img{width:100%;height:100%;object-fit:cover}
+#timeline .photo.filled{display:block}
+#timeline .photo:hover{outline:2px solid #ac422c}
+#picture{width:min(94%,680px);padding:15px}
+#picture img{width:100%;max-height:65dvh;object-fit:contain;margin:12px 0}
+#picture button{border-radius:24px;margin:3px;font-size:14px}
+#picture h3{font-size:22px}
+#picture .row{justify-content:space-between}
+@media(max-width:600px){
+ #timeline .entry{gap:9px}
+ #timeline .photo{width:70px;font-size:11px}
+ #timeline .place{display:grid;grid-template-columns:25px 1fr auto;gap:5px 8px}
+ #timeline .place i{width:25px;line-height:25px;font-size:12px}
+ #timeline .muted{display:block;grid-column:1/-1}
+ #timeline .place>span{display:contents}
+ #timeline strong{font-size:15px}
+ #timeline time{grid-column:3;grid-row:1/3;font-size:10px;letter-spacing:0}
+ #timeline .muted{grid-column:1/3;font-size:12px}
+}
+#timeline .photo svg{width:25px}
 </style>
 <header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share recap</button></header>
 <main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; Navy Pier</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
@@ -99,7 +124,7 @@ section{margin-top:16px}
 <main>
 <section id=day>
 <div class=stats><div><b id=count></b><span>Stops</span></div><div><b id=miles></b><span>Miles walked</span></div><div><b id=amount></b><span>Trip total</span></div></div>
-<div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Select a stop to see it on the map.</p><div class=list id=timeline></div></div>
+<div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Tap a stop for the map or a picture to enlarge it.</p><p id=photoStatus role=status>Photos added here stay on this device.</p><div class=list id=timeline></div></div>
 </section>
 <section id=route hidden><h2>Our route</h2><div class=columns><div>
 <div class=legend><span>Walk</span><span>Lyft</span>Approximate paths</div>
@@ -131,6 +156,8 @@ section{margin-top:16px}
 <footer>Chicago &nbsp; ✶ &nbsp; December 21, 2026 <span id=message role=status></span></footer>
 </main>
 <dialog><form><h3 id=merchant></h3><label>Amount in dollars<input inputmode=decimal id=cost pattern="[0-9]{1,6}([.][0-9]{1,2})?"></label><p>Leave blank to clear the amount.</p><button>Save</button> <button type=button id=cancel>Cancel</button></form></dialog>
+<input id=choosePhoto type=file accept="image/*" hidden>
+<dialog id=picture aria-labelledby=pictureTitle><div class=row><h3 id=pictureTitle></h3><button id=closePhoto>Close</button></div><img id=fullPhoto alt=""><button id=replacePhoto>Replace photo</button><button id=removePhoto>Remove photo</button><p>Changes stay on this device.</p></dialog>
 <script>
 const $=s=>document.querySelector(s)
 const tabs=[...document.querySelectorAll('nav button')]
@@ -149,6 +176,115 @@ $('#share').onclick=async()=>{
 }
 
 // Each row records the stop, finish time, map pin, path from the previous stop and ledger key.
+// The old planner's album and the new cover choices stay on this device.
+const photoDialog=$('#picture'), picker=$('#choosePhoto')
+const cards=new Map()
+const tripPhotos={} // stop ID -> published image URL
+const dbReady=new Promise((resolve,reject)=>{
+ const req=indexedDB.open('chicago-recap-covers',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('photos')
+ req.onsuccess=()=>resolve(req.result)
+ req.onerror=()=>reject(req.error)
+}).catch(()=>null)
+async function photoStore(mode,action){
+ const db=await dbReady
+ if(!db)throw Error()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('photos',mode)
+  const req=action(tx.objectStore('photos'))
+  tx.oncomplete=()=>resolve(req.result)
+  tx.onabort=()=>reject(tx.error)
+ })
+}
+function drawPhoto(card){
+ const {button,name,src}=card
+ button.classList.toggle('filled',!!src)
+ button.setAttribute('aria-label',(src?'View photo of ':'Add photo for ')+name)
+ if(!src){
+  button.innerHTML='<svg aria-hidden="true" width="25" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h4l2-3h6l2 3h4q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z"/><circle cx="13" cy="12" r="4.5"/></svg>Add photo'
+  return
+ }
+ const img=new Image()
+ img.alt=name
+ img.loading='lazy'
+ img.onerror=()=>{if(card.src===src){card.src='';drawPhoto(card)}}
+ img.src=src
+ button.replaceChildren(img)
+}
+function setPhoto(card,value){
+ if(card.src?.startsWith('blob:'))URL.revokeObjectURL(card.src)
+ card.src=value instanceof Blob?URL.createObjectURL(value):value
+ drawPhoto(card)
+}
+let chosen
+function addPhotoButton(row,id,name){
+ const button=document.createElement('button')
+ button.className='photo'
+ const card={button,name,id,src:tripPhotos[id]}
+ cards.set(id,card)
+ row.prepend(button)
+ drawPhoto(card)
+ button.onclick=()=>{
+  chosen=card
+  if(!card.src){picker.click();return}
+  $('#pictureTitle').textContent=name
+  $('#fullPhoto').src=card.src
+  $('#fullPhoto').alt=name
+  $('#removePhoto').hidden=!!tripPhotos[id]&&card.src===tripPhotos[id]
+  photoDialog.showModal()
+ }
+}
+$('#closePhoto').onclick=()=>photoDialog.close()
+$('#replacePhoto').onclick=()=>picker.click()
+async function changePhoto(card,file){
+ if(photoDialog.open)photoDialog.close()
+ try{
+  await photoStore('readwrite',s=>s.put(file,card.id))
+  $('#photoStatus').textContent=file?'Photo saved on this device.':'Photo removed from this timeline.'
+ }catch{
+  $('#photoStatus').textContent='Storage unavailable. This change will last until you reload.'
+ }
+ card.changed=true
+ setPhoto(card,file||tripPhotos[card.id])
+}
+$('#removePhoto').onclick=()=>changePhoto(chosen,null)
+picker.onchange=async()=>{
+ const file=picker.files[0],card=chosen
+ picker.value=''
+ if(!file)return
+ const img=new Image()
+ img.src=URL.createObjectURL(file)
+ try{await img.decode()}
+ catch{alert('This browser could not display that photo. Try a JPEG or PNG.');return}
+ finally{URL.revokeObjectURL(img.src)}
+ await changePhoto(card,file)
+}
+async function restorePhotos(){
+ await Promise.all([...cards.values()].map(async card=>{
+  try{
+   const file=await photoStore('readonly',s=>s.get(card.id))
+   if(file!==undefined&&!card.changed){card.changed=true;setPhoto(card,file||tripPhotos[card.id])}
+  }catch{}
+ }))
+ if(!window.indexedDB)return
+ const req=indexedDB.open('chicago-originals-2026')
+ req.onupgradeneeded=()=>req.transaction.abort()
+ req.onsuccess=()=>{
+  const db=req.result
+  if(db.objectStoreNames.contains('album')){
+   const cursor=db.transaction('album').objectStore('album').openCursor(null,'prev')
+   cursor.onsuccess=()=>{
+    const item=cursor.result
+    if(!item)return
+    const {tag,blob}=item.value, card=cards.get(String(tag))
+    if(card&&!card.changed&&!card.src&&blob instanceof Blob&&blob.type.startsWith('image/'))setPhoto(card,blob)
+    item.continue()
+   }
+  }
+  db.close()
+ }
+}
+
 const stops=[
  ['AC Hotel Chicago Downtown','Room, parking & Tesla Supercharging','',138,149,'','garage'],
  ['Marshalls','600 N Michigan Ave','9:38 AM',247,118,'182,149 182,118','marshalls'],
@@ -234,10 +370,18 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
    amount.style.cssText='display:block;color:#153b46;text-align:right;margin-top:5px;font-size:14px;letter-spacing:0'
    b.lastElementChild.append(amount)
   }
-  parent.append(b)
+  if(parent.id==='timeline'){
+   const row=document.createElement('div')
+   row.className='entry'
+   b.className='place'
+   addPhotoButton(row,id,name)
+   row.append(b)
+   parent.append(row)
+  }else parent.append(b)
  }
 })
 
+restorePhotos()
 const startRows=[['expedia','AC Hotel · Expedia'],['hotel','Hotel parking'],['tesla1','Tesla Supercharging'],['tesla2','Tesla Supercharging']]
 const previousDay=new Set(['expedia','tesla1','tesla2'])
 const startTotal=()=>startRows.reduce((sum,[id])=>sum+(costs[id]??0),0)

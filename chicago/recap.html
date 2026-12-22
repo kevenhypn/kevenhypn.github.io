@@ -47,7 +47,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px}
 .list button.active{background:#f6e8ce}
 .list button.active strong{color:var(--red)}
 time{font-size:11px;letter-spacing:1px}
-.panel{background:#f3ebd8;padding:24px;margin-top:8px}
 .bill{justify-content:space-between;font-variant-numeric:tabular-nums}
 .bill button{text-decoration:underline;text-underline-offset:4px}
 .total{font-size:20px;border-top:2px solid #153b46}
@@ -85,7 +84,6 @@ nav button{font-size:14px;gap:5px;padding:13px 1px}
 
 .columns{display:flex;flex-direction:column;gap:18px}
 .columns>*{width:100%}
-.panel{padding:18px}
 .stats{margin-bottom:20px;padding:12px 0}
 .stats span{font-size:12px}
 section{margin-top:16px}
@@ -100,15 +98,9 @@ section{margin-top:16px}
 <nav aria-label="Day recap"><button aria-selected=true>Our day</button><button aria-selected=false>Route</button><button aria-selected=false>Spending</button></nav>
 <main>
 <section id=day>
-<div class=stats><div><b id=count></b><span>Stops</span></div><div><b>2</b><span>Lyft rides</span></div><div><b id=amount></b><span>Trip total</span></div></div>
-<div class=columns><div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Select a stop to see it on the map.</p><div class=list id=timeline></div></div>
-<aside class=panel><small class=tag>December 21</small><h3 style="margin-top:10px">From the Mag Mile to the pier</h3>
-<p>After Supercharging on the way to Chicago, we stayed at the AC Hotel. We left the car there and headed to Marshalls, stopped at Starbucks Reserve and POP MART, then crossed the river for Egg Tuck and Venteux. After Macy’s we stopped at Crave Cookies, then visited the big hall and stained glass at the Chicago Cultural Center. From there we crossed into Millennium Park for the Bean.</p>
-<p>Two Lyft rides took us out to Navy Pier and back to LondonHouse. We wrapped up on Huron Street with RAMEN-SAN Deluxe and The Cookie Bar.</p>
-<div class=bill><span>Lyft to Navy Pier</span><time>2:00–2:07 PM</time></div>
-<div class=bill><span>Lyft to LondonHouse</span><time>3:26–3:32 PM</time></div>
-<div class=bill><span>Back in the car</span><time>5:52 PM</time></div>
-</aside></div></section>
+<div class=stats><div><b id=count></b><span>Stops</span></div><div><b id=miles></b><span>Miles walked</span></div><div><b id=amount></b><span>Trip total</span></div></div>
+<div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Select a stop to see it on the map.</p><div class=list id=timeline></div></div>
+</section>
 <section id=route hidden><h2>Our route</h2><div class=columns><div>
 <div class=legend><span>Walk</span><span>Lyft</span>Approximate paths</div>
 <div class=mapbox>
@@ -133,7 +125,7 @@ section{margin-top:16px}
 </g><g id=paths></g><g id=pins></g>
 </svg></div>
 <div class=focus><button id=prev aria-label="Previous stop">←</button><div id=selection aria-live=polite></div><button id=next aria-label="Next stop">→</button></div>
-<p>Stop 0 at the AC Hotel’s Rush Street garage marks the start and finish. This illustrated map connects stops in order. Streets and paths are approximate.</p>
+<p>The car stayed at the AC Hotel garage. We walked everywhere except for the two Lyft rides to and from Navy Pier. Mileage follows the street grid between stops and excludes walking inside venues.</p>
 </div><div class=list id=key></div></div></section>
 <section id=spending hidden><h2>What we spent</h2><div class=stats><div><b id=both></b><span>Both days</span></div><div><b id=today></b><span>Dec 21</span></div><div><b id=yesterday></b><span>Dec 20</span></div></div><p id=note></p><div id=bills></div><p id=notice role=status></p></section>
 <footer>Chicago &nbsp; ✶ &nbsp; December 21, 2026 <span id=message role=status></span></footer>
@@ -177,6 +169,25 @@ const stops=[
 ]
 const last=stops.length-1
 $('#count').textContent=last-1
+// Approximate street-grid miles. Break the walk at each Lyft pickup and resume at drop-off.
+const garage=[41.893656,-87.62548]
+const walks=[
+ [garage,[41.8932,-87.6247],[41.89453,-87.62462],[41.89211,-87.62508],
+  [41.8878,-87.6246],[41.88636,-87.62460],[41.88539,-87.62798],
+  [41.88397,-87.62758],[41.8823,-87.6247],[41.88378,-87.62499],
+  [41.88266,-87.62330],[41.8845,-87.6234]], // 130 E Randolph
+ [[41.8917,-87.6103],[41.8917,-87.6077]], // Grand Ave at Navy Pier
+ [[41.8878,-87.6261],[41.88780,-87.62569],[41.8878,-87.6245],
+  [41.89484,-87.62298],[41.89484,-87.62316],garage]
+]
+let miles=0
+for(const walk of walks){
+ for(let j=1;j<walk.length;j++){
+  const [lat,lon]=walk[j], [prevLat,prevLon]=walk[j-1]
+  miles+=69*Math.abs(lat-prevLat)+51.4*Math.abs(lon-prevLon)
+ }
+}
+$('#miles').textContent='≈'+miles.toFixed(1)
 let selected=0
 function select(i){
  selected=(i+stops.length)%stops.length
@@ -193,9 +204,19 @@ $('#next').onclick=()=>select(selected+1)
 stops.forEach(([name,addr,time,x,y,via,id],i)=>{
  const label=i===last?'↩':i
  if(i){
-  const ride=id==='17'||id==='8'
-  const points=stops[i-1].slice(3,5).join(',')+' '+via+' '+x+','+y
+  const from=stops[i-1].slice(3,5).join(',')
+  const to=x+','+y
+  function draw(points,ride=false){
   $('#paths').insertAdjacentHTML('beforeend',`<polyline points="${points}" fill="none" stroke="${ride?'#af3222':'#164650'}" stroke-width="7" stroke-linejoin="round" stroke-dasharray="${ride?'15 9':'none'}"/>`)
+  }
+  if(id==='17'){
+   draw(from+' 259,584')
+   draw(via+' 605,237',true)
+   draw('605,237 '+to)
+  }else if(id==='8'){
+   draw(from+' '+via+' 120,463',true)
+   draw('120,463 '+to)
+  }else draw(from+' '+via+' '+to)
  }
  if(i!==last){
   $('#pins').insertAdjacentHTML('beforeend',`<g class="pin" tabindex="0" role="button" aria-label="${label} ${name}" transform="translate(${x} ${y})"><circle r="28" stroke="#fff9ea" stroke-width="3" fill="#153b46"/><text y="9" text-anchor="middle" font-weight="bold" font-size="26" fill="white">${label}</text></g>`)
@@ -218,19 +239,18 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
 })
 
 const startRows=[['expedia','AC Hotel · Expedia'],['hotel','Hotel parking'],['tesla1','Tesla Supercharging'],['tesla2','Tesla Supercharging']]
-const previousDay=new Set(['expedia','tesla1','tesla2','sams1','sams2'])
+const previousDay=new Set(['expedia','tesla1','tesla2'])
 const startTotal=()=>startRows.reduce((sum,[id])=>sum+(costs[id]??0),0)
 const groups=[
  ['0 · Hotel & travel',startRows],
  ['Food & drinks',[['0','Starbucks Reserve'],['egg','Egg Tuck'],['2','Venteux Café'],['crave','Crave Cookies'],['18','RAMEN-SAN Deluxe'],['9','The Cookie Bar']]],
  ['Shopping',[['marshalls','Marshalls'],['1','POP MART'],['11','Macy’s']]],
- ['Lyft rides',[['L1','Lyft to Navy Pier'],['L2','Lyft to LondonHouse']]],
- ['Other · Dec 20',[['sams1','Sam’s Club'],['sams2','Sam’s Club']]]
+ ['Lyft rides',[['L1','Lyft to Navy Pier'],['L2','Lyft to LondonHouse']]]
 ]
 const storageKey='chicago-recap-2026-v3'
 const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999
 const money=n=>valid(n)?'$'+(n/100).toFixed(2):'—'
-const published={marshalls:3551,1:2204,egg:1175,2:1390,11:10829,crave:408,L1:1693,L2:1793,18:2860,9:1500,hotel:7000,tesla1:1026,tesla2:1481,expedia:9654,sams1:4222,sams2:197}
+const published={marshalls:3551,1:2204,egg:1175,2:1390,11:10829,crave:408,L1:1693,L2:1793,18:2860,9:1500,hotel:7000,tesla1:1026,tesla2:1481,expedia:9654}
 let costs={...published}
 const labels=Object.fromEntries(groups.flatMap(g=>g[1]))
 function readBook(book){

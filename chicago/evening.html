@@ -115,10 +115,15 @@ p{font-size:15px}
 #recap{scroll-margin-top:52px}
 #recap h3{margin-top:6px}
 #recap p{font-size:14px;margin:8px 0 12px}
-.stamp{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
-.stamp b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.stamp.taxi{font-size:13px;color:#8c3628}
-@media(max-width:490px){#recap{padding:16px 12px}.stamp{font-size:13px}.stamp.taxi{font-size:12px}}
+.stamp{display:grid;grid-template-columns:minmax(0,1fr) 86px 82px;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.stamp b,.stamp button{text-align:right;font-weight:550;white-space:nowrap}
+.stamp button{height:44px;text-decoration:underline;text-decoration-color:#153b4638;text-underline-offset:4px}
+.stamp.taxi{color:#963121}
+.stamp.headings{margin-top:16px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:650}
+.balance{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid currentColor}
+.grand{background:#153e48;color:#fff1cd;padding:15px 12px;border-radius:8px;font-size:18px}
+#recap h4{margin:12px 0}
+@media(max-width:490px){#recap{padding:16px 12px}.stamp{grid-template-columns:minmax(0,1fr) 68px 65px;gap:5px;font-size:13px}.stamp.headings{font-size:11px}#summary b{font-size:20px}}
 </style>
 <header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share day</button></header>
 <main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; River North</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
@@ -152,6 +157,7 @@ p{font-size:15px}
 </main>
 <div hidden id=toast role=status></div>
 <dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
-<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites, checkmarks and finish times. Your photos stay private. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="photos.js?v=2"></script><script src="day.js?v=trip13"></script>
+<dialog id=expense><form id=expenseForm><h3 id=expenseName></h3><p><label>Amount in dollars<input id=amount inputmode=decimal autocomplete=off placeholder="0.00"></label>Leave blank to clear this charge.</p><button class="pill primary">Save amount</button> <button class=pill type=button onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites, checkmarks and finish times. Photos and spending are excluded. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
+<script src="photos.js?v=2"></script><script src="day.js?v=trip14"></script>
 </html>

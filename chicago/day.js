@@ -189,7 +189,7 @@ if(data.evening && !shared && !snapshot && !data.carTime){
 }
 // Reconcile the completed trip once per device. Later edits take precedence.
 const recordedEnds={0:622,1:632,2:697,3:708,11:743,12:787,6:828,17:926,8:954,18:1022,9:1056}
-const recordedStarts={17:847,8:932,18:986}
+
 if(data.carTime && !data.timelineRestored && !shared && !snapshot){
  for(const [id,end] of Object.entries(recordedEnds)){
   data['s'+id]=1
@@ -223,8 +223,8 @@ function buildPlan(){
   const item={i,name,address,desc,url,duration,cost,shot,xy:[lat,lon],must:optional.includes(i)===!!value('p'+i),done:value('s'+i)===1}
   if(value('s'+i)===2){removed.push(item);continue}
   const leavingPier=plan.at(-1)?.i===17
-  const leg=data.carTime && i===17?{ride:true,min:7,miles:0,label:'Lyft · 2:00–2:07 PM · 1.3 mi'}:
-   data.carTime && i===8?{ride:true,min:6,miles:0,label:'Lyft · 3:26–3:32 PM · 1.4 mi'}:
+  const leg=data.carTime && i===17?{ride:true,min:7,miles:0,label:'Lyft · 2:07 PM · 1.3 mi'}:
+   data.carTime && i===8?{ride:true,min:6,miles:0,label:'Lyft · 3:32 PM · 1.4 mi'}:
    i===9 && plan.at(-1)?.i===18?{min:1,miles:0.01,label:'Next door · 1 min'}:i===17?{ride:true,min:20,miles:0,label:'Uber to Navy Pier'}:
    leavingPier && !data.walkBack?{ride:true,min:20,miles:0,label:data.evening?'Lyft · ~20 min':'Suggested ride · ~20 min'}:walk(prev,item.xy)
   if(data.pier && value('s17')!==2){
@@ -239,9 +239,7 @@ function buildPlan(){
   const arrival=Math.max(earliest,t+leg.min)
   item.wait=item.done||i===17?0:arrival-t-leg.min
   if(i===17 && !data.evening)item.duration=Math.max(0,985-arrival)
-  const start=data.carTime?recordedStarts[i]:undefined
-  if(timed && start!==undefined && finish>=start)item.duration=finish-start
-  const time=timed && start!==undefined && finish>=start?clock(start)+' – '+clock(finish):data.evening && !item.done && i!==9 && i!==18?'Earlier':timed?'Done '+clock(finish):item.done?'Done':clock(arrival)
+  const time=timed?'Done '+clock(finish):item.done?'Done':data.carTime?'Unconfirmed':clock(arrival)
   plan.push({...item,leg,timed,time,num:plan.length+1})
   t=timed?finish:arrival+item.duration
   prev=item.xy;budget+=item.cost;miles+=leg.miles;if(!leg.ride)minutes+=leg.min
@@ -251,7 +249,95 @@ function buildPlan(){
 }
 let day
 const direction=x=>x.leg.ride?maps(x.address).replace('mode=walking','mode=driving'):maps(x.address)
-const price=x=>x.i===17?(x.cost?'$64 for two':'Free pier access'):x.cost?'$'+x.cost+' for two':x.i===8?'Free bridge option':x.i===1?'Shopping extra':'Free'
+// The optional spending import lives in the URL fragment, never in a server request.
+const spendKey='chi-dec21-spending'
+const amountOK=n=>Number.isInteger(n)&&n>=0&&n<=99999999
+function validBook(book){
+ if(!Array.isArray(book)||book.length!==2)return false
+ const [items,extra]=book
+ return items && typeof items==='object' && !Array.isArray(items) &&
+  Object.entries(items).every(([k,v])=>/^(?:[0-9]|1[0-8]|L[12])$/.test(k)&&amountOK(v)) &&
+  Array.isArray(extra)&&extra.length<=30&&extra.every(line=>Array.isArray(line)&&line.length===2&&
+   typeof line[0]==='string'&&/^[a-zA-Z0-9 .'-]{1,40}$/.test(line[0])&&amountOK(line[1]))
+}
+let book=[{},[]],spendNotice=''
+const persistBook=()=>{
+ try{localStorage.setItem(spendKey,JSON.stringify(book));return true}
+ catch{return false}
+}
+if(!shared && !snapshot){
+ try{
+  const prior=JSON.parse(localStorage.getItem(spendKey))
+  if(validBook(prior))book=prior
+ }catch{}
+ const token=/^#costs-([a-zA-Z0-9_-]{1,5000})$/.exec(location.hash)
+ if(token){
+  try{
+   const imported=JSON.parse(atob(token[1].replaceAll('-','+').replaceAll('_','/')))
+   if(!validBook(imported))throw Error()
+   // Reopening a link must not reset later corrections.
+   if(!Object.keys(book[0]).length && !book[1].length)book=imported
+   if(persistBook())history.replaceState(null,'',location.pathname+location.search)
+   else spendNotice='Storage unavailable. Keep your original link.'
+  }catch{spendNotice='Unable to read amounts. Open the complete spending link.'}
+ }
+}
+const money=n=>amountOK(n)?'$'+(n/100).toFixed(2):'—'
+const sum=values=>values.reduce((total,v)=>total+v,0)
+function ledger(plan){
+ const [items,other]=book
+ const done=plan.filter(x=>x.done)
+ const rows=[]
+ for(const x of done){
+  if(x.i===17)rows.push(['L1','Lyft to Navy Pier','2:07 PM'])
+  if(x.i===8)rows.push(['L2','Lyft to LondonHouse','3:32 PM'])
+  const label=({1:'POP MART',3:'Chicago Theatre',8:'LondonHouse',11:'Macy’s',12:'Cultural Center'})[x.i]||x.name
+  rows.push([String(x.i),label,x.timed?clock(data['finish'+x.i]):'—'])
+ }
+ const recorded=rows.map(([id])=>items[id]).filter(amountOK)
+ const subtotal=sum(recorded),extras=sum(other.map(x=>x[1]))
+ const total=recorded.length||other.length?money(subtotal+extras):'—'
+ const line=(name,time,cents,id,style='')=>`<div class="stamp ${style}"><span>${name}</span><b>${time}</b><button type=button data-cost="${id}" aria-label="Edit ${name} amount">${money(cents)}</button></div>`
+ const recap=$('#recap')
+ recap.innerHTML='<small>December 21 · Chicago time</small><h3>Our day in Chicago</h3>'+
+  '<div class="stamp headings"><span>Stop</span><b>Done</b><b>Spent</b></div>'+
+  rows.map(([id,name,time])=>line(name,time,items[id],id,id.startsWith('L')?'taxi':'')).join('')+
+  '<div class=stamp><span>Back in the car</span><b>'+day.end+'</b><b>—</b></div>'+
+  '<div class=balance>Stops &amp; rides <b>'+(recorded.length?money(subtotal):'—')+'</b></div>'+
+  (other.length?'<h4>Other charges today</h4>'+other.map(([name,cents],i)=>line(name,'',cents,'other'+i)).join(''):'')+
+  '<div class="balance grand">Recorded total <b>'+total+'</b></div>'+
+  '<p>Tap an amount to edit. A dash means no amount recorded. Pending charges may change.</p>'+
+  '<div class=addr role=status>'+spendNotice+'</div>'
+ recap.onclick=e=>{
+  const button=e.target.closest('[data-cost]')
+  if(!button)return
+  const id=button.dataset.cost
+  const entry=id.startsWith('other')?other[Number(id.slice(5))]:null
+  const input=$('#amount')
+  $('#expenseName').textContent=button.closest('.stamp').firstChild.textContent
+  input.value=button.textContent==='—'?'':button.textContent.slice(1)
+  $('#expenseForm').onsubmit=event=>{
+   event.preventDefault()
+   const str=input.value.trim().replace(',','.')
+   const cents=Math.round(Number(str)*100)
+   if(str && (!/^\d+(?:[.]\d{1,2})?$/.test(str)||!amountOK(cents))){
+    input.setCustomValidity('Enter a dollar amount with up to two decimals.');input.reportValidity();return
+   }
+   if(entry){if(str)entry[1]=cents;else other.splice(other.indexOf(entry),1)}
+   else if(str)items[id]=cents
+   else delete items[id]
+   spendNotice=shared||snapshot?'Amounts are temporary in a shared snapshot.':persistBook()?'Saved on this device.':'Storage unavailable. Changes are temporary.'
+   $('#expense').close()
+   render()
+  }
+  input.setCustomValidity('')
+  input.oninput=()=>input.setCustomValidity('')
+  $('#expense').showModal()
+  input.select()
+ }
+ $('#summary span:last-child').innerHTML='<b>'+total+'</b>Recorded'
+}
+const price=x=>data.carTime?(amountOK(book[0][x.i])?money(book[0][x.i])+' spent':'Amount unrecorded'):x.i===17?(x.cost?'$64 for two':'Free pier access'):x.cost?'$'+x.cost+' for two':x.i===8?'Free bridge option':x.i===1?'Shopping extra':'Free'
 function render(){
  day=buildPlan()
  const {plan,removed,miles,budget,minutes}=day
@@ -265,19 +351,9 @@ function render(){
  $('#dinner').closest('label').hidden=!!data.evening
  const recap=$('#recap')
  recap.hidden=!data.carTime
- if(data.evening && data.carTime){
-  const row=(label,time,ride=false)=>'<div class="stamp'+(ride?' taxi':'')+'"><span>'+label+'</span><b>'+time+'</b></div>'
-  const entries=plan.filter(x=>x.done).map(x=>{
-   const ride=x.i===17?row('Lyft to Navy Pier','2:00–2:07 PM',true):x.i===8?row('Lyft to LondonHouse','3:26–3:32 PM',true):''
-   const label=({1:'POP MART',3:'Chicago Theatre',8:'LondonHouse',11:'Macy’s',12:'Cultural Center'})[x.i]||x.name
-   return ride+row(label,x.time.replace(/^Done /,''))
-  }).join('')
-  recap.innerHTML='<small>December 21 · Chicago time</small><h3>Our day in Chicago</h3>'+
-   '<p>Single times show when we finished each stop.</p>'+entries+row('Back in the car',day.end)
-  const elapsed=data.carTime-data.finish9
-  if(data.s9===1 && elapsed>=0)recap.innerHTML+='<p>'+elapsed+' minutes from leaving The Cookie Bar to getting in the car.</p>'
-
- }
+ $('#meal').closest('details').hidden=!!data.carTime
+ $('#weather').hidden=!!data.carTime
+ if(data.carTime)ledger(plan)
  if(pier && !data.carTime){
   $('#backMode').selectedIndex=value('walkBack')
   $('#tickets').checked=!!data.tickets
@@ -334,7 +410,7 @@ function creditLine(i,j,url){
 }
 function guide(x){
  const pictures=gallery[x.i].map(([src,credit],j)=>`<div><a href="${src}" target=_blank><img src="${src}" alt="${x.name} · photo ${j+1}"></a>${creditLine(x.i,j,credit)}</div>`).join('')
- $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${data.carTime && x.timed?x.time:x.duration+' min'} · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${direction(x)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
+ $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${data.carTime?x.time:x.duration+' min'} · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${direction(x)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
  const form=document.createElement('form')
  form.style.marginTop='18px'
  form.innerHTML='<label>Finish time (Chicago) <input type=time required></label><button class="pill primary">Save as done</button>'
@@ -483,7 +559,7 @@ async function weather(){
  }catch{}
  $('#weather').innerHTML=label
 }
-render();album();weather();setInterval(weather,900000)
+render();album();if(!data.carTime){weather();setInterval(weather,900000)}
 
 if(data.pier && !correction && !resume && (!shared || data.carTime) && !snapshot){
  restoredId=undefined

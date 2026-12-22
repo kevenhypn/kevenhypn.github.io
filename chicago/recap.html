@@ -13,8 +13,8 @@ small,time,header,.tag{font:bold 12px/1.4 system-ui;letter-spacing:1.6px;text-tr
 button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 button{background:none;border:none;padding:0}
 button:hover,a:hover{color:var(--red)}
-header button,.pill,.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:650;text-decoration:none;border:1px solid #153b4655;border-radius:30px;padding:9px 15px;letter-spacing:0}
-svg{width:18px;height:18px;vertical-align:middle;flex:none}
+
+header button{border:1px solid #153b4655;border-radius:30px;padding:9px 15px;letter-spacing:0}
 .stars,time,.tag,em{color:var(--red)}
 .stars{letter-spacing:4px;font-size:18px}
 .hero{display:grid;grid-template-columns:38% 62%;align-items:center;margin:24px 0;overflow:hidden;background:#f8efda}
@@ -27,38 +27,50 @@ em{display:block;font-size:.56em;letter-spacing:-.04em}
 nav{border-block:1px solid #153b46;gap:32px;background:#faf5e9;position:sticky;top:0;z-index:2}
 nav button{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 3px;font-size:15px;font-weight:650;border-bottom:3px solid transparent}
 nav [aria-selected=true]{color:var(--red);border-color:currentColor}
-#count{margin-left:auto;font-weight:600;font-size:14px}
-section{max-width:820px;margin:32px auto 80px}
-h2{font-size:38px}
-h3{font-size:29px;letter-spacing:-.035em}
-.tools{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-select{background:transparent;color:inherit;border:1px solid #aaa998;border-radius:30px;padding:10px;font:600 14px system-ui}
-article{position:relative;padding:23px 0 25px 60px;border-bottom:1px solid var(--line)}
-article:before{position:absolute;left:19px;top:0;bottom:0;border-left:1px dashed #88958c;content:""}
-article:first-child:before{top:32px}
-article:last-child:before{bottom:calc(100% - 35px)}
-.num{display:grid;place-items:center;position:absolute;top:23px;left:0;border-radius:50%;background:#164650;color:white;width:39px;height:39px;font-weight:650;font-size:14px}
-.heart{float:right;width:44px;height:44px;color:var(--red)}
-.heart svg{width:24px;height:24px}
-.heart[aria-pressed=true] svg{fill:currentColor}
-p{margin:10px 0 18px;color:#3b5357}
-.addr,footer,#status{font-size:14px;color:#54686b}
-.addr{margin-top:6px}
-.actions{flex-wrap:wrap;gap:8px}
-.actions a,.primary,.actions button[aria-pressed=true]{background:#153e48;color:white}
-.actions a:hover,.primary:hover{background:#a63121;color:white}
-.actions button:last-child{border:0;text-decoration:underline}
-.done .num{background:#457454}
-.skip h3{text-decoration:line-through;color:#607478}
-aside,details{padding:18px 22px;background:#f2ebd9;margin:18px 0;border-radius:10px}
-summary{cursor:pointer;font-weight:650}
-footer{border-top:1px solid var(--line);padding:20px 0 40px}
-dialog{background:#faf5e9;color:inherit;width:min(92%,440px);border:0;border-radius:16px;padding:25px}
-dialog::backdrop{background:#102b36aa}
-input{width:100%;padding:10px;font:inherit;margin-bottom:12px}
-#route .row{padding:12px 0;border-bottom:1px solid var(--line)}
-#route .row a{margin-left:auto;text-align:right}
-#route h3{margin-top:28px}
+
+section{margin:26px auto 60px}
+h2{font-size:clamp(31px,4vw,46px)}
+h3{font-size:25px}
+p,footer,.muted{color:#50656a;font-size:14px}
+footer{border-top:1px solid var(--line);padding:18px 0 32px}
+.stats{display:flex;justify-content:space-around;background:#153b46;color:#fff1cd;text-align:center;padding:18px 0;margin:0 0 28px}
+.stats div{flex:1}
+.stats div+div{border-left:1px solid #ffffff44}
+.stats b{display:block;font:clamp(24px,3vw,35px) Georgia}
+.stats span{color:white;font-size:13px}
+.columns{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:5%}
+.list button,.bill{display:flex;align-items:center;text-align:left;gap:12px;width:100%;border-bottom:1px solid var(--line);padding:13px 0}
+.list button span{flex:1}
+.list button strong{display:block;font-weight:600}
+.list button i{background:#164650;color:white;border-radius:50%;font:600 13px/32px system-ui;width:32px;text-align:center;flex:none}
+.list button.active i,.list button:hover i{background:var(--red)}
+.list button.active{background:#f6e8ce}
+.list button.active strong{color:var(--red)}
+time{font-size:11px;letter-spacing:1px}
+.panel{background:#f3ebd8;padding:24px;margin-top:8px}
+.bill{justify-content:space-between;font-variant-numeric:tabular-nums}
+.bill button{text-decoration:underline;text-underline-offset:4px}
+.total{font-size:20px;border-top:2px solid #153b46}
+#spending{max-width:690px}
+#spending h3{margin-top:28px}
+#route .list button{padding:8px 4px;font-size:14px}
+#route .list{max-height:65vh;overflow:auto}
+.mapbox{background:#ece4d2;position:relative;margin-top:14px}
+svg{width:100%;display:block}
+.pin{cursor:pointer}
+.pin:hover circle,.pin:focus circle,.pin.active circle{fill:#af3222;stroke-width:4}
+.legend{display:flex;gap:18px;align-items:center;font-size:13px;margin:12px 0}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:28px;border-top:4px solid #164650;margin-right:6px}
+.legend span+span:before{border-top:4px dashed #af3222}
+.focus{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#153b46;color:white;padding:15px}
+.focus button{border:1px solid #ffffff80;color:white;border-radius:50%;width:40px;height:40px;flex:none;font-size:22px}
+.focus div{text-align:center}
+.focus span{display:block;font-size:13px;color:#ffdfaa}
+dialog{background:#faf5e9;color:inherit;border:0;padding:26px;width:min(92%,410px)}
+dialog::backdrop{background:#153b4688}
+input{display:block;margin:12px 0;padding:10px;width:100%;font:inherit}
+dialog button{padding:10px 16px;background:#153b46;color:white}
+dialog button:hover{background:#af3222;color:white}
 @media(max-width:760px){
 header{font-size:10px;letter-spacing:1px;padding:12px 0;gap:4px}
 header button{padding:8px 12px;font-size:13px}
@@ -70,94 +82,216 @@ em{display:inline;font-size:.62em}
 .intro small{margin:9px 0 3px;font-size:10px}
 nav{gap:0;justify-content:space-between}
 nav button{font-size:14px;gap:5px;padding:13px 1px}
-#count{display:none}
-section{margin:24px auto 45px}
-h2{font-size:32px}h3{font-size:25px}
-article{padding:18px 0 21px 44px}
-.num{width:32px;height:32px;top:19px;font-size:12px}
-article:before{left:15px}
-.actions a,.actions button{padding:10px 12px}
-.actions button:last-child{padding-inline:5px}
-p{font-size:15px}
-.tools{margin-bottom:5px}
+
+.columns{display:flex;flex-direction:column;gap:18px}
+.columns>*{width:100%}
+.panel{padding:18px}
+.stats{margin-bottom:20px;padding:12px 0}
+.stats span{font-size:12px}
+section{margin-top:16px}
+#route .list{max-height:none}
+.list button{gap:8px;font-size:15px}
+.muted{font-size:13px}
 }
-#summary{background:#153e48;color:white;padding:16px;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;margin:12px 0}
-#summary b{display:block;font:26px Georgia;color:#fff1cd}
-#summary span{font-size:13px}
-#weather{font-size:14px;margin:14px 0}
-#weather a{font-size:12px}
-#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);padding:14px;background:#153e48;color:white;border-radius:12px;z-index:4;width:max-content;max-width:93%}
-#toast button{text-decoration:underline;margin-left:10px;color:#ffdfaa}
-#details{width:min(95%,615px);max-height:90dvh;padding:0 20px 24px}
-#details .tools{position:sticky;top:0;background:#faf5e9;padding:12px 0;z-index:1}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.strip img,.album img{width:100%;height:clamp(125px,26vw,205px);object-fit:cover;border-radius:9px;display:block;background:#e7dfcf}
-.strip a{font-size:11px;overflow-wrap:anywhere}
-.stop{text-align:left;display:flex;align-items:center;gap:14px;width:calc(100% - 40px);padding:10px 0}
-.stop img{width:80px;height:76px;border-radius:8px;object-fit:cover;flex:none}
-.stop span{display:block}
-.stop .hint{font:13px system-ui;letter-spacing:0;color:#a0321d;margin-top:5px}
-.actions button[data-do="2"]{color:#963121}
-.meta{color:#476268;font-size:14px;margin:3px 0 12px}
-.priority{font-weight:600;font-size:13px;color:#285962;padding:4px 8px;background:#e8ecdf;border-radius:5px;margin-left:6px}
-#shots label{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-#shots input{width:21px;height:21px;flex:none;accent-color:#165461;margin:0}
-#shots small{display:block;color:#a0321d;font-size:10px}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(144px,100%),1fr));gap:12px;margin:18px 0}
-.album div{font-size:13px;overflow-wrap:anywhere}
-.album button,.album a{display:inline-block;text-decoration:underline;margin:6px 8px 6px 0;padding:6px 0}
-.album img{height:150px}
-#pick{max-width:100%;margin:10px 0}
-#route .row span{font-size:13px}
-[hidden]{display:none!important}
-@media(max-width:540px){nav button{font-size:13px;gap:4px}nav svg{width:15px}article{padding-left:38px}.stop{gap:9px}.stop img{width:62px;height:65px}.actions{gap:5px}.actions button,.actions a{padding:10px 9px;font-size:13px}#summary{padding:12px 4px}#summary b{font-size:22px}#summary span{font-size:12px}h3{font-size:23px}h2{font-size:29px}.priority{font-size:12px}}
-@media(max-width:370px){nav svg{display:none}.stop{width:100%}.actions button,.actions a{padding:9px 6px}.actions svg{display:none}}
-#recap{scroll-margin-top:52px}
-#recap h3{margin-top:6px}
-#recap p{font-size:14px;margin:8px 0 12px}
-.stamp{display:grid;grid-template-columns:minmax(0,1fr) 86px 82px;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
-.stamp b,.stamp button{text-align:right;font-weight:550;white-space:nowrap}
-.stamp button{height:44px;text-decoration:underline;text-decoration-color:#153b4638;text-underline-offset:4px}
-.stamp.taxi{color:#963121}
-.stamp.headings{margin-top:16px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:650}
-.balance{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid currentColor}
-.grand{background:#153e48;color:#fff1cd;padding:15px 12px;border-radius:8px;font-size:18px}
-#recap h4{margin:12px 0}
-@media(max-width:490px){#recap{padding:16px 12px}.stamp{grid-template-columns:minmax(0,1fr) 68px 65px;gap:5px;font-size:13px}.stamp.headings{font-size:11px}#summary b{font-size:20px}}
 </style>
-<header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share day</button></header>
-<main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; River North</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
-<nav><button aria-selected=true>Itinerary</button><button>Walk</button><button>Parking</button><button>Photos</button><span id=count></span></nav>
+<header><span><span class=stars>✶✶✶✶</span> &nbsp; MON · DEC 21, 2026</span><button id=share>Share recap</button></header>
+<main><div class=hero><div class=intro><h1><em>Our day in</em> Chicago</h1><small>Mag Mile &nbsp; / &nbsp; The Loop &nbsp; / &nbsp; Navy Pier</small></div><img src=winter.svg alt="Snow falling over the Chicago Theatre sign and river bridge"></div></main>
+
+<nav aria-label="Day recap"><button aria-selected=true>Our day</button><button aria-selected=false>Route</button><button aria-selected=false>Spending</button></nav>
 <main>
-<section><div class=tools><h2>Our stops</h2><select aria-label="Filter stops" id=filter><option>All stops</option><option>Up next</option><option>Favorites</option><option>Done</option><option>Removed</option><option>Must-do</option><option>Optional</option></select></div>
-<div id=status aria-live=polite></div><div id=summary></div><div id=weather>Checking Chicago weather…</div>
-<aside hidden id=recap></aside><aside hidden id=pierPanel><h3>Navy Pier afternoon</h3><p id=pierTip></p>
-<label>From the pier <select id=backMode><option>Rideshare</option><option>Walk</option></select></label>
-<p><label><input id=tickets style="width:auto;margin:0" type=checkbox> Include Winter WonderFest · $64 for two</label></p>
-<b id=eta></b><div class=addr>Ride times are estimates. Fares are extra.</div></aside>
-<details><summary>Budget, dinner &amp; indoor options</summary>
-<p>These are planning allowances for two, not menu quotes. Parking, charging, shopping and transport are extra. Walking estimates follow the street grid at about 2.5 mph, with time for crossings. Early arrivals wait for opening hours or evening lights.</p>
-<label>Dinner near the garage <select id=dinner><option>Quartino · Italian</option><option>Giordano’s · deep dish</option></select></label>
-<p id=meal></p><div id=indoor></div></details>
-<div id=list></div></section>
-<section hidden id=route></section>
-<section hidden><h2>630 N Rush St</h2>
-<p>Start and finish the walk at the garage on Rush Street. Take a photo of the floor and aisle before leaving.</p>
-<div class=actions><a href="https://maps.apple.com/directions?mode=walking&amp;destination=630%20N%20Rush%20St%2C%20Chicago%2C%20IL">Garage directions ›</a><a href="https://spothero.com/facility/2241/630-n-rush-st-parking">Garage listing ›</a></div>
-<aside><b>Before checkout</b><p>Confirm how late you can stay parked and whether you’ll need a key or validated ticket to get back in. Use your booking’s exit time and allow 30 minutes to spare.</p>
-<b>EV charging</b><p>The garage lists EV charging. Check the connector, fees and time limit at the charger. Move to a regular hotel parking space when charging is complete.</p></aside></section>
-<section hidden><h2>Our photos</h2>
-<p>Add full-size files to this browser’s album. They stay on this device and aren’t included in trip links. Keep a backup in Photos or Files. Clearing site data or running low on storage can erase browser copies.</p>
-<details><summary>Keep the original quality on iPhone</summary><p>In Photos, choose Share → Export Unmodified Original and save to Files. Then choose those files below using Browse. A photo picker can convert an image before handing it to a website. The album saves the exact bytes it receives, including metadata such as location.</p><a href="https://support.apple.com/guide/iphone/import-and-export-photos-and-videos-iph480caa1f3/27/ios/27">Apple’s export guide</a></details>
-<label>Tag photos with a stop <select id=pick></select></label><br>
-<button class="primary pill" id=add>Add original files</button><input type=file multiple hidden id=upload accept="image/*,.heic,.heif,.dng,.mov">
-<p id=notice role=status></p><div class=album></div>
-<h3 id=shotcount>Photo checklist</h3><div id=shots></div></section>
-<footer>Mark done when you leave a stop. Later times update using Chicago time. Tap a stop for photos. Remove updates the whole plan. Use the Removed filter to restore stops. <button id=sharing><u>Share a copy</u></button></footer>
+<section id=day>
+<div class=stats><div><b id=count></b><span>Stops</span></div><div><b>2</b><span>Lyft rides</span></div><div><b id=amount></b><span>Recorded spend</span></div></div>
+<div class=columns><div><h2>Our day, stop by stop</h2><p>Times show when we finished each stop in Chicago. Select a stop to see it on the map. Stops without a time are placed in estimated order.</p><div class=list id=timeline></div></div>
+<aside class=panel><small class=tag>December 21</small><h3 style="margin-top:10px">From the Mag Mile to the pier</h3>
+<p>We started near Rush Street and headed south along Michigan Avenue. After Macy’s and the Cultural Center, we crossed into Millennium Park for the Bean.</p>
+<p>Two Lyft rides took us out to Navy Pier and back to LondonHouse. We wrapped up on Huron Street with RAMEN-SAN Deluxe and The Cookie Bar.</p>
+<div class=bill><span>Lyft to Navy Pier</span><time>2:07 PM</time></div>
+<div class=bill><span>Lyft to LondonHouse</span><time>3:32 PM</time></div>
+<div class=bill><span>Back in the car</span><time>5:52 PM</time></div>
+</aside></div></section>
+<section id=route hidden><h2>Our route</h2><div class=columns><div>
+<div class=legend><span>Walk</span><span>Lyft</span>Approximate paths</div>
+<div class=mapbox>
+<svg viewBox="0 0 800 705" role=group aria-label="Map of downtown Chicago. Select a numbered stop for details.">
+<defs>
+<pattern id=grid width="53" height="41" patternUnits="userSpaceOnUse" x="6" y="12"><rect width="53" height="41" fill="#fff9ea"/><rect width="48" height="35" rx="3" fill="#e9dfc7"/></pattern>
+</defs>
+<rect width="800" height="705" fill="url(#grid)"/>
+<path fill="#bed2ab" d="M217 582H520V705H217Z M330 503H455V562H330Z"/>
+<path fill="#9dcdd1" d="M585 0L570 170H538V218H800V705H466L424 550V410L457 363L501 292H568V269H800V0Z"/>
+<path fill="#9dcdd1" d="M0 386Q120 385 220 401T451 392L487 425Q326 451 217 433T0 420Z"/>
+<path fill="#e6d4ae" d="M510 202H800V258H510Z"/>
+<path stroke="#fffaf0" stroke-width="13" fill="none" d="M210 0V705M100 418V705M182 0V377M0 95H560M0 532H445M0 584H435M0 237H580M0 317H500M416 0V705"/>
+<g font-family="Georgia,serif" font-size="25" fill="#3b646b" font-style="italic">
+<text x="604" y="522">Lake Michigan</text><text x="245" y="424" font-size="22">Chicago River</text>
+<text x="293" y="633">Millennium</text><text x="323" y="662">Park</text></g>
+<g fill="#4b6261" font-size="20" font-weight="600" letter-spacing="2">
+<text x="22" y="32">RIVER NORTH</text><text x="330" y="42">STREETERVILLE</text>
+<text x="20" y="683">THE LOOP</text><text x="565" y="186">NAVY PIER</text>
+<text transform="translate(253 367) rotate(-90)" font-size="16">MICHIGAN AVE</text>
+<text x="742" y="64" font-size="24">N</text><path d="M752 12L741 40L752 34L763 40Z" fill="#153b46"/>
+</g><g id=paths></g><g id=pins></g>
+</svg></div>
+<div class=focus><button id=prev aria-label="Previous stop">←</button><div id=selection aria-live=polite></div><button id=next aria-label="Next stop">→</button></div>
+<p>Rush Street garage marks the start and finish. This illustrated map connects stops in order. Streets and paths are approximate.</p>
+</div><div class=list id=key></div></div></section>
+<section id=spending hidden><h2>What we spent</h2><p id=note></p><div id=bills></div><p id=notice role=status></p></section>
+<footer>Chicago &nbsp; ✶ &nbsp; December 21, 2026 <span id=message role=status></span></footer>
 </main>
-<div hidden id=toast role=status></div>
-<dialog id=details><div class=tools><small>Stop guide</small><button class=pill onclick="this.closest('dialog').close()">Close</button></div><div id=info></div></dialog>
-<dialog id=expense><form id=expenseForm><h3 id=expenseName></h3><p><label>Amount in dollars<input id=amount inputmode=decimal autocomplete=off placeholder="0.00"></label>Leave blank to clear this charge.</p><button class="pill primary">Save amount</button> <button class=pill type=button onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
-<dialog id=sharebox><h3>Share our day</h3><p>Copy a snapshot of your route, favorites, checkmarks and finish times. Photos and spending are excluded. Each phone saves its own changes. Send a fresh link to share updates.</p><input readonly aria-label="Itinerary link" onclick="this.select()"><button class="pill primary" id=copy>Copy link</button> <button class=pill id=close>Close</button><p id=msg aria-live=polite></p></dialog>
-<script src="photos.js?v=2"></script><script src="day.js?v=trip14"></script>
+<dialog><form><h3 id=merchant></h3><label>Amount in dollars<input inputmode=decimal id=cost pattern="[0-9]{1,6}([.][0-9]{1,2})?"></label><p>Leave blank to clear the amount.</p><button>Save</button> <button type=button id=cancel>Cancel</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const tabs=[...document.querySelectorAll('nav button')]
+function show(i){
+ tabs.forEach((b,j)=>b.setAttribute('aria-selected',i===j))
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+ window.scrollTo(0,$('.hero').getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle($('.hero')).marginBottom))
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(i))
+$('#share').onclick=async()=>{
+ const url=location.origin+location.pathname
+ try{
+  if(navigator.share)await navigator.share({title:document.title,url})
+  else{await navigator.clipboard.writeText(url);$('#share').textContent='Link copied'}
+ }catch(e){if(e.name!=='AbortError')prompt('Copy recap link',url)}
+}
+
+// Each row records the stop, finish time, map pin, path from the previous stop and ledger key.
+const stops=[
+ ['Rush Street garage','630 N Rush St','',138,149,'','garage'],
+ ['Starbucks Reserve','646 N Michigan Ave','10:22 AM',207,64,'182,149 182,95','0'],
+ ['Marshalls','600 N Michigan Ave','',247,118,'210,95','marshalls'],
+ ['POP MART','The Shops at North Bridge','10:32 AM',185,211,'210,118 210,211','1'],
+ ['Egg Tuck','326 N Michigan Ave','',216,453,'210,211 210,453','egg'],
+ ['Venteux Café','224 N Michigan Ave','11:37 AM',205,510,'210,453','2'],
+ ['Chicago Theatre','175 N State St','11:48 AM',99,505,'100,510','3'],
+ ['Macy’s','111 N State St','12:23 PM',99,574,'','11'],
+ ['Chicago Cultural Center','78 E Washington St','1:07 PM',175,578,'100,584','12'],
+ ['Crave Cookies','28 N Michigan Ave','',187,662,'210,584 210,640','crave'],
+ ['The Bean','Millennium Park','1:48 PM',259,637,'','6'],
+ ['Navy Pier','Lyft at 2:07 PM · 1.3 mi','3:26 PM',719,222,'259,584 416,584 416,317 501,237','17'],
+ ['LondonHouse','Lyft at 3:32 PM · 1.4 mi','3:54 PM',150,439,'520,253 445,326 445,463 262,463','8'],
+ ['RAMEN-SAN Deluxe','165 E Huron St','5:02 PM',310,85,'193,439 193,375 225,354 225,95','18'],
+ ['The Cookie Bar','161 E Huron St','5:36 PM',290,151,'284,95','9'],
+ ['Back in the car','630 N Rush St','5:52 PM',138,149,'245,149','end']
+]
+const last=stops.length-1
+$('#count').textContent=last-1
+let selected=0
+function select(i){
+ selected=(i+stops.length)%stops.length
+ const [name,addr,time]=stops[selected]
+ $('#selection').innerHTML='<b>'+name+'</b><span>'+addr+(time?' · '+time:'')+'</span>'
+ document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('active',j===(selected===last?0:selected)))
+ const rows=[...$('#key').children]
+ rows.forEach((r,j)=>r.classList.toggle('active',selected===j))
+ const k=$('#key')
+ if(k.scrollHeight>k.clientHeight)k.scrollTop=rows[selected].getBoundingClientRect().top-k.getBoundingClientRect().top+k.scrollTop-k.clientHeight/2+20
+}
+$('#prev').onclick=()=>select(selected-1)
+$('#next').onclick=()=>select(selected+1)
+stops.forEach(([name,addr,time,x,y,via,id],i)=>{
+ const label=i===0||i===last?'G':i
+ if(i){
+  const ride=id==='17'||id==='8'
+  const points=stops[i-1].slice(3,5).join(',')+' '+via+' '+x+','+y
+  $('#paths').insertAdjacentHTML('beforeend',`<polyline points="${points}" fill="none" stroke="${ride?'#af3222':'#164650'}" stroke-width="7" stroke-linejoin="round" stroke-dasharray="${ride?'15 9':'none'}"/>`)
+ }
+ if(i!==last){
+  $('#pins').insertAdjacentHTML('beforeend',`<g class="pin" tabindex="0" role="button" aria-label="${label} ${name}" transform="translate(${x} ${y})"><circle r="28" stroke="#fff9ea" stroke-width="3" fill="#153b46"/><text y="9" text-anchor="middle" font-weight="bold" font-size="26" fill="white">${label}</text></g>`)
+  const pin=$('#pins').lastElementChild
+  pin.onclick=()=>select(i)
+  pin.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(i)}}
+ }
+ for(const parent of [$('#timeline'),$('#key')]){
+  const b=document.createElement('button')
+  b.innerHTML='<i>'+label+'</i><span><strong>'+name+'</strong>'+(parent.id==='timeline'?'<span class=muted>'+addr+'</span>':'')+'</span><time>'+time+'</time>'
+  b.onclick=()=>{show(1);select(i)}
+  parent.append(b)
+ }
+})
+select(0)
+
+const groups=[
+ ['Food & drinks',[['0','Starbucks Reserve'],['egg','Egg Tuck'],['2','Venteux Café'],['crave','Crave Cookies'],['18','RAMEN-SAN Deluxe'],['9','The Cookie Bar']]],
+ ['Shopping',[['marshalls','Marshalls'],['1','POP MART'],['11','Macy’s']]],
+ ['Transport & hotel',[['hotel','AC Hotels'],['L1','Lyft to Navy Pier'],['L2','Lyft to LondonHouse']]]
+]
+const storageKey='chicago-recap-2026-v1'
+const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999
+const money=n=>valid(n)?'$'+(n/100).toFixed(2):'—'
+let costs={}
+const labels=Object.fromEntries(groups.flatMap(g=>g[1]))
+function readBook(book){
+ const [items,extras]=book
+ for(const [id,n] of Object.entries(items))if(valid(n)&&Object.hasOwn(labels,id))costs[id]=n
+ for(const [name,n] of extras){
+  const id=Object.keys(labels).find(k=>labels[k].toLowerCase()===name.toLowerCase())
+  if(id&&valid(n))costs[id]=n
+ }
+}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(costs));$('#notice').textContent='Saved on this device.'}
+ catch{$('#notice').textContent='Storage unavailable. Changes are temporary.'}
+}
+try{
+ const prior=localStorage.getItem(storageKey)
+ if(prior)readBook([JSON.parse(prior),[]])
+ else readBook(JSON.parse(localStorage.getItem('chi-dec21-spending')||'[{},[]]'))
+}catch{}
+const token=/^#costs-([a-zA-Z0-9_-]{1,5000})$/.exec(location.hash)
+if(token){
+ try{
+  const current=costs
+  costs={}
+  readBook(JSON.parse(atob(token[1].replaceAll('-','+').replaceAll('_','/'))))
+  costs={...costs,...current}
+  save()
+  history.replaceState(null,'',location.pathname)
+ }catch{$('#notice').textContent='Unable to load amounts.'}
+}
+$('#note').textContent='Amounts stay on this device and are excluded from Share recap. Select an amount to edit it. A dash means no amount recorded. Pending charges may change.'
+const dialog=$('dialog')
+$('#cancel').onclick=()=>dialog.close()
+function edit(id){
+ $('#merchant').textContent=labels[id]
+ $('#cost').value=valid(costs[id])?(costs[id]/100).toFixed(2):''
+ $('form').onsubmit=e=>{
+  e.preventDefault()
+  const val=$('#cost').value
+  if(val)costs[id]=Math.round(Number(val)*100)
+  else delete costs[id]
+  save()
+  render()
+  dialog.close()
+ }
+ dialog.showModal()
+}
+function render(){
+ const bills=$('#bills')
+ bills.replaceChildren()
+ let total=0
+ for(const [group,rows] of groups){
+  let sub=0,recorded=false
+  const h=document.createElement('h3')
+  bills.append(h)
+  for(const [id,label] of rows){
+   if(valid(costs[id])){sub+=costs[id];recorded=true}
+   const line=document.createElement('div')
+   line.className='bill'
+   line.innerHTML='<span>'+label+'</span><button aria-label="Edit '+label+'">'+money(costs[id])+'</button>'
+   line.lastElementChild.onclick=()=>edit(id)
+   bills.append(line)
+  }
+  h.className='bill'
+  h.innerHTML=group+'<span>'+money(recorded?sub:null)+'</span>'
+  total+=sub
+ }
+ const amount=Object.keys(costs).length?'$'+(total/100).toFixed(2):'—'
+ $('#amount').textContent=amount
+ bills.insertAdjacentHTML('beforeend','<div class="bill total">Total recorded <b>'+amount+'</b></div>')
+}
+render()
+if(token)show(2)
+</script>
 </html>

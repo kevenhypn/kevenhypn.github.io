@@ -100,10 +100,10 @@ section{margin-top:16px}
 <nav aria-label="Day recap"><button aria-selected=true>Our day</button><button aria-selected=false>Route</button><button aria-selected=false>Spending</button></nav>
 <main>
 <section id=day>
-<div class=stats><div><b id=count></b><span>Stops</span></div><div><b>2</b><span>Lyft rides</span></div><div><b id=amount></b><span>Dec 21 spend</span></div></div>
+<div class=stats><div><b id=count></b><span>Stops</span></div><div><b>2</b><span>Lyft rides</span></div><div><b id=amount></b><span>Trip total</span></div></div>
 <div class=columns><div><h2>Our day, stop by stop</h2><p>Chicago time · Purchases and stop finish times. Select a stop to see it on the map.</p><div class=list id=timeline></div></div>
 <aside class=panel><small class=tag>December 21</small><h3 style="margin-top:10px">From the Mag Mile to the pier</h3>
-<p>We started at Marshalls, stopped at Starbucks Reserve and POP MART, then crossed the river for Egg Tuck and Venteux. After Macy’s we stopped at Crave Cookies, then visited the big hall and stained glass at the Chicago Cultural Center. From there we crossed into Millennium Park for the Bean.</p>
+<p>After Supercharging on the way to Chicago, we stayed at the AC Hotel. We left the car there and headed to Marshalls, stopped at Starbucks Reserve and POP MART, then crossed the river for Egg Tuck and Venteux. After Macy’s we stopped at Crave Cookies, then visited the big hall and stained glass at the Chicago Cultural Center. From there we crossed into Millennium Park for the Bean.</p>
 <p>Two Lyft rides took us out to Navy Pier and back to LondonHouse. We wrapped up on Huron Street with RAMEN-SAN Deluxe and The Cookie Bar.</p>
 <div class=bill><span>Lyft to Navy Pier</span><time>2:00–2:07 PM</time></div>
 <div class=bill><span>Lyft to LondonHouse</span><time>3:26–3:32 PM</time></div>
@@ -133,7 +133,7 @@ section{margin-top:16px}
 </g><g id=paths></g><g id=pins></g>
 </svg></div>
 <div class=focus><button id=prev aria-label="Previous stop">←</button><div id=selection aria-live=polite></div><button id=next aria-label="Next stop">→</button></div>
-<p>The Rush Street garage marks the start and finish. This illustrated map connects stops in order. Streets and paths are approximate.</p>
+<p>Stop 0 at the AC Hotel’s Rush Street garage marks the start and finish. This illustrated map connects stops in order. Streets and paths are approximate.</p>
 </div><div class=list id=key></div></div></section>
 <section id=spending hidden><h2>What we spent</h2><div class=stats><div><b id=both></b><span>Both days</span></div><div><b id=today></b><span>Dec 21</span></div><div><b id=yesterday></b><span>Dec 20</span></div></div><p id=note></p><div id=bills></div><p id=notice role=status></p></section>
 <footer>Chicago &nbsp; ✶ &nbsp; December 21, 2026 <span id=message role=status></span></footer>
@@ -158,7 +158,7 @@ $('#share').onclick=async()=>{
 
 // Each row records the stop, finish time, map pin, path from the previous stop and ledger key.
 const stops=[
- ['AC Hotel garage','630 N Rush St','',138,149,'','garage'],
+ ['AC Hotel Chicago Downtown','Room, parking & Tesla Supercharging','',138,149,'','garage'],
  ['Marshalls','600 N Michigan Ave','9:38 AM',247,118,'182,149 182,118','marshalls'],
  ['Starbucks Reserve','646 N Michigan Ave','10:22 AM',207,64,'210,118','0'],
  ['POP MART','The Shops at North Bridge','10:32 AM',185,211,'210,95 210,211','1'],
@@ -181,7 +181,7 @@ let selected=0
 function select(i){
  selected=(i+stops.length)%stops.length
  const [name,addr,time]=stops[selected]
- $('#selection').innerHTML='<b>'+name+'</b><span>'+addr+(time?' · '+time:'')+'</span>'
+ $('#selection').innerHTML='<b>'+(selected===0?'0 · ':'')+name+(selected===0?' · '+money(startTotal()):'')+'</b><span>'+addr+(time?' · '+time:'')+'</span>'
  document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('active',j===(selected===last?0:selected)))
  const rows=[...$('#key').children]
  rows.forEach((r,j)=>r.classList.toggle('active',selected===j))
@@ -191,7 +191,7 @@ function select(i){
 $('#prev').onclick=()=>select(selected-1)
 $('#next').onclick=()=>select(selected+1)
 stops.forEach(([name,addr,time,x,y,via,id],i)=>{
- const label=i===0||i===last?'G':i
+ const label=i===last?'↩':i
  if(i){
   const ride=id==='17'||id==='8'
   const points=stops[i-1].slice(3,5).join(',')+' '+via+' '+x+','+y
@@ -207,27 +207,30 @@ stops.forEach(([name,addr,time,x,y,via,id],i)=>{
   const b=document.createElement('button')
   b.innerHTML='<i>'+label+'</i><span><strong>'+name+'</strong>'+(parent.id==='timeline'?'<span class=muted>'+addr+'</span>':'')+'</span><time>'+time+'</time>'
   b.onclick=()=>{show(1);select(i)}
-  if(parent.id==='timeline'){
+  if(parent.id==='timeline'||i===0){
    const amount=document.createElement('span')
-   amount.dataset.spend=id==='garage'?'hotel':id
+   amount.dataset.spend=id
    amount.style.cssText='display:block;color:#153b46;text-align:right;margin-top:5px;font-size:14px;letter-spacing:0'
    b.lastElementChild.append(amount)
   }
   parent.append(b)
  }
 })
-select(0)
 
+const startRows=[['expedia','AC Hotel · Expedia'],['hotel','Hotel parking'],['tesla1','Tesla Supercharging'],['tesla2','Tesla Supercharging']]
+const previousDay=new Set(['expedia','tesla1','tesla2','sams1','sams2'])
+const startTotal=()=>startRows.reduce((sum,[id])=>sum+(costs[id]??0),0)
 const groups=[
+ ['0 · Hotel & travel',startRows],
  ['Food & drinks',[['0','Starbucks Reserve'],['egg','Egg Tuck'],['2','Venteux Café'],['crave','Crave Cookies'],['18','RAMEN-SAN Deluxe'],['9','The Cookie Bar']]],
  ['Shopping',[['marshalls','Marshalls'],['1','POP MART'],['11','Macy’s']]],
- ['Transport & hotel',[['hotel','AC Hotels'],['L1','Lyft to Navy Pier'],['L2','Lyft to LondonHouse']]],
- ['December 20',[['expedia','Expedia · AC Hotel'],['tesla1','Tesla'],['tesla2','Tesla'],['sams1','Sam’s Club'],['sams2','Sam’s Club']]]
+ ['Lyft rides',[['L1','Lyft to Navy Pier'],['L2','Lyft to LondonHouse']]],
+ ['Other · Dec 20',[['sams1','Sam’s Club'],['sams2','Sam’s Club']]]
 ]
-const storageKey='chicago-recap-2026-v2'
+const storageKey='chicago-recap-2026-v3'
 const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999
 const money=n=>valid(n)?'$'+(n/100).toFixed(2):'—'
-const published={marshalls:3551,1:2204,egg:1175,2:1390,11:10829,crave:408,L1:1693,L2:1793,18:2860,hotel:7000,tesla1:1026,tesla2:1481,expedia:9654,sams1:4222,sams2:197}
+const published={marshalls:3551,1:2204,egg:1175,2:1390,11:10829,crave:408,L1:1693,L2:1793,18:2860,9:1500,hotel:7000,tesla1:1026,tesla2:1481,expedia:9654,sams1:4222,sams2:197}
 let costs={...published}
 const labels=Object.fromEntries(groups.flatMap(g=>g[1]))
 function readBook(book){
@@ -245,7 +248,12 @@ function save(){
 try{
  const prior=localStorage.getItem(storageKey)
  if(prior){costs={};readBook([JSON.parse(prior),[]])}
- else readBook(JSON.parse(localStorage.getItem('chi-dec21-spending')||'[{},[]]'))
+ else {
+  const old=localStorage.getItem('chicago-recap-2026-v2')
+  if(old){costs={};readBook([JSON.parse(old),[]])}
+  else readBook(JSON.parse(localStorage.getItem('chi-dec21-spending')||'[{},[]]'))
+  costs[9]=1500
+ }
 }catch{}
 const token=/^#costs-([a-zA-Z0-9_-]{1,5000})$/.exec(location.hash)
 if(token){
@@ -258,7 +266,7 @@ if(token){
   history.replaceState(null,'',location.pathname)
  }catch{$('#notice').textContent='Unable to load amounts.'}
 }
-$('#note').textContent='December 21 by category, followed by December 20. Tap an amount to edit it on this device. Shared links show the original amounts. A dash means no amount recorded.'
+$('#note').textContent='Stop 0 includes the room, parking and both Supercharging sessions. Tap an amount to edit it on this device. Shared links show the original amounts. A dash means no amount recorded.'
 const dialog=$('dialog')
 $('#cancel').onclick=()=>dialog.close()
 function edit(id){
@@ -277,7 +285,7 @@ function edit(id){
 }
 function render(){
  document.querySelectorAll('[data-spend]').forEach(el=>{
-  const n=costs[el.dataset.spend]
+  const n=el.dataset.spend==='garage'?startTotal():costs[el.dataset.spend]
   el.textContent=valid(n)?money(n):''
  })
  const bills=$('#bills')
@@ -288,22 +296,25 @@ function render(){
   const h=document.createElement('h3')
   bills.append(h)
   for(const [id,label] of rows){
-   if(valid(costs[id])){sub+=costs[id];recorded=true}
+   if(valid(costs[id])){sub+=costs[id];recorded=true
+    if(previousDay.has(id))previous+=costs[id]
+    else total+=costs[id]
+   }
    const line=document.createElement('div')
    line.className='bill'
-   line.innerHTML='<span>'+label+'</span><button aria-label="Edit '+label+'">'+money(costs[id])+'</button>'
+   line.innerHTML='<span>'+label+(rows===startRows?' · '+(previousDay.has(id)?'Dec 20':'Dec 21'):'')+'</span><button aria-label="Edit '+label+'">'+money(costs[id])+'</button>'
    line.lastElementChild.onclick=()=>edit(id)
    bills.append(line)
   }
   h.className='bill'
   h.innerHTML=group+'<span>'+money(recorded?sub:null)+'</span>'
-  if(group==='December 20')previous=sub
-  else total+=sub
+
  }
  const amount=Object.keys(costs).length?'$'+(total/100).toFixed(2):'—'
- $('#amount').textContent=$('#today').textContent=amount
+ $('#today').textContent=amount
  $('#yesterday').textContent=money(previous)
- $('#both').textContent=money(total+previous)
+ $('#amount').textContent=$('#both').textContent=money(total+previous)
+ select(selected)
  bills.insertAdjacentHTML('beforeend','<div class="bill total">Both days <b>'+money(total+previous)+'</b></div>')
 }
 render()

@@ -60,7 +60,7 @@ const notes=[
 const optional=[6,8,10,11,12,13,14]
 const base=[41.893656,-87.62548], garageStop={name:'630 N Rush Garage',address:garage,xy:base}
 const snapshot=/^#day-([0-5]{10})$/.exec(location.hash)?.[1]
-const shared=/^#trip-([0-9a-v]{17,19})([01])((?:-[0-9a-i][0-9a-z]{3}){0,19})(?:~([01])([01]))?$/.exec(location.hash)
+const shared=/^#trip-([0-9a-v]{17,19})([01])((?:-[0-9a-i][0-9a-z]{3}){0,19})(?:~([01])([01]))?(!)?$/.exec(location.hash)
 const key='chicago-dec21:'+(snapshot||shared?.[0]||'main')
 let local=true,data=null
 try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
@@ -73,6 +73,7 @@ if(!data){
   data.evening=Number(shared[1].length===19)
   data.walkBack=Number(shared[4]||0)
   data.tickets=Number(shared[5]||0)
+  if(shared[6])data.carTime=17*60+52
   for(const entry of shared[3].split('-').slice(1)){
    const id=parseInt(entry[0],36),minute=parseInt(entry.slice(1),36)
    if(minute<2880)data['finish'+id]=minute
@@ -146,7 +147,7 @@ if(correction){
  if(local)history.replaceState(null,'',location.pathname+location.search)
 }
 // Resume the afternoon once. Keep subsequent manual edits, including undo.
-const eveningPage=location.pathname.endsWith('/evening.html')
+const eveningPage=/\/(evening|finished)\.html$/.test(location.pathname)
 const pierPage=eveningPage || location.pathname.endsWith('/pier.html')
 const afternoon=pierPage || location.pathname.endsWith('/afternoon.html')
 const morning=[0,1,2,3,11]
@@ -178,6 +179,12 @@ if(eveningPage && !shared && !snapshot && !data.evening){
  data.walkBack=0
  data.s18=1
  data.finish18=17*60+2
+ save()
+}
+if(data.evening && !shared && !snapshot && !data.carTime){
+ data.s9=1
+ data.finish9=17*60+36
+ data.carTime=17*60+52
  save()
 }
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
@@ -223,7 +230,7 @@ function buildPlan(){
   prev=item.xy;budget+=item.cost;miles+=leg.miles;if(!leg.ride)minutes+=leg.min
  }
  const back=plan.length?walk(prev,base):{miles:0,min:0}
- return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,late:t+back.min>1140,end:clock(t+back.min)}
+ return {plan,removed,budget,miles:miles+back.miles,minutes:minutes+back.min,back,late:!data.carTime && t+back.min>1140,end:clock(data.carTime || t+back.min)}
 }
 let day
 const direction=x=>x.leg.ride?maps(x.address).replace('mode=walking','mode=driving'):maps(x.address)
@@ -240,16 +247,18 @@ function render(){
  $('#pierPanel').hidden=!pier || !!data.evening
  $('#dinner').closest('label').hidden=!!data.evening
  const recap=$('#recap')
- recap.hidden=!data.evening
- if(data.evening){
+ recap.hidden=!data.carTime
+ if(data.evening && data.carTime){
   const meal=plan.find(x=>x.i===18)
   const cookie=plan.find(x=>x.i===9)
-  const next=cookie && !cookie.done
-  recap.innerHTML=(meal?.done?'<small>RAMEN-SAN Deluxe · Done</small><h3>'+meal.time+'</h3>':'')+
-   (next?'<p>The Cookie Bar is next door at 161 E Huron. Mark done when you leave, or tap Remove to skip it.</p>':'<p>Next stop · 630 N Rush Street</p>')+
-   '<a href="'+maps(garage)+'">Garage directions in Apple Maps ›</a><div class=meta>About '+day.back.min+' min on foot from '+(cookie?'The Cookie Bar':'dinner')+'</div>'
+  const elapsed=data.carTime-data.finish9
+  recap.innerHTML='<small>Day complete</small><h3>Back in the car · '+day.end+'</h3>'+
+   (meal?.done?'<p>RAMEN-SAN Deluxe · '+meal.time+'</p>':'')+
+   (cookie?.timed?'<p>Left The Cookie Bar · '+clock(data.finish9)+'</p>':'')+
+   (cookie?.timed && elapsed>=0?'<b>'+elapsed+' minutes from leaving The Cookie Bar to getting in the car</b>':'')
+
  }
- if(pier){
+ if(pier && !data.carTime){
   $('#backMode').selectedIndex=value('walkBack')
   $('#tickets').checked=!!data.tickets
   $('#eta').textContent='Garage estimate · '+day.end+(day.late?' · Past 7 PM. Skip a stop or shorten dinner.':'')
@@ -282,9 +291,9 @@ function route(){
  const {plan,back,end}=day
  let html='<h2>Our route</h2>'
  if(!plan.length){$('#route').innerHTML=html+'<p>Restore stops on the itinerary to build your walk.</p>';return}
- html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave the garage at 8:56 AM')+' · Estimated return '+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
+ html+='<p>'+(plan.some(x=>x.timed)?'Updated from your checkmarks':'Leave the garage at 8:56 AM')+(data.carTime?' · Back in the car ':' · Estimated return ')+end+'. Tap any stop for directions from here. Each leg starts at the previous leg’s finish.</p>'
  if(plan.some(x=>x.i===5))html+='<aside>The photo booth is the farthest south. Consider a short ride there if it’s cold.</aside>'
- const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:'Return',leg:back}]
+ const places=[{...garageStop,time:'Start'},...plan,{...garageStop,time:data.carTime?end:'Return',leg:data.carTime?{...back,label:'Returned to car'}:back}]
  let start=0,number=1
  while(start<places.length-1){
   const ride=places[start+1].leg.ride
@@ -357,7 +366,7 @@ function settings(){
   const minute=data['finish'+i]
   return value('s'+i)===1 && Number.isInteger(minute)?'-'+i.toString(36)+minute.toString(36).padStart(3,'0'):''
  }).join('')
- $('#sharebox input').value=pageUrl.href.split('#')[0]+'#trip-'+code+value('d')+times+(data.pier?'~'+value('walkBack')+value('tickets'):'')
+ $('#sharebox input').value=pageUrl.href.split('#')[0]+'#trip-'+code+value('d')+times+(data.pier?'~'+value('walkBack')+value('tickets'):'')+(data.carTime?'!':'')
  $('#msg').textContent=''
  $('#sharebox').showModal()
 }
@@ -456,10 +465,10 @@ async function weather(){
 }
 render();album();weather();setInterval(weather,900000)
 
-if(data.pier && !correction && !resume && !shared && !snapshot){
+if(data.pier && !correction && !resume && (!shared || data.carTime) && !snapshot){
  restoredId=undefined
  if(pierPage || afternoon){
-  $('#filter').selectedIndex=1
+  $('#filter').selectedIndex=data.carTime?3:1
   render()
   $(data.evening?'#recap':'#pierPanel').scrollIntoView({block:'center'})
  }

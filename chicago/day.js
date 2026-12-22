@@ -147,7 +147,7 @@ if(correction){
  if(local)history.replaceState(null,'',location.pathname+location.search)
 }
 // Resume the afternoon once. Keep subsequent manual edits, including undo.
-const eveningPage=/\/(evening|finished)\.html$/.test(location.pathname)
+const eveningPage=/\/(evening|finished|recap)\.html$/.test(location.pathname)
 const pierPage=eveningPage || location.pathname.endsWith('/pier.html')
 const afternoon=pierPage || location.pathname.endsWith('/afternoon.html')
 const morning=[0,1,2,3,11]
@@ -187,6 +187,19 @@ if(data.evening && !shared && !snapshot && !data.carTime){
  data.carTime=17*60+52
  save()
 }
+// Reconcile the completed trip once per device. Later edits take precedence.
+const recordedEnds={0:622,1:632,2:697,3:708,11:743,12:787,6:828,17:926,8:954,18:1022,9:1056}
+const recordedStarts={17:847,8:932,18:986}
+if(data.carTime && !data.timelineRestored && !shared && !snapshot){
+ for(const [id,end] of Object.entries(recordedEnds)){
+  data['s'+id]=1
+  data['finish'+id]=end
+ }
+ for(const id of [4,5,7,10,13,14])if(data['s'+id]!==1)data['s'+id]=2
+ data.walkBack=0
+ data.timelineRestored=true
+ save()
+}
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' AM':' PM')+(m>=1440?' +1 day':'')
 const chicagoClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
 function finishNow(i){
@@ -210,7 +223,9 @@ function buildPlan(){
   const item={i,name,address,desc,url,duration,cost,shot,xy:[lat,lon],must:optional.includes(i)===!!value('p'+i),done:value('s'+i)===1}
   if(value('s'+i)===2){removed.push(item);continue}
   const leavingPier=plan.at(-1)?.i===17
-  const leg=i===9 && plan.at(-1)?.i===18?{min:1,miles:0.01,label:'Next door · 1 min'}:i===17?{ride:true,min:20,miles:0,label:'Uber to Navy Pier'}:
+  const leg=data.carTime && i===17?{ride:true,min:7,miles:0,label:'Lyft · 2:00–2:07 PM · 1.3 mi'}:
+   data.carTime && i===8?{ride:true,min:6,miles:0,label:'Lyft · 3:26–3:32 PM · 1.4 mi'}:
+   i===9 && plan.at(-1)?.i===18?{min:1,miles:0.01,label:'Next door · 1 min'}:i===17?{ride:true,min:20,miles:0,label:'Uber to Navy Pier'}:
    leavingPier && !data.walkBack?{ride:true,min:20,miles:0,label:data.evening?'Lyft · ~20 min':'Suggested ride · ~20 min'}:walk(prev,item.xy)
   if(data.pier && value('s17')!==2){
    if(i===17)item.cost=data.tickets?64:0
@@ -224,7 +239,9 @@ function buildPlan(){
   const arrival=Math.max(earliest,t+leg.min)
   item.wait=item.done||i===17?0:arrival-t-leg.min
   if(i===17 && !data.evening)item.duration=Math.max(0,985-arrival)
-  const time=i===18 && timed?'4:26 PM – '+clock(finish):data.evening && !item.done && i!==9 && i!==18?'Earlier':timed?'Done '+clock(finish):item.done?'Done':clock(arrival)
+  const start=data.carTime?recordedStarts[i]:undefined
+  if(timed && start!==undefined && finish>=start)item.duration=finish-start
+  const time=timed && start!==undefined && finish>=start?clock(start)+' – '+clock(finish):data.evening && !item.done && i!==9 && i!==18?'Earlier':timed?'Done '+clock(finish):item.done?'Done':clock(arrival)
   plan.push({...item,leg,timed,time,num:plan.length+1})
   t=timed?finish:arrival+item.duration
   prev=item.xy;budget+=item.cost;miles+=leg.miles;if(!leg.ride)minutes+=leg.min
@@ -249,13 +266,16 @@ function render(){
  const recap=$('#recap')
  recap.hidden=!data.carTime
  if(data.evening && data.carTime){
-  const meal=plan.find(x=>x.i===18)
-  const cookie=plan.find(x=>x.i===9)
+  const row=(label,time,ride=false)=>'<div class="stamp'+(ride?' taxi':'')+'"><span>'+label+'</span><b>'+time+'</b></div>'
+  const entries=plan.filter(x=>x.done).map(x=>{
+   const ride=x.i===17?row('Lyft to Navy Pier','2:00–2:07 PM',true):x.i===8?row('Lyft to LondonHouse','3:26–3:32 PM',true):''
+   const label=({1:'POP MART',3:'Chicago Theatre',8:'LondonHouse',11:'Macy’s',12:'Cultural Center'})[x.i]||x.name
+   return ride+row(label,x.time.replace(/^Done /,''))
+  }).join('')
+  recap.innerHTML='<small>December 21 · Chicago time</small><h3>Our day in Chicago</h3>'+
+   '<p>Single times show when we finished each stop.</p>'+entries+row('Back in the car',day.end)
   const elapsed=data.carTime-data.finish9
-  recap.innerHTML='<small>Day complete</small><h3>Back in the car · '+day.end+'</h3>'+
-   (meal?.done?'<p>RAMEN-SAN Deluxe · '+meal.time+'</p>':'')+
-   (cookie?.timed?'<p>Left The Cookie Bar · '+clock(data.finish9)+'</p>':'')+
-   (cookie?.timed && elapsed>=0?'<b>'+elapsed+' minutes from leaving The Cookie Bar to getting in the car</b>':'')
+  if(data.s9===1 && elapsed>=0)recap.innerHTML+='<p>'+elapsed+' minutes from leaving The Cookie Bar to getting in the car.</p>'
 
  }
  if(pier && !data.carTime){
@@ -314,7 +334,7 @@ function creditLine(i,j,url){
 }
 function guide(x){
  const pictures=gallery[x.i].map(([src,credit],j)=>`<div><a href="${src}" target=_blank><img src="${src}" alt="${x.name} · photo ${j+1}"></a>${creditLine(x.i,j,credit)}</div>`).join('')
- $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${x.duration} min · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${direction(x)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
+ $('#info').innerHTML=`<h2>${x.name}</h2><div class=addr>${x.address} · ${data.carTime && x.timed?x.time:x.duration+' min'} · ${price(x)}</div><div class=strip>${pictures}</div><p>${x.desc}</p><aside><b>Photo idea</b><br>${x.shot}</aside><div class=actions><a href="${direction(x)}">Apple Maps</a><a target=_blank href="${x.url}">Visit website</a><button id=addHere>Add photos</button></div>`
  const form=document.createElement('form')
  form.style.marginTop='18px'
  form.innerHTML='<label>Finish time (Chicago) <input type=time required></label><button class="pill primary">Save as done</button>'
@@ -470,7 +490,7 @@ if(data.pier && !correction && !resume && (!shared || data.carTime) && !snapshot
  if(pierPage || afternoon){
   $('#filter').selectedIndex=data.carTime?3:1
   render()
-  $(data.evening?'#recap':'#pierPanel').scrollIntoView({block:'center'})
+  $(data.evening?'#recap':'#pierPanel').scrollIntoView({block:data.carTime?'start':'center'})
  }
 }else if(afternoon && !shared && !snapshot && data.s12===1)restoredId='12'
 if(correction || restoredId){

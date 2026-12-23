@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -11601,6 +11601,222 @@
         "Pest control": "$4/mo",
         "Est. trash admin/other fees": "~$4/mo",
         "Estimated all-in (excl. electric/water)": "~$1,422/mo (confirm exact fees & Jan special)"
+      }
+    },
+    {
+      "id": "windsor-westbridge-0826",
+      "name": "Windsor Westbridge",
+      "unit": "#0826 (A4 Renovated)",
+      "area": "Carrollton (Marsh Ln & Keller Springs)",
+      "rentAllIn": 1409,
+      "baseRent": 1280,
+      "promo": {
+        "text": "$500 off first full month (12-mo lease)",
+        "effectivePrice": 1367
+      },
+      "sqft": 761,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now (flexible for Jan 2027)",
+      "kitchen": "Renovated kitchen: white quartz countertops, white cabinetry, stainless steel appliances, breakfast bar, luxury vinyl plank flooring",
+      "washerDryer": "Yes — in-home washer and dryer included",
+      "garage": "Private garages ($165/mo) & reserved carports ($50/mo) available",
+      "driveMin": "16–20 min",
+      "link": "https://www.windsorcommunities.com/properties/windsor-westbridge/floorplans#unit/5432369",
+      "dateAdded": "2026-12-23",
+      "tourUrl": "https://api.realync.com/s/clC6k5_FQ",
+      "photos": [
+        {
+          "src": "photos/windsor-westbridge-0826/1.svg",
+          "caption": "Renovated kitchen with white quartz countertops, white cabinets, stainless steel appliances, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/2.svg",
+          "caption": "Open-concept kitchen breakfast bar overlooking bright living room with fireplace and built-in shelving",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/3.svg",
+          "caption": "Living room with built-in shelving, ceiling fan, wood-style plank flooring, and balcony access",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/4.svg",
+          "caption": "Bedroom with luxury vinyl plank flooring, ceiling fan, and walk-in closet",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/5.svg",
+          "caption": "Renovated bathroom with white quartz vanity, white cabinetry, and wood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/6.svg",
+          "caption": "Resort-style swimming pool with sun deck and pergola",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-westbridge-0826/7.svg",
+          "caption": "24/7 fitness center with cardio machines, cable equipment, and free weights",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "yes",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (12-mo)": "$1,280/mo",
+        "Bulk internet": "$65/mo",
+        "Trash / recycling": "$30/mo",
+        "Amenity fee": "$25/mo",
+        "Utility admin + pest": "$9/mo",
+        "Total monthly leasing price (incl. internet, excl. electric/water)": "$1,409/mo",
+        "Move-in special": "$500 off first full month (~$1,367/mo eff.)",
+        "Optional parking": "Carport $50/mo, private garage $165/mo"
+      }
+    },
+    {
+      "id": "mustang-station-1-233",
+      "name": "Mustang Station",
+      "unit": "#1-233 (A2, 18-mo term)",
+      "area": "Farmers Branch (Pepperwood & I-35E / DART)",
+      "rentAllIn": 1167,
+      "baseRent": 1108,
+      "promo": null,
+      "sqft": 616,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now (also A2 #1-435 at $1,237/mo & A6 #1-103 760 sf avail Jan 17 at $1,377/mo on 18-mo)",
+      "kitchen": "Modern kitchen: granite countertops, stainless steel appliances, dark espresso or white shaker cabinetry, wood-style plank flooring (confirm renovated vs classic finish on exact unit)",
+      "washerDryer": "Yes — full-size washer and dryer included in-unit",
+      "garage": "Complimentary on-site parking; reserved parking available",
+      "driveMin": "20–25 min",
+      "link": "https://www.mustangstationapts.com/floorplans",
+      "dateAdded": "2026-12-23",
+      "tourUrl": null,
+      "photos": [
+        {
+          "src": "photos/mustang-station-1-233/1.svg",
+          "caption": "Renovated kitchen with granite peninsula, espresso shaker cabinets, pendant lighting, and stainless steel appliances",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/2.svg",
+          "caption": "Open-concept kitchen island and living/dining area with wood-style plank flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/3.svg",
+          "caption": "Bright living room with large windows, ceiling fan, and hardwood-style flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/4.svg",
+          "caption": "Bedroom with hardwood-style flooring and natural light",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/5.svg",
+          "caption": "Bathroom with granite vanity, dark shaker cabinetry, and walk-in closet access",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/6.svg",
+          "caption": "Dedicated in-unit laundry room with full-size side-by-side washer and dryer",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/mustang-station-1-233/7.svg",
+          "caption": "Resort-style courtyard pool with fountains and mid-rise building",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/mustang-station-1-233/8.svg",
+          "caption": "24-hour fitness center with free weights, benches, cable machines, and cardio equipment",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "no",
+        "Covered parking": "unknown",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "no",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (18-mo)": "$1,108/mo (note: 12-mo rate is higher, ~$1,551+ base)",
+        "Doorstep trash + admin": "$28/mo",
+        "Package management": "$25/mo",
+        "Pest control + stormwater": "$6/mo",
+        "Total monthly leasing price (18-mo, excl. electric/water)": "$1,167/mo",
+        "One-time move-in fees": "$200 admin + $75 app + $50 amenity setup"
       }
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -11817,6 +11817,229 @@
         "Pest control + stormwater": "$6/mo",
         "Total monthly leasing price (18-mo, excl. electric/water)": "$1,167/mo",
         "One-time move-in fees": "$200 admin + $75 app + $50 amenity setup"
+      }
+    },
+    {
+      "id": "the-brixton-2713",
+      "name": "The Brixton",
+      "unit": "#2713 (A1, Renovated, 1st floor, 17-mo term)",
+      "area": "Far North Dallas (Dallas Pkwy & Frankford / PGBT)",
+      "rentAllIn": 1385,
+      "baseRent": 1226,
+      "promo": {
+        "text": "Holiday Move-In Special: $500 off for a 2027 move-in ($1,000 off if moving in by Dec 31, 2026)",
+        "effectivePrice": 1356
+      },
+      "sqft": 675,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now (also A2 #512 775 sf renovated w/ fireplace avail now at $1,483/mo all-in)",
+      "kitchen": "Renovated kitchen: white quartz-style countertops, grey shaker cabinets, stainless steel appliances (incl. French-door fridge), white subway tile backsplash, LVP flooring, peninsula",
+      "washerDryer": "In-unit Washer/Dryer listed under Home Features (confirm full-size included vs rental/hookups on #2713)",
+      "garage": "EV charging stations on-site, covered parking, and attached/detached garages available (confirm garage option on 1BR; detached garages ~$150/mo)",
+      "driveMin": "10–13 min",
+      "link": "https://www.liveatthebrixton.com/floorplans/",
+      "dateAdded": "2026-12-24",
+      "tourUrl": "https://www.liveatthebrixton.com/virtual-tour",
+      "photos": [
+        {
+          "src": "photos/the-brixton-2713/1.svg",
+          "caption": "Renovated kitchen with stainless steel French-door refrigerator, range, grey shaker cabinets, and white quartz-style countertops",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/2.svg",
+          "caption": "Kitchen peninsula with bar seating, undermount sink, white counters, and grey cabinetry",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/3.svg",
+          "caption": "Close-up of stainless steel appliances, white subway tile backsplash, and grey shaker cabinets",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/4.svg",
+          "caption": "Open-concept living and dining area with wood-style plank flooring and natural light",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/5.svg",
+          "caption": "Living room with fireplace, built-in shelving, and kitchen breakfast bar",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/6.svg",
+          "caption": "Bedroom with ceiling fan, wood-style flooring, and built-in desk nook",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/7.svg",
+          "caption": "Renovated bathroom with grey shaker vanity, white countertop, and framed mirror",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/the-brixton-2713/8.svg",
+          "caption": "Resort-style swimming pool, sun deck, and townhome-style community buildings",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (17-mo term)": "$1,226/mo (confirm 12-mo rate with leasing office)",
+        "Required monthly fees": "$159/mo fixed mandatory fees (itemized breakdown behind RentCafe calculator)",
+        "Total monthly leasing price (excl. electric/water)": "$1,385/mo",
+        "Special": "$500 off for 2027 move-in (~$1,356/mo effective on 17-mo)",
+        "Optional parking": "Covered parking & garages available (detached garage ~$150/mo); EV charging stations on site"
+      }
+    },
+    {
+      "id": "devi-valley-ranch-3125",
+      "name": "Devi at Valley Ranch",
+      "unit": "#3125 (A6, 11-mo term)",
+      "area": "Valley Ranch / Irving (Cowboys Pkwy & PGBT)",
+      "rentAllIn": 1449,
+      "baseRent": 1293,
+      "promo": {
+        "text": "$1,000 off select units / up to 1 month free look-and-lease special (confirm eligibility on #3125)",
+        "effectivePrice": 1358
+      },
+      "sqft": 884,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now (also A2 #2117 791 sf avail Jan 28 at $1,455/mo incl. W/D & #2118 avail now at $1,464/mo incl. W/D)",
+      "kitchen": "Renovated kitchen: white quartz countertops, marble-veined slab backsplash, light blue-grey shaker cabinets, stainless steel appliances, wood-style plank floors throughout (confirm Full Renovation vs Partial Upgrade on #3125)",
+      "washerDryer": "In-unit W/D rental ($50/mo, included in $1,449 all-in total; confirm availability on #3125)",
+      "garage": "Attached/detached garages in select homes; carports $35–50/mo; assigned & guest parking",
+      "driveMin": "17–22 min",
+      "link": "https://www.deviaptsliving.com/floorplans/1bedroom/",
+      "dateAdded": "2026-12-24",
+      "tourUrl": "https://my.matterport.com/show/?m=qofRtZWjr3P",
+      "photos": [
+        {
+          "src": "photos/devi-valley-ranch-3125/1.svg",
+          "caption": "Renovated kitchen with white quartz countertops, marble-veined backsplash, grey shaker cabinets, stainless steel appliances, and wood-style plank flooring",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/2.svg",
+          "caption": "Kitchen view showing stainless steel range, microwave, dishwasher, gooseneck faucet, and quartz counters",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/3.svg",
+          "caption": "Spacious open living area with vaulted ceiling, ceiling fan, patio slider, and wood-style floors",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/4.svg",
+          "caption": "Alternate living room view toward kitchen bar and dining space",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/5.svg",
+          "caption": "Bedroom with wood-style plank flooring, ceiling fan, and en-suite bathroom entry",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/6.svg",
+          "caption": "Renovated bathroom with marble-look tile tub surround, grey shaker vanity, quartz top, and modern lighting",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/7.svg",
+          "caption": "A6 floor plan (884 sq ft) showing dedicated W/D closet, built-in desk nook, large bedroom, and balcony",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/devi-valley-ranch-3125/8.svg",
+          "caption": "Community swimming pool, lounge chairs, and clubhouse exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (11-mo term)": "$1,293/mo",
+        "Required monthly fees ($106/mo total)": "Renters insurance $50 + valet trash $30 + trash $12 + pest $8 + utility admin $6",
+        "In-unit W/D rental": "$50/mo (select homes)",
+        "Total monthly all-in (incl. W/D rental, excl. electric/water)": "$1,449/mo ($1,399 before W/D)",
+        "Special": "$1,000 off select units / up to 1 month free look-and-lease (~$1,358/mo effective on 11-mo)",
+        "One-time move-in fees": "$75 app + $100 admin + $35 community fee"
       }
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -12040,6 +12040,197 @@
         "Total monthly all-in (incl. W/D rental, excl. electric/water)": "$1,449/mo ($1,399 before W/D)",
         "Special": "$1,000 off select units / up to 1 month free look-and-lease (~$1,358/mo effective on 11-mo)",
         "One-time move-in fees": "$75 app + $100 admin + $35 community fee"
+      }
+    },
+    {
+      "id": "brooks-on-preston-1813",
+      "name": "Brooks on Preston",
+      "unit": "#1813 (1B, 771 sf)",
+      "area": "West Plano / Legacy Town Center",
+      "rentAllIn": 1393,
+      "promo": null,
+      "sqft": 771,
+      "moveIn": "Available now (12-mo lease; also #0112 & #1812 at $1,393/mo, and 1A 700 sf #1422 at $1,209/mo & #0817 at $1,284/mo)",
+      "kitchen": "Granite countertops, dark espresso/cherry wood cabinets with brushed nickel pulls, stainless steel Frigidaire glass-top range, range hood, and refrigerator, double stainless sink with pull-down faucet",
+      "washerDryer": "In-unit laundry visible in exact-unit #1813 virtual tour (confirm whether machines are included or rental; full-size W/D connections standard)",
+      "garage": "Attached or detached garages ($125/mo detached) & covered parking ($20/mo) available",
+      "driveMin": "8–10 min",
+      "link": "https://www.brooksonpreston.net/floor-plans",
+      "dateAdded": "2026-12-25",
+      "tourUrl": "https://a.peek.us/dallas-fort-worth-arlington-tx/plano/brooks-on-preston/1813-pk_tkn-OzcGAQJiXB",
+      "photos": [
+        {
+          "src": "photos/brooks-on-preston-1813/1.svg",
+          "caption": "Exact unit #1813 kitchen with granite countertops, dark wood cabinets, stainless steel Frigidaire glass-top range, hood, and refrigerator",
+          "source": "listing",
+          "exactUnit": true,
+          "kind": "unit"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/2.svg",
+          "caption": "Exact unit #1813 granite breakfast bar and double stainless sink overlooking the living room, fireplace, and patio",
+          "source": "listing",
+          "exactUnit": true,
+          "kind": "unit"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/3.svg",
+          "caption": "Exact unit #1813 living room with light wood-style plank floors, wood-burning fireplace, ceiling fan, crown molding, and patio",
+          "source": "listing",
+          "exactUnit": true,
+          "kind": "unit"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/4.svg",
+          "caption": "Exact unit #1813 wide view from entryway showing open living/dining area, plank flooring, and fireplace",
+          "source": "listing",
+          "exactUnit": true,
+          "kind": "unit"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/5.svg",
+          "caption": "Model kitchen view showing granite counters, stainless steel appliance suite, and dark cabinetry",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/6.svg",
+          "caption": "24-hour fitness center with cardio machines and strength equipment",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        },
+        {
+          "src": "photos/brooks-on-preston-1813/7.svg",
+          "caption": "Resort-style swimming pool and sundeck",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "amenity"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "yes",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (12-mo term, checked Dec 25)": "$1,347/mo",
+        "Required monthly fees ($46/mo total)": "Valet trash $30 + pest control $6 + amenity fee $5 + admin processing $5",
+        "Total monthly all-in (excl. electric/water)": "$1,393/mo",
+        "Optional parking": "Covered $20/mo; detached garage $125/mo (attached garages in select homes)",
+        "One-time move-in fees": "$50 app + $110 admin + $5 convenience fee"
+      }
+    },
+    {
+      "id": "district-cypress-waters-05-0314",
+      "name": "The District at Cypress Waters",
+      "unit": "#05-0314 (Scotch Creek/Sycamore Park A4, 692 sf)",
+      "area": "Cypress Waters / Coppell",
+      "rentAllIn": 1427,
+      "promo": {
+        "text": "Up to 6 weeks free on select units (confirm eligibility on #05-0314)",
+        "effectivePrice": 1299
+      },
+      "sqft": 692,
+      "moveIn": "Available now (15-mo lowest term $1,387 base; 12-mo $1,428 base; also #17-0202 $1,397 & #04-0103 $1,415 on 15-mo)",
+      "kitchen": "Gourmet wrap-around kitchen with light granite countertops, dark espresso flat-panel cabinets with modern bar pulls, stainless steel GE appliances (glass-top range, microwave, dishwasher, fridge), track lighting, and wood-style plank floors",
+      "washerDryer": "Full-size side-by-side washer & dryer shown in A4 laundry closet (available in select homes; confirm on #05-0314)",
+      "garage": "Attached garages in select homes & townhomes; unassigned off-street parking included",
+      "driveMin": "18–22 min",
+      "link": "https://www.thedistrictatcypresswaters.com/floorplans/one-bedroom/scotch-creek-sycamore-park-a4",
+      "dateAdded": "2026-12-25",
+      "tourUrl": "https://www.thedistrictatcypresswaters.com/floorplans/one-bedroom/scotch-creek-sycamore-park-a4?vc=1",
+      "photos": [
+        {
+          "src": "photos/district-cypress-waters-05-0314/1.svg",
+          "caption": "A4 wrap-around kitchen with light granite countertops, dark espresso flat-panel cabinets, stainless steel GE appliances, and wood-style plank floors",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/district-cypress-waters-05-0314/2.svg",
+          "caption": "A4 kitchen angle showing stainless steel refrigerator, microwave, glass-top range, and granite breakfast bar",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/district-cypress-waters-05-0314/3.svg",
+          "caption": "A4 laundry closet with full-size side-by-side washer and dryer and wire shelving",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/district-cypress-waters-05-0314/4.svg",
+          "caption": "Open living and dining area with track lighting, large windows, and wood-style plank flooring throughout",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/district-cypress-waters-05-0314/5.svg",
+          "caption": "Bedroom with ceiling fan, large window, and hard-surface wood-style plank flooring (no carpet)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/district-cypress-waters-05-0314/6.svg",
+          "caption": "Bathroom with marble-look vanity, dark espresso cabinetry, floor-to-ceiling linen tower, and walk-in closet",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "unknown",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "yes",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Base rent (15-mo term; 12-mo is $1,428)": "$1,387/mo",
+        "Estimated required monthly fees (~$40/mo)": "Valet trash + pest + utility admin (AT&T internet & renters insurance arranged directly by resident; confirm exact fee sheet)",
+        "Estimated total monthly all-in (excl. electric/water)": "$1,427/mo ($1,468 on 12-mo)",
+        "Special": "Up to 6 weeks free on select units (~$1,299/mo effective on 15-mo if eligible)"
       }
     }
   ],

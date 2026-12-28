@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "listings": [
     {
       "id": "capitol-stonebriar-5103",
@@ -12232,6 +12232,1166 @@
         "Estimated total monthly all-in (excl. electric/water)": "$1,427/mo ($1,468 on 12-mo)",
         "Special": "Up to 6 weeks free on select units (~$1,299/mo effective on 15-mo if eligible)"
       }
+    },
+    {
+      "id": "legacy-north-1a-premier-5-8304",
+      "name": "Legacy North",
+      "unit": "Design 1A Premier #5-8304",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1299,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 604,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom. Unit features list wood-style flooring, in-unit washer/dryer, and a 1-car garage. Available now, so a January move-in can be timed with leasing. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Yes — 1-car garage listed for this unit",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1a-premier/5-8304.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/6.svg",
+          "caption": "Design 1A Premier floor plan, 604 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1a-premier-5-8304/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1i-premier-2-09327",
+      "name": "Legacy North",
+      "unit": "Design 1I Premier #2-09327",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1307,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 698,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom. Unit features list in-unit washer/dryer. Floor-plan description mentions a private balcony and walk-in closet. Same plan #2-09303 is also $1,307 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Not listed for this unit — confirm with leasing",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1i-premier/2-09327.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/5.svg",
+          "caption": "Premier balcony in Premier unit #2-10401. Not this exact unit; balcony depends on the floor plan.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/6.svg",
+          "caption": "Design 1I Premier floor plan, 698 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1i-premier-2-09327/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1c-premier-4-3307",
+      "name": "Legacy North",
+      "unit": "Design 1C Premier #4-3307",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1312,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 673,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with a galley kitchen and in-unit washer/dryer. The diagram on this floor-plan page is the same image used for Design 1A, so confirm the layout with leasing. Same plan #4-1308 is $1,312, available Jan 3. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Not listed for this unit — confirm with leasing",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1c-premier/4-3307.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/6.svg",
+          "caption": "Diagram shown on the Design 1C Premier page (same image the site uses for Design 1A)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1c-premier-4-3307/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1b-premier-2-08310",
+      "name": "Legacy North",
+      "unit": "Design 1B Premier #2-08310",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1337,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 669,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with an L-shaped kitchen. Unit features list in-unit washer/dryer and a 1-car garage. Same plan #2-08406 is also $1,337 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Yes — 1-car garage listed for this unit",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1b-premier/2-08310.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/6.svg",
+          "caption": "Design 1B Premier floor plan, 669 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1b-premier-2-08310/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1j-premier-2-09325",
+      "name": "Legacy North",
+      "unit": "Design 1J Premier #2-09325",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1343,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 698,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom. This unit page lists wood-style flooring but does not list washer/dryer or a garage, so confirm both. Same plan #2-08127 is $1,348 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Not listed for this unit — confirm with leasing",
+      "garage": "Not listed for this unit — confirm with leasing",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1j-premier/2-09325.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/6.svg",
+          "caption": "Design 1J Premier floor plan, 698 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1j-premier-2-09325/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "unknown",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1d-premier-3-3303",
+      "name": "Legacy North",
+      "unit": "Design 1D Premier #3-3303",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1347,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 696,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with a galley kitchen and walk-in closet. Unit features list in-unit washer/dryer, a 1-car garage, and a balcony. Same plan #3-3403 is $1,352 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Yes — 1-car garage listed for this unit",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1d-premier/3-3303.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/5.svg",
+          "caption": "Premier balcony in Premier unit #2-10401. Not this exact unit; balcony depends on the floor plan.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/6.svg",
+          "caption": "Design 1D Premier floor plan, 696 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1d-premier-3-3303/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1f-premier-1-4208",
+      "name": "Legacy North",
+      "unit": "Design 1F Premier #1-4208",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1349,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 698,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with a walk-in closet. Unit features list wood-style flooring and in-unit washer/dryer. Same plan #1-2209 is $1,374 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Not listed for this unit — confirm with leasing",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1f-premier/1-4208.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #3308: white shaker cabinets, stainless appliances, stone-look counters. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/2.svg",
+          "caption": "Second view of the Premier kitchen in Premier unit #3308. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/3.svg",
+          "caption": "Premier bedroom in Premier unit #3308, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/4.svg",
+          "caption": "Premier living area in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/6.svg",
+          "caption": "Design 1F Premier floor plan, 698 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1f-premier-1-4208/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1g-premier-1-2313",
+      "name": "Legacy North",
+      "unit": "Design 1G Premier #1-2313",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1354,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 698,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with a separate kitchen. Unit features list wood-style flooring, in-unit washer/dryer, and a 1-car garage. Different unit from the older #1-4309 listing. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Yes — 1-car garage listed for this unit",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1g-premier/1-2313.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/6.svg",
+          "caption": "Design 1G Premier floor plan, 698 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1g-premier-1-2313/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "yes",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "unknown",
+        "Balcony/patio": "unknown",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "legacy-north-1m-premier-4-1303",
+      "name": "Legacy North",
+      "unit": "Design 1M Premier #4-1303",
+      "area": "Legacy, Plano",
+      "rentAllIn": 1378,
+      "baseRent": null,
+      "promo": {
+        "text": "Up to 4 weeks free on select homes; conditions apply. Not confirmed for this unit.",
+        "effectivePrice": null
+      },
+      "sqft": 711,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Property site \"starting at\" price; Legacy North says required monthly fees are included in the price shown. Base rent is not broken out.",
+      "leaseNote": "Premier 1-bedroom with a walk-in closet. Unit features list in-unit washer/dryer and a balcony. Same plan #4-3304 is also $1,378 and available now. Prices checked Dec 28, 2026. Premier tier only; photos are of other Premier units, not this exact apartment.",
+      "kitchen": "Premier finish: white shaker cabinets, stainless appliances, and stone-look countertops, shown in Legacy North Premier-unit photos (not this exact apartment). Classic Legacy North units have older cherry cabinets and are not included.",
+      "washerDryer": "Yes — in-unit washer/dryer listed for this unit",
+      "garage": "Not listed for this unit — confirm with leasing",
+      "driveMin": "~3 min drive; ~13 min walk",
+      "link": "https://www.legacynorthapts.com/floor-plan/1-bedroom/design-1m-premier/4-1303.html",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "",
+      "photos": [
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/1.svg",
+          "caption": "Premier kitchen in Legacy North Premier unit #2-10401: white shaker cabinets, stainless appliances, stone-look counters, tile backsplash. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/2.svg",
+          "caption": "Premier living area in Premier unit #2-10401, wood-style flooring. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/3.svg",
+          "caption": "Premier living room in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/4.svg",
+          "caption": "Premier bedroom in Premier unit #2-10401. Not this exact unit.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/5.svg",
+          "caption": "Premier balcony in Premier unit #2-10401. Not this exact unit; balcony depends on the floor plan.",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/6.svg",
+          "caption": "Design 1M Premier floor plan, 711 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/7.svg",
+          "caption": "Legacy North community pool",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/legacy-north-1m-premier-4-1303/8.svg",
+          "caption": "Legacy North exterior",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "unknown",
+        "In-unit W/D (full-size)": "yes",
+        "Garage": "unknown",
+        "Covered parking": "unknown",
+        "Gym": "unknown",
+        "Pool": "unknown",
+        "Package lockers": "unknown",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "unknown",
+        "Internet included": "unknown",
+        "Valet trash": "unknown",
+        "Pet friendly": "unknown",
+        "Under $1,500 all-in": "yes",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "unknown",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "no",
+        "Move-in fits mid-January": "yes"
+      },
+      "contender": false
+    },
+    {
+      "id": "windsor-metro-west-3117",
+      "name": "Windsor Metro West",
+      "unit": "A2 #3117",
+      "area": "Legacy West, Plano",
+      "rentAllIn": 1525,
+      "baseRent": 1433,
+      "promo": {
+        "text": "1 month free on studio and 1-bedroom homes; lease terms, move-in date, and other restrictions may apply. Effective price not calculated because the required lease term is not stated.",
+        "effectivePrice": null
+      },
+      "sqft": 673,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Total monthly leasing price on a 12-month term: base rent plus $92 required monthly fees.",
+      "leaseNote": "A2 floor plan, available now. About a 4-minute walk to the JPMC campus. Price is slightly above $1,500 before any concession. Washer/dryer is listed as an optional $45/mo charge on the fee sheet, so it is not treated as included. Checked Dec 28, 2026.",
+      "kitchen": "Modern kitchen standard to this 2017 community: quartz countertops, stainless appliances, white shaker cabinets. Photos are community model photos of that same finish, not this exact unit.",
+      "washerDryer": "Optional — fee sheet lists washer/dryer at $45/mo; confirm whether machines are already in the unit",
+      "garage": "Multi-level parking garage + EV chargers (reserved $50/mo optional)",
+      "driveMin": "~2 min drive; ~4 min walk",
+      "link": "https://www.windsorcommunities.com/properties/windsor-metro-west/floorplans/?spaces_tab=unit-detail&detail=5379286",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "https://api.realync.com/s/bwP_939_M",
+      "photos": [
+        {
+          "src": "photos/windsor-metro-west-3117/1.svg",
+          "caption": "Modern kitchen with white shaker cabinets, quartz peninsula, and stainless appliances (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/2.svg",
+          "caption": "Open-concept kitchen island and living room with wood-style flooring (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/3.svg",
+          "caption": "Bedroom with wood-style flooring, ceiling fan, and large window (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/4.svg",
+          "caption": "Bathroom with quartz vanity, built-in linen shelving, and tub/shower (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/5.svg",
+          "caption": "Private balcony overlooking the courtyard (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/6.svg",
+          "caption": "Resort-style pool and cabanas (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/7.svg",
+          "caption": "Sunlit fitness center with cardio and spin studio (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-metro-west-3117/8.svg",
+          "caption": "Windsor Metro West A2 floor plan, 673 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "unknown",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "no",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "no",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Amenity fee": 30,
+        "Boiler management": 17,
+        "Trash/recycling": 35,
+        "Utility admin fee": 7,
+        "Pest control": 3
+      },
+      "contender": false
+    },
+    {
+      "id": "windsor-metro-west-4240",
+      "name": "Windsor Metro West",
+      "unit": "A3 #4240",
+      "area": "Legacy West, Plano",
+      "rentAllIn": 1535,
+      "baseRent": 1443,
+      "promo": {
+        "text": "1 month free on studio and 1-bedroom homes; lease terms, move-in date, and other restrictions may apply. Effective price not calculated because the required lease term is not stated.",
+        "effectivePrice": null
+      },
+      "sqft": 702,
+      "beds": 1,
+      "baths": 1,
+      "moveIn": "Available now",
+      "unavailable": false,
+      "priceBasis": "Total monthly leasing price on a 12-month term: base rent plus $92 required monthly fees.",
+      "leaseNote": "A3 floor plan, available now. About a 4-minute walk to the JPMC campus. Price is slightly above $1,500 before any concession. Washer/dryer is listed as an optional $45/mo charge on the fee sheet, so it is not treated as included. Checked Dec 28, 2026.",
+      "kitchen": "Modern kitchen standard to this 2017 community: quartz countertops, stainless appliances, white shaker cabinets. Photos are community model photos of that same finish, not this exact unit.",
+      "washerDryer": "Optional — fee sheet lists washer/dryer at $45/mo; confirm whether machines are already in the unit",
+      "garage": "Multi-level parking garage + EV chargers (reserved $50/mo optional)",
+      "driveMin": "~2 min drive; ~4 min walk",
+      "link": "https://www.windsorcommunities.com/properties/windsor-metro-west/floorplans/?spaces_tab=unit-detail&detail=5379536",
+      "dateAdded": "2026-12-28",
+      "tourUrl": "https://api.realync.com/s/Xk7eKgd9t",
+      "photos": [
+        {
+          "src": "photos/windsor-metro-west-4240/1.svg",
+          "caption": "Modern kitchen with white shaker cabinets, quartz peninsula, and stainless appliances (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/2.svg",
+          "caption": "Open-concept kitchen island and living room with wood-style flooring (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/3.svg",
+          "caption": "Bedroom with wood-style flooring, ceiling fan, and large window (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/4.svg",
+          "caption": "Bathroom with quartz vanity, built-in linen shelving, and tub/shower (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/5.svg",
+          "caption": "Private balcony overlooking the courtyard (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "model"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/6.svg",
+          "caption": "Resort-style pool and cabanas (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/7.svg",
+          "caption": "Sunlit fitness center with cardio and spin studio (community model photo; Windsor Metro West, built 2017, uses the same modern finishes across units)",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "property"
+        },
+        {
+          "src": "photos/windsor-metro-west-4240/8.svg",
+          "caption": "Windsor Metro West A3 floor plan, 702 sq ft",
+          "source": "listing",
+          "exactUnit": false,
+          "kind": "floorplan"
+        }
+      ],
+      "checklist": {
+        "Modern/renovated kitchen": "yes",
+        "Stainless appliances": "yes",
+        "Granite/quartz counters": "yes",
+        "In-unit W/D (full-size)": "unknown",
+        "Garage": "yes",
+        "Covered parking": "yes",
+        "Gym": "yes",
+        "Pool": "yes",
+        "Package lockers": "yes",
+        "Walk-in closet": "yes",
+        "Balcony/patio": "yes",
+        "Hard-surface floors (no carpet)": "yes",
+        "Internet included": "no",
+        "Valet trash": "no",
+        "Pet friendly": "yes",
+        "Under $1,500 all-in": "no",
+        "≤20 min to work": "yes",
+        "South/southwest of campus": "yes",
+        "Photos of actual unit": "no",
+        "Virtual tour available": "yes",
+        "Move-in fits mid-January": "yes"
+      },
+      "charges": {
+        "Amenity fee": 30,
+        "Boiler management": 17,
+        "Trash/recycling": 35,
+        "Utility admin fee": 7,
+        "Pest control": 3
+      },
+      "contender": false
     }
   ],
   "checklistItems": [
